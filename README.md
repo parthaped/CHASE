@@ -2,7 +2,7 @@
 
 A legged robot dog with an arm and a personal memory, for everyday physical help at home: it knows who is asking, remembers what that person asked before, walks to where an object was last seen, picks it up and brings it. Rutgers ECE Senior Capstone Design, 14:332:449 (Fall 2026) and 14:332:448 (Spring 2027), team SP27-26.
 
-CHASE is named for its five subsystems: **C**apstan actuation (the rope-drive leg joints the team builds), **H**uman identification (face and voice), **A**rticulated manipulation (the arm), **S**emantic memory (what it retains about each person) and **E**dge inference (speech, vision and language models on the computer it carries). The repository, the site address and the code identifiers keep the working title V-AID.
+CHASE is named for its five subsystems: **C**apstan actuation (the rope-drive leg joints the team builds), **H**uman identification (face and voice), **A**rticulated manipulation (the arm), **S**emantic memory (what it retains about each person) and **E**dge inference (speech, vision and language models on the computer it carries). The repository and the site are named CHASE; some code identifiers (`vaid_*`, `VAID_*`) keep the working title V-AID.
 
 **Status, December 2026: a design checked in simulation, with the arm built.** The arm is assembled, calibrated and moving on a desk ([run it](#the-arm-running-it)), and the camera streams colour and depth. No leg part has been printed, no motor wound and nothing on the dog measured: every torque, mass and margin below comes from the drawing, a MuJoCo model of it, or an estimate, and each file says which.
 
@@ -49,7 +49,7 @@ CHASE is named for its five subsystems: **C**apstan actuation (the rope-drive le
 | [docs/](docs/README.md) | planning documents: proposal, requirements, statement of work, block diagrams, compute and memory design |
 | [docs/chase-dog/](docs/chase-dog/) | result files, figures and videos the tools write |
 | [docs/assignments/](docs/assignments/) | course submissions: the Round I deck and what builds it, the conceptual design report, the cost assessment, the statement of work |
-| `index.html` | the project vision board, served by GitHub Pages at https://parthaped.github.io/V-AID/ : nine boards on the need, the robot as drawn, the simulated fetch run, the budget, the risks and the roadmap |
+| `index.html` | the project vision board, served by GitHub Pages at https://parthaped.github.io/CHASE/ : nine boards on the need, the robot as drawn, the simulated fetch run, the budget, the risks and the roadmap |
 
 ## Running the simulation
 

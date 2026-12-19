@@ -4,85 +4,85 @@
  "commanded_m_s": 0.4,
  "note": "flat floor; travel: how far the foot moves fore and aft under the body in one step; slides: distance the foot's centre moves over the floor while standing on it, per metre walked (a rolling ball foot counts a little); push and brake: the floor's force on the foot along the heading",
  "fell": false,
- "speed_m_s": 0.395,
+ "speed_m_s": 0.406,
  "legs": {
   "FR": {
    "steps_per_s": 2.5,
-   "share_of_time_down": 0.6,
-   "swing_s": 0.161,
-   "lift_mm": 22.3,
+   "share_of_time_down": 0.61,
+   "swing_s": 0.155,
+   "lift_mm": 21.3,
    "foot_travel_under_body_mm": 95,
    "slides_mm_per_m_walked": 43,
-   "share_of_weight": 0.22,
+   "share_of_weight": 0.24,
    "share_of_forward_push": 0.03,
-   "brakes_over_pushes": 12.35,
+   "brakes_over_pushes": 9.75,
    "joint_swing_deg": {
     "abduction": 1.9,
-    "hip": 15.2,
+    "hip": 15.7,
     "knee": 8.6
    },
    "rms_over_continuous": {
-    "abduction": 0.18,
-    "hip": 0.65,
-    "knee": 0.67
+    "abduction": 0.17,
+    "hip": 0.7,
+    "knee": 0.72
    }
   },
   "FL": {
-   "steps_per_s": 2.5,
-   "share_of_time_down": 0.7,
-   "swing_s": 0.116,
-   "lift_mm": 12.8,
-   "foot_travel_under_body_mm": 104,
-   "slides_mm_per_m_walked": 60,
-   "share_of_weight": 0.29,
-   "share_of_forward_push": 0.04,
-   "brakes_over_pushes": 12.53,
+   "steps_per_s": 2.63,
+   "share_of_time_down": 0.69,
+   "swing_s": 0.114,
+   "lift_mm": 11.4,
+   "foot_travel_under_body_mm": 105,
+   "slides_mm_per_m_walked": 63,
+   "share_of_weight": 0.3,
+   "share_of_forward_push": 0.03,
+   "brakes_over_pushes": 14.86,
    "joint_swing_deg": {
     "abduction": 1.5,
-    "hip": 17.4,
-    "knee": 6.5
+    "hip": 17.5,
+    "knee": 5.7
    },
    "rms_over_continuous": {
-    "abduction": 0.2,
-    "hip": 0.65,
-    "knee": 0.78
+    "abduction": 0.18,
+    "hip": 0.72,
+    "knee": 0.81
    }
   },
   "BR": {
-   "steps_per_s": 2.5,
-   "share_of_time_down": 0.67,
-   "swing_s": 0.124,
-   "lift_mm": 8.1,
-   "foot_travel_under_body_mm": 101,
-   "slides_mm_per_m_walked": 68,
-   "share_of_weight": 0.26,
-   "share_of_forward_push": 0.45,
-   "brakes_over_pushes": 0.31,
+   "steps_per_s": 2.63,
+   "share_of_time_down": 0.65,
+   "swing_s": 0.128,
+   "lift_mm": 8.4,
+   "foot_travel_under_body_mm": 100,
+   "slides_mm_per_m_walked": 63,
+   "share_of_weight": 0.25,
+   "share_of_forward_push": 0.42,
+   "brakes_over_pushes": 0.34,
    "joint_swing_deg": {
-    "abduction": 2.0,
-    "hip": 12.8,
-    "knee": 8.6
+    "abduction": 1.2,
+    "hip": 12.5,
+    "knee": 8.7
    },
    "rms_over_continuous": {
-    "abduction": 0.19,
-    "hip": 0.46,
-    "knee": 0.88
+    "abduction": 0.22,
+    "hip": 0.44,
+    "knee": 0.87
    }
   },
   "BL": {
    "steps_per_s": 2.5,
-   "share_of_time_down": 0.67,
-   "swing_s": 0.13,
-   "lift_mm": 10.3,
+   "share_of_time_down": 0.65,
+   "swing_s": 0.138,
+   "lift_mm": 12.3,
    "foot_travel_under_body_mm": 100,
-   "slides_mm_per_m_walked": 56,
-   "share_of_weight": 0.23,
-   "share_of_forward_push": 0.48,
-   "brakes_over_pushes": 0.14,
+   "slides_mm_per_m_walked": 52,
+   "share_of_weight": 0.22,
+   "share_of_forward_push": 0.51,
+   "brakes_over_pushes": 0.07,
    "joint_swing_deg": {
-    "abduction": 1.7,
+    "abduction": 1.5,
     "hip": 13.4,
-    "knee": 7.6
+    "knee": 8.5
    },
    "rms_over_continuous": {
     "abduction": 0.2,

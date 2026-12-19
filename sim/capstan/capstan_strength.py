@@ -3,7 +3,7 @@
     .venv/Scripts/python sim/capstan/capstan_strength.py --tag draft3     # the dog that is drawn now -> capstan_strength_draft3.json
     .venv/Scripts/python sim/capstan/capstan_strength.py                  # -> capstan_strength.json, and the figure if a draft3 file is there
 
-The twin (sim/capstan/capstan_twin.py) always carries the SO-101 arm on its deck. Here it is loaded further:
+The twin (sim/capstan/capstan_twin.py) always carries the SO-101 arm on its seat at the front of the back. Here it is loaded further:
   weight on the back    added to the body at its centre of mass: standing, a 50 mm drop, getting up from the lowest
                         crouch, a trot on the spot; and the heaviest load it still stands with and gets up with.
   the arm stretched out forward and to the side at its longest reach, with a weight in the gripper, with and without
@@ -96,7 +96,7 @@ def heaviest(test, hi=80.0, steps=8):
 
 def study(t):
     ms = t.measure()
-    rep = dict(method="MuJoCo twin of the dog as drawn, arm on the deck. kp 150, kd 5 at each motor's output, torque clipped to each motor's peak; no balance control, no trained gait. "
+    rep = dict(method="MuJoCo twin of the dog as drawn, arm on its seat at the front of the back. kp 150, kd 5 at each motor's output, torque clipped to each motor's peak; no balance control, no trained gait. "
                       "Weight on the back is added at the body's centre of mass.",
                mass_kg=ms["mass_kg"], peak_torque_Nm=[round(float(v), 1) for v in t.limit[:3]], expected_continuous_torque_Nm=[round(float(v), 1) for v in t.cont],
                motor=t.motor["name"], ratio=t.ratio)
@@ -149,7 +149,7 @@ def figure(new, old, path, bare=None):
     """The fourth draft against the third: what is left of the strength once the motor is a fifth of the price."""
     plt.rcParams["font.family"] = "Arial"
     fig = plt.figure(figsize=(17.5, 9.6), dpi=130)
-    fig.suptitle("Does the capstan dog on the rewound TYI 5008 still carry the arm and added weight? (simulated, arm on the deck in every case)",
+    fig.suptitle("Does the capstan dog on the rewound TYI 5008 still carry the arm and added weight? (simulated, arm on its front seat in every case)",
                  x=0.03, y=0.975, ha="left", fontsize=15, color=INK, fontweight="bold")
     weak = new.get("if_the_rewind_gives_four_fifths_of_the_torque")
     fig.text(0.03, 0.932 if bare else 0.938, va="center", linespacing=1.3, s=f"Third draft: Eaglepower LA8308, 12:1, {old['mass_kg']} kg, hip and knee motors peak at {old['peak_torque_Nm'][1]:g} N·m at the joint.   "

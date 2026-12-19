@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CHASE leg build guide: motors, rope and one leg</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  @page { size: Letter; margin: 14mm 14mm 16mm 14mm; }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", Arial, sans-serif; color: #2B2E33; line-height: 1.42; font-size: 11pt; margin: 0 auto; max-width: 980px; padding: 18px; }
+  h1 { font-size: 25pt; margin: 0 0 4px; line-height: 1.15; }
+  h2 { font-size: 16.5pt; margin: 0 0 8px; padding-top: 4px; border-top: 3px solid #2B2E33; break-after: avoid; }
+  h3 { font-size: 12.5pt; margin: 14px 0 4px; break-after: avoid; }
+  p { margin: 5px 0 8px; }
+  ul, ol { margin: 4px 0 8px; padding-left: 22px; }
+  li { margin: 3px 0; }
+  a { color: #1B4F8A; }
+  table { border-collapse: collapse; width: 100%; margin: 6px 0 10px; font-size: 10pt; }
+  th, td { border: 1px solid #C9CCD1; padding: 4px 7px; text-align: left; vertical-align: top; }
+  th { background: #EEF0F2; }
+  td.n { text-align: right; white-space: nowrap; }
+  th.n { text-align: right; }
+  section.page { break-before: page; }
+  .keep { break-inside: avoid; }
+  .sub { color: #5A5E66; font-size: 11pt; margin: 0 0 10px; }
+  .note { border: 1.5px solid #2B2E33; border-radius: 6px; padding: 7px 11px; margin: 8px 0 10px; background: #FAF6EE; break-inside: avoid; }
+  .note b:first-child { display: block; }
+  .wait { border-left: 5px solid #8A8F98; background: #F1F2F4; padding: 5px 10px; margin: 6px 0 8px; font-size: 10.2pt; break-inside: avoid; }
+  .step { display: grid; grid-template-columns: 46% 1fr; gap: 14px; align-items: start; break-inside: avoid; margin: 6px 0 12px; padding-top: 8px; border-top: 1px solid #C9CCD1; }
+  .step img { width: 100%; border: 1px solid #C9CCD1; border-radius: 5px; }
+  .step h3 { margin-top: 0; }
+  .num { display: inline-block; min-width: 25px; height: 25px; line-height: 25px; border-radius: 13px; background: #2B2E33; color: #fff; text-align: center; font-size: 10.5pt; font-weight: 700; margin-right: 6px; padding: 0 6px; }
+  img.wide { width: 100%; border: 1px solid #C9CCD1; border-radius: 5px; margin: 4px 0; }
+  img.fit { width: 80%; display: block; margin: 4px auto; border: 1px solid #C9CCD1; border-radius: 5px; }
+  img.mid { width: 72%; display: block; margin: 4px auto; border: 1px solid #C9CCD1; border-radius: 5px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; }
+  .two img { width: 100%; border: 1px solid #C9CCD1; border-radius: 5px; }
+  .small { font-size: 9.6pt; color: #5A5E66; }
+  .mine { color: #5A5E66; font-size: 9.4pt; white-space: nowrap; }
+  .ours { color: #5A5E66; font-size: 9.4pt; }
+  a.url { word-break: break-all; }
+  @media print { body { padding: 0 2px; max-width: none; } }
+  tr { break-inside: avoid; }
+</style>
+</head>
+<body>
+
+<section>
+<h1>CHASE leg build guide: motors, rope and one leg</h1>
+<p class="sub">How to rewind the motors, cut and wind the rope, and put one leg of the rope-drive dog together, in the order to do it.
+Team SP27-26, 5 December 2026. Third issue: the parts are now cut to fit a 220 mm printer bed, the hip sector has its joint to the thigh, and the carriage's screws are drawn. Written before anything is built.</p>
+
+<div class="note">
+<b>Read this first</b>
+Nothing in this guide has been built or measured by us yet. The leg exists as a model (<code>cad/capstan_dog.py</code>, fifth draft, knees back).
+The rope parts are drawn as they are to be printed (<code>cad/capstan_leg_print.py</code>): the screw-thread grooves on the three motor drums
+and the three sectors, the rounded rim ends, and the tensioners with their screws. <b>New in this issue:</b> every part that is longer than the printer's 220 mm bed is cut in two
+and joined with male and female keys, with a simulated test fit (section 5.1); the hip sector and the thigh are two prints with a keyed joint (section 5.2); and the carriage's frame has its
+standoffs, screws, inserts and tabs (section 5.3). There is now a print file for every printed part of a leg except the three board covers. So this guide is split honestly:
+<ul>
+<li><b>You can do now:</b> buy the motors, wire and rope; rewind and test the motors (section 3); cut, mark and pre-stretch the rope (section 4);
+print the fit coupon, then one whole leg's parts, and put the leg's frame, thigh, sectors and shank together dry (section 5).</li>
+<li><b>Still waits on a motor and a driver board in the hand:</b> the motors' screw holes in the inner plate, how each drum fixes to its motor, the encoder magnet's holder, the boards' mounting and their covers.
+Steps that wait are marked with a grey bar. Section 7 lists them. The inner plate printed today has no motor screw holes.</li>
+<li><b>Nothing here has been printed yet.</b> The fits are simulated, with printed surfaces up to 0.10 mm off the drawing. The fit coupon is what ties that to your printer.</li>
+</ul>
+Where a figure is Aaed Musa's (the motor rewind and the rope method come from his published work) the text says so. Everything else is worked out
+from our own model. The whole guide has been set against other open documentation, point by point, in section 8; that check changed seven things, listed there.
+</div>
+
+<div class="two">
+<div><img src="img/whole.png" alt="One leg as it is drawn, closed"><p class="small">One leg as drawn, closed. Rear left leg, standing.</p></div>
+<div><img src="img/open.png" alt="The same leg with the outer plate, skin and lid taken off"><p class="small">The same leg with the outer plate, skin, lid and end plates off.</p></div>
+</div>
+</section>
+<section class="page">
+<h2>1. How one leg works</h2>
+<p>Each leg has three joints and three identical motors. None of the motors sits on a joint. Each turns a small drum, and a thin rope wound round that
+drum pulls a large printed drum sector round. The ratio is the sector's radius over the motor drum's radius, both measured to the middle of the rope.</p>
+<table>
+<tr><th>Joint</th><th>Motor sits</th><th class="n">Ratio</th><th>Travel</th><th class="n">Motor turns over the travel</th><th class="n">Peak torque at the joint</th><th class="n">Rope force at that peak</th><th class="n">Ropes</th></tr>
+<tr><td>Abduction (leg swings out and in)</td><td>in the body's core</td><td class="n">12 to 1</td><td>30° each way</td><td class="n">2</td><td class="n">14.5 N·m</td><td class="n">122.5 N in each</td><td class="n">2</td></tr>
+<tr><td>Hip (thigh swings fore and aft)</td><td>in the leg's carriage, front</td><td class="n">21 to 1</td><td>10° forward to 95° back</td><td class="n">6.1</td><td class="n">25.4 N·m</td><td class="n">245 N</td><td class="n">1</td></tr>
+<tr><td>Knee</td><td>in the leg's carriage, rear</td><td class="n">21 to 1</td><td>30° to 143° of bend</td><td class="n">6.3</td><td class="n">25.4 N·m</td><td class="n">245 N</td><td class="n">1</td></tr>
+</table>
+<p><b>The carriage</b> is the box at the top of the leg: an outer plate and an inner plate held 98.2 mm apart by four aluminium standoffs.
+It carries the hip and knee motors, and it swings as a whole for abduction. Both large sectors turn on the hip axis, side by side:</p>
+<ul>
+<li>The <b>hip sector</b> is the top of the thigh itself. Its motor swings the thigh.</li>
+<li>The <b>knee sector</b> turns freely on the thigh's hub on two bearings. It carries a 48 mm crank, and an aluminium rod joins that crank to a pin 48 mm down the
+shank. Sector, rod, thigh and shank form a parallelogram, so the shank always keeps the knee sector's angle. The knee motor stays up in the carriage and the
+lower leg stays light.</li>
+<li>A steel <b>helper spring</b> behind the shank, pulled by a cord over a round heel at the knee, carries part of the dog's weight so the knee motor does not have to.</li>
+</ul>
+<img class="wide" src="img/stack.png" alt="Section across the carriage">
+</section>
+<section class="page">
+<h2>2. What one leg needs</h2>
+<h3>Bought parts, for one leg</h3>
+<table>
+<tr><th>Part</th><th>Size</th><th>For one leg</th><th>Where it goes</th></tr>
+<tr><td>Motor</td><td>TYI 5008, 335 KV, rewound (section 3)</td><td>3</td><td>abduction, hip, knee</td></tr>
+<tr><td>Motor driver</td><td>MKS XDrive Mini, 63 x 58 x 27.8 mm</td><td>3</td><td>behind each motor, under a printed cover</td></tr>
+<tr><td>Rope</td><td>Mastrant-M 1 mm, Dyneema DM20</td><td>2.26 m cut (section 4)</td><td>four ropes: hip, knee, two for abduction</td></tr>
+<tr><td>Thin bearing</td><td>30 x 42 x 7 mm</td><td>7</td><td>2 hip (outer and inner plate), 2 inside the knee sector, 3 on the abduction axis</td></tr>
+<tr><td>Bearing</td><td>6 x 19 x 6 mm (626)</td><td>3</td><td>the far end of each motor drum's pin</td></tr>
+<tr><td>Tensioner screws</td><td>M3 x 25 socket head (4), M3 x 20 socket head (4), M3 x 10 socket head (8), M3 small washer 6 mm across (16), M3 square nut (8), M3 hexagon nut (8)</td><td>48 pieces</td><td>eight tensioners: two on the hip sector, two on the knee sector, four on the abduction sector (section 4.6)</td></tr>
+<tr><td>Hardened steel pin</td><td>6 mm, about 70 mm long</td><td>3</td><td>through each motor drum</td></tr>
+<tr><td>Standoff</td><td>stock 100 mm aluminium, 10 mm round or 8 mm hexagon, M4 thread in both ends (the plates stand 98.2 mm apart; each end sits 0.9 mm into its plate)</td><td>4</td><td>tie the two carriage plates together; two of them run through the end plates</td></tr>
+<tr><td>Rod</td><td>6 mm aluminium flat bar, 12 mm wide, two 8.2 mm holes 230 mm apart</td><td>1</td><td>knee sector's crank to the shank</td></tr>
+<tr><td>Rod pins and bushes</td><td>8 mm pin, 12 mm steel bush</td><td>2 of each</td><td>the rod's two ends</td></tr>
+<tr><td>Knee pin and bearings</td><td>10 mm pin, 2 bearings</td><td>1 set</td><td>the knee</td></tr>
+<tr><td>Extension spring</td><td>3 mm wire, 22 mm outside, 26 coils, 4.5 N/mm, 113 mm inside the hooks</td><td>1</td><td>knee helper; <b>no catalogue spring chosen yet</b></td></tr>
+<tr><td>Cord</td><td>3 mm Dyneema (Liros D-Pro Static)</td><td>about 0.3 m</td><td>spring to thigh, over the heel</td></tr>
+<tr><td>Pins for the spring</td><td>8 mm and 6 mm steel</td><td>1 of each</td><td>shank fork and thigh bridge</td></tr>
+<tr><td>Silicone</td><td>for one cast foot</td><td>1</td><td>over the shank's printed ball; <b>mould not drawn yet</b></td></tr>
+<tr><td>Frame screws</td><td>M4 x 12 countersunk (6), M4 x 12 button head (2), M3 x 6 button head (4), M3 x 5 button head (17), M3 x 8 button head (2)</td><td>31 pieces</td><td>the carriage's frame and the hip sector's retainer (sections 5.2 and 5.3)</td></tr>
+<tr><td>Heat-set inserts</td><td>M3, for a 4.0 mm hole: 5.7 mm long (6), 4 mm long (17)</td><td>23 pieces</td><td>lid, hip sector's retainer, outer skin</td></tr>
+<tr><td>Glue</td><td>slow epoxy, and thin cyanoacrylate</td><td></td><td>the keyed joints of cut parts, the hip sector's seat, the smallest skin piece</td></tr>
+<tr><td>Screws for the motors, drums, boards and covers</td><td><b>not specified yet</b></td><td></td><td>wait on a motor in the hand: section 7</td></tr>
+</table>
+<div class="two">
+<div>
+<h3>Printed parts, for one leg</h3>
+<table>
+<tr><th>Part</th><th class="n">Mass, g</th></tr>
+<tr><td>Inner plate (wall plate)</td><td class="n">120.4</td></tr>
+<tr><td>Outer plate</td><td class="n">81.9</td></tr>
+<tr><td>Outer skin</td><td class="n">83.8</td></tr>
+<tr><td>End plates</td><td class="n">99</td></tr>
+<tr><td>Lid</td><td class="n">55.9</td></tr>
+<tr><td>Abduction hubs</td><td class="n">58.2</td></tr>
+<tr><td>Abduction sector</td><td class="n">74.5</td></tr>
+<tr><td>Thigh beam</td><td class="n">242.4</td></tr>
+<tr><td>Hip sector (top of the thigh)</td><td class="n">132.9</td></tr>
+<tr><td>Knee sector with its crank</td><td class="n">131.5</td></tr>
+<tr><td>Shank with the foot's core</td><td class="n">168.6</td></tr>
+<tr><td>Hip motor's drum</td><td class="n">11.9</td></tr>
+<tr><td>Knee motor's drum</td><td class="n">11.9</td></tr>
+<tr><td>Abduction motor's drum</td><td class="n">8.8</td></tr>
+<tr><td>Three board covers</td><td class="n">84.9</td></tr>
+<tr><td>Eight tensioner sliders</td><td class="n">5.9</td></tr>
+<tr><td><b>All printed parts of one leg</b></td><td class="n"><b>1373</b></td></tr>
+</table>
+<p class="small">Masses are from the model at its assumed print density. One whole leg with its three joints is 2.712 kg.
+There are print files for all of them except the three board covers: the rope parts in section 4.5, the rest in sections 5.1 to 5.3.</p>
+</div>
+<div>
+<h3>Tools</h3>
+<ul>
+<li>For the motors: soldering iron and solder, fine sandpaper or a blade for the wire's enamel, multimeter that reads below 1 ohm (or a bench supply and two meters),
+flush cutters, tweezers, a wooden or plastic stick to press turns down, heat-shrink sleeve, a cordless drill for the spin test, thin tape for counting marks.</li>
+<li>For the rope: sharp scissors or a blade, lighter, steel rule or tape, fine marker, a paper clip to push the rope into the grooves,
+a luggage scale that reads to 25 kg or more.</li>
+<li>For the leg: hex keys (2, 2.5 and 3 mm), a small press or vice with flat jaws for bearings, a soldering iron with an insert tip for heat-set inserts, a fine flat file, thread-locker.</li>
+</ul>
+<h3>Order of work</h3>
+<ol>
+<li>Rewind and test all motors (section 3). This is the slow job: plan an evening for the first motor.</li>
+<li>Cut, mark and pre-stretch the ropes (section 4.1 to 4.3).</li>
+<li>Print one hip drum, one hip sector and two sliders now, and try the rope and a tensioner on them by hand (section 4.6).</li>
+<li>Print the fit coupon and settle the key clearance for your printer (section 5.1), then print the rest of one leg.</li>
+<li>Build <b>one joint on the bench first</b> (a hip: inner plate, motor, thigh, rope) and test it for slip before printing four legs.</li>
+<li>Assemble the leg (section 5), then power it up (section 6).</li>
+</ol>
+</div>
+</div>
+</section>
+<section class="page">
+<h2>3. The motors: which one, and how to rewind it</h2>
+<h3>3.1 Which motor</h3>
+<p>The motor is the <b>TYI 5008, 335 KV</b> outrunner (58.3 mm across, 38.2 mm long, 160 g, about USD 18.50; sold by xntyi.com). It has 12 stator teeth and 14 magnets.
+As sold it is a fast, low-torque motor. Rewound with more turns of thinner wire it becomes a slow, high-torque one, which is what a 21 to 1 rope drive needs.
+This is Aaed Musa's recipe from his CARA 2.0 robot dog, and the figures in this table are his unless marked.</p>
+<table>
+<tr><th></th><th>As sold</th><th>Rewound</th></tr>
+<tr><td>Wire</td><td>one strand of 22 AWG</td><td>one strand of <b>24 AWG</b> magnet wire (0.511 mm copper)</td></tr>
+<tr><td>Turns on each tooth</td><td>22</td><td><b>40</b></td></tr>
+<tr><td>Connection</td><td>delta</td><td><b>star</b></td></tr>
+<tr><td>KV</td><td>335</td><td><b>90</b> as he measured it. By turns and connection alone it works out to 106 <span class='mine'>(our sum)</span>, so measure yours.</td></tr>
+<tr><td>Torque with the rotor held</td><td>0.421 N·m</td><td><b>1.274 N·m</b> as he measured it</td></tr>
+<tr><td>Torque for each amp</td><td></td><td>0.092 N·m per amp at 90 KV <span class='mine'>(our sum: 8.27 / KV)</span></td></tr>
+<tr><td>Current for 1.274 N·m</td><td></td><td>about 14 A as the driver counts amps (peak of the phase current; 10 A RMS). That is about 144 W of heat in the copper: <b>a few seconds only</b> <span class='mine'>(our sum)</span></td></tr>
+<tr><td>Current to hold all day</td><td></td><td><b>not known.</b> Our torque checks assume 0.45 N·m, about 5 A (17 A/mm² RMS in this wire). Published rules of thumb for small motors are 3 to 8 A/mm² in still or gently moving air and 8 to 12 with forced air, so <b>this figure is a target to prove with a thermometer, not a rating</b> <span class='mine'>(ours)</span></td></tr>
+</table>
+<p>His page gives the wire, the turns, the connection and the measured results. It does not give the order of the teeth, how he took the old winding off, how he
+joined the ends, or what he tested. Those steps below are standard practice for this kind of motor, set against open guides in section 8.</p>
+
+<h3>3.2 What to buy for twelve motors</h3>
+<ul>
+<li><b>Magnet wire, 24 AWG, rated 180 °C or 200 °C.</b> The higher the class, the longer the enamel lasts hot. Know which kind you bought: polyurethane wire (155 or 180 °C) can be tinned straight through its enamel with a hot iron; 200 °C wire cannot and must be scraped or sanded bright. One phase takes about 5.9 m on the teeth (40 turns x 4 teeth x about 37 mm a turn;
+the turn length is our estimate, the tooth has not been measured). Cut <b>7.5 m for each phase</b>, so about 22 m a motor and about <b>270 m for twelve</b>.
+Buy at least 350 m: the first motor or two will be redone.</li>
+<li>Three colours of thin silicone lead wire (18 or 20 AWG) for the leads to the driver, heat-shrink sleeve, thin fibreglass or heat-shrink sleeve for the star joint.</li>
+<li>Thin cyanoacrylate glue or winding varnish to lock the finished coils. High-temperature varnish (open guides use this), or Kapton tape or a little epoxy (our suggestion), to repair the stator's coating if it gets scratched.</li>
+<li>Do not reuse the old wire.</li>
+</ul>
+
+<h3>3.3 Take the motor apart and strip it</h3>
+<ol>
+<li><b>Photograph the motor</b> from both ends before touching it, with the leads in view.</li>
+<li>Remove the circlip or the screw on the shaft at the stator end. Pull the rotor (the bell with the magnets) straight off. It pulls back hard: keep fingers clear and
+put the bell down away from steel swarf and screws. Do not let the magnets snap onto the stator.</li>
+<li>Find the three places where the old winding's ends are soldered to the leads. Unsolder them or cut them.</li>
+<li>Unwind the old wire tooth by tooth. <b>Count the turns on the first tooth</b> as you take them off (it should be 22) and note which way they go round the tooth:
+this checks the motor against the recipe before you commit wire to it. Check too whether the old winding was joined as a delta (three joints of two wires each) as the recipe says.</li>
+<li>Look at every tooth and slot. The stator is coated (usually green or blue epoxy) so the wire never touches bare steel. <b>Any bare metal at a slot's edge must be
+covered</b> with a strip of Kapton or a thin coat of epoxy, and left to cure, before winding. A scratch there is where a rewound motor shorts.</li>
+<li>Number the teeth 1 to 12 with a marker on the stator's hub, going clockwise with the lead side facing you.</li>
+</ol>
+
+<h3>3.4 Wind it</h3>
+<img class="wide" src="img/winding.png" alt="Which tooth belongs to which phase, and which way each is wound">
+<ol>
+<li>Cut three 7.5 m lengths of wire. Hold the stator on a bolt through its hub in a vice, or on a wooden dowel, so both hands are free.</li>
+<li><b>Trial-wind one tooth first.</b> 40 turns of 24 AWG is about 14 % more copper on a tooth than the motor came with (8.2 against 7.2 mm²), so it only fits if the turns lie neatly.
+Wind tooth 1, see that the last turn sits below the tooth's tip and clear of its neighbours' space, then unwind it and start for real.</li>
+<li><b>Every phase is the same four moves:</b> 40 turns clockwise on its first tooth, 40 anticlockwise on the next tooth, carry the wire round the hub side of the stator to the tooth
+six places on from the first, 40 turns anticlockwise there, 40 clockwise on the tooth after it. "Clockwise" here always means as you look in at the tooth's tip from outside the stator.
+Only the direction of one tooth against another matters, so keep to one way of looking.</li>
+<li><b>Phase A starts on tooth 1.</b> Leave 150 mm of wire free as the lead. Tooth 1 clockwise, tooth 2 anticlockwise, round to tooth 7 anticlockwise, tooth 8 clockwise. Leave 150 mm free and cut.
+Tag the two ends "A start" and "A end".</li>
+<li>Lay the first layer turn beside turn from the root of the tooth out to its tip, the second layer back down, and so on. Keep every turn <b>snug but not hard-pulled</b>: wire dragged tight
+over a tooth's corner cuts through its own enamel. Press each layer down with the wooden stick, never with metal. Expect about three layers <span class="mine">(our estimate from the motor's size)</span>.</li>
+<li>Count out loud, or put a tally mark on tape every ten turns, <b>on every tooth</b>. A tooth with 39 or 41 turns makes the motor run rough, and it cannot be seen afterwards.</li>
+<li><b>Before starting the next phase</b>, put the meter between the wire's bare end and the stator's steel: it must read open circuit. Finding a short now costs one phase, not three.</li>
+<li><b>Phase B starts on tooth 9:</b> tooth 9 clockwise, tooth 10 anticlockwise, round to tooth 3 anticlockwise, tooth 4 clockwise. Tag the ends and test to the steel.</li>
+<li><b>Phase C starts on tooth 5:</b> tooth 5 clockwise, tooth 6 anticlockwise, round to tooth 11 anticlockwise, tooth 12 clockwise. Tag the ends and test to the steel.</li>
+<li>Check that no turn stands proud of the teeth's tips. The magnets pass about half a millimetre from them.</li>
+</ol>
+<p class="small">The rule behind the order: read the teeth round the stator as A a b B C c a A B b c C, where a capital is one direction and a small letter the other. Two neighbouring teeth of one phase
+are always wound opposite ways. Starting the three phases on teeth 1, 9 and 5 is what lets all three be wound with the same moves; a phase started on tooth 3 with those moves would come out reversed.</p>
+
+<h3>3.5 Join the ends</h3>
+<ol>
+<li><b>Star point.</b> Bring the three "end" wires together. Scrape or sand the enamel off the last 10 mm of each until the copper is bright all the way round, twist them,
+solder them, and cover the joint with sleeve. The star point connects to nothing else. Tuck it against the windings where it cannot touch the rotor, and tie it down with thread or glue. Then check with the meter that each of the three leads connects to it.</li>
+<li><b>Leads.</b> Scrape the three "start" wires the same way. Solder each to a silicone lead and sleeve each joint. Anchor the leads to the stator so a pull on a lead never
+reaches a coil.</li>
+<li>Wick thin glue or varnish into the coils so turns cannot move, and let it cure fully before closing the motor.</li>
+</ol>
+
+<h3>3.6 Test before it goes anywhere near the leg</h3>
+<table>
+<tr><th>Check</th><th>How</th><th>Pass</th></tr>
+<tr><td>No short to the stator</td><td>Meter on its highest ohm range, one probe on bare stator steel, the other on each lead in turn.</td><td>Open circuit on all three.</td></tr>
+<tr><td>Three phases alike</td><td>Measure lead to lead, all three pairs. A plain multimeter cannot read this well: pass 1 A from a bench supply through a pair and measure the volts across it.</td><td>Each pair about 1.0 ohm cold <span class='mine'>(our estimate from the wire length)</span>, and the three within 5 % of each other. One pair 10 % or more off is a fault: a short between turns or a miscount.</td></tr>
+<tr><td>Turns freely</td><td>Refit the rotor and circlip. Spin it by hand with the leads apart.</td><td>Smooth, even notches, no scraping.</td></tr>
+<tr><td>Drag with the leads shorted</td><td>Twist all three leads together and spin by hand.</td><td>Clearly stiffer than before, and evenly stiff all the way round. Lumpy means a short between turns; no extra drag means a broken phase.</td></tr>
+<tr><td>KV</td><td>Spin the rotor with a drill at a steady speed and read the AC volts (RMS) between two leads. KV = rpm / (1.414 x volts). Do all three pairs. Hobby pages add a 0.95 factor: leave it out, the driver's formula does not use it. An oscilloscope is safer than a cheap meter at these frequencies, and gives the speed too: rpm = 60 x frequency / 7.</td><td>Between 90 and 106, the three pairs alike. All twelve motors within a few percent of each other.</td></tr>
+<tr><td>Direction and sense</td><td>Left for the driver's own calibration (section 6).</td><td></td></tr>
+</table>
+<p><b>Write the KV on each motor.</b> The driver needs the torque for each amp, which is 8.27 divided by the KV you measured.</p>
+<div class="wait">Waits on drawing: the driver reads the motor's angle from a small magnet on the end of the motor's shaft. The holder for that magnet and the
+board's exact distance from it are not in the model yet.</div>
+</section>
+<section>
+<h2 style="margin-top:18px">4. The rope: what to cut, and how it is wound</h2>
+<h3>4.1 The rope</h3>
+<p>Use only <b>Mastrant-M 1 mm</b>: a core of Dyneema DM20 fibre inside a braided polyester cover. DM20 is the grade made not to creep, which matters here because every rope stays
+under tension for the robot's whole life. Ordinary Dyneema (SK75, SK78) slowly lengthens under a steady pull and the joints would go slack. The maker's no-creep claim is for
+loads under 20 % of the breaking load and temperatures under 40 °C; our standing tension is 16 %, and the motor drum should not be left hot. The rope measures
+about 1.3 mm across, breaks at about 981 N (100 kg) and its maker gives a working load of 294 N (30 kg).
+One 100 m spool does every joint many times over.</p>
+
+<h3>4.2 Cut list for one leg</h3>
+<table>
+<tr><th>Rope</th><th>Cut</th><th>Mark from one end at</th><th>Of which: on the sector's rim</th><th>free between the drums</th><th>round the motor drum</th><th>tail at each end</th></tr>
+<tr><td>Hip</td><td><b>670 mm</b></td><td>104, <b>335</b>, 566 mm</td><td>226.2 mm</td><td>2 x 37.5 mm</td><td>160.3 mm (4.9 turns)</td><td>104 mm</td></tr>
+<tr><td>Knee</td><td><b>670 mm</b></td><td>101, <b>335</b>, 569 mm</td><td>231.9 mm</td><td>2 x 37.5 mm</td><td>160.3 mm (4.9 turns)</td><td>101 mm</td></tr>
+<tr><td>Abduction, two the same</td><td><b>2 x 460 mm</b></td><td>102, <b>230</b>, 358 mm</td><td>71.2 mm</td><td>2 x 29.1 mm</td><td>126.7 mm (3.87 turns)</td><td>102 mm</td></tr>
+<tr><td><b>One leg</b></td><td><b>2.26 m</b></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td><b>Four legs</b></td><td><b>9.0 m</b></td><td></td><td></td><td></td><td></td><td></td></tr>
+</table>
+<p>The middle mark (bold) sits at the middle of the turns on the motor drum when the joint is at the middle of its travel. The two outer marks then sit exactly at the
+two ends of the sector's rim. The tail beyond each outer mark goes round the rim's rounded end, across to the tensioner's clamp screw and once round it (about 50 mm in all),
+and leaves a hand's hold for pulling out the slack and knotting. The reference test stand, an 8 to 1 drive with a smaller sector, uses about 760 mm for its one rope,
+so these lengths are of the same order.</p>
+
+<h3>4.3 Prepare each rope</h3>
+<ol>
+<li>Pull rope off the spool without twisting it. Measure against a steel rule laid flat, with the rope pulled straight but not stretched.</li>
+<li>Cut with a sharp blade. <b>Seal each cut end</b> at once: hold it near the side of a lighter flame until the polyester cover melts back into a small bead over the core, then roll the bead
+between wet fingers so it is no thicker than the rope. A fat bead will not go through the tensioner's hole. A drop of thin cyanoacrylate on the end does the same job without heat.</li>
+<li>Make the three marks from the table with a fine marker. Go right round the rope so a mark can be seen from any side.</li>
+<li><b>Pre-stretch.</b> A new braid is loose: the first time it is loaded the strands bed down and the rope gets a little longer for good. Take that out now, not in the
+leg. Tie a loop in each tail, hang the rope from a hook and hang about 20 kg from it for an hour (use the luggage scale to check the load; stay under the maker's 30 kg).
+Aaed Musa pre-stretches his ropes for the same reason; he gives no load or time. <span class="mine">(The load and time are our choice.)</span></li>
+<li>Check the marks against the rule again afterwards. If the outer marks have moved apart by more than 2 mm, re-mark from the middle mark.</li>
+</ol>
+
+<h3>4.4 Where the rope runs</h3>
+<img class="wide" src="img/rope_hip.png" alt="The hip rope's path at the middle and the end of travel">
+<p>Follow one rope from end to end: <b>tensioner</b> inside the rim, round the <b>rim's end</b>, along the outside of the <b>rim</b>, off the rim and across the 6 mm gap
+to the <b>far side of the motor drum</b>, about five turns round the drum in its screw-thread groove (four on abduction), off the drum's other side, across the gap again, on to the rim, along
+it to the <b>other end</b>, round it, to the <b>second tensioner</b>. The two free lengths cross each other between the drums, so the motor and the sector turn opposite ways.</p>
+<img class="wide" src="img/drum.png" alt="The motor drum with the rope's turns at the two ends of travel">
+<p>As the joint moves, rope comes off one side of the rim, goes round the drum and is laid on the other side of the rim. The number of turns on the drum never changes.
+The turns only travel along the drum, 11.6 mm for the hip from one end of the travel to the other. On the rim the rope therefore lies as a
+very shallow screw thread too, not in a straight line round it.</p>
+<div class="two">
+<div><img src="img/groove_drum.png" alt="The hip motor's drum and the hip sector's rim with the rope in their grooves"></div>
+<div><p class="small">The hip motor's drum and the hip sector's rim as they are now drawn, with the rope at the middle of the travel. The drum has a raised lip at each end of its groove.
+On the rim the rope's two runs lie in two parallel grooves, about 20.9 mm apart at their widest; the empty lengths of groove are where the rope lies at other joint angles.</p></div>
+</div>
+<img class="wide" src="img/rope_abduction.png" alt="The abduction rope's path">
+
+<h3>4.5 The grooves, as drawn, and the print files</h3>
+<p>The grooves are now in the drawing (<code>cad/capstan_leg_print.py</code>). That file also lays the rope in them as a 1.3 mm tube at the middle and both ends of each joint's travel
+and checks that the tube lies on the groove's bottom and cuts into nothing; it does, on all three joints.</p>
+<table>
+<tr><th>Joint</th><th class="n">Turns held on the drum</th><th class="n">Groove pitch, mm</th><th class="n">Turns of groove cut on the drum</th><th class="n">Rim's thread: mm for a whole turn of the sector</th><th class="n">Rim grooves set outward, mm</th><th class="n">Angle the rope meets its groove at</th><th class="n">Rim width used, mm</th><th class="n">Rim left past the rope at the end of travel, mm</th></tr>
+<tr><td>Hip</td><td class="n">4.9</td><td class="n">1.9</td><td class="n">12</td><td class="n">39.9</td><td class="n">1.2</td><td class="n">1.5°</td><td class="n">24.8 of 26</td><td class="n">13.1</td></tr>
+<tr><td>Knee</td><td class="n">4.9</td><td class="n">1.9</td><td class="n">12.2</td><td class="n">39.9</td><td class="n">1.1</td><td class="n">1.7°</td><td class="n">24.8 of 26</td><td class="n">13.1</td></tr>
+<tr><td>Abduction (two ropes)</td><td class="n">3.9</td><td class="n">1.9</td><td class="n">6.9</td><td class="n">22.8</td><td class="n">0.3</td><td class="n">2.8°</td><td class="n">26.8 of 28</td><td class="n">3</td></tr>
+</table>
+<ul>
+<li><b>Groove:</b> round-bottomed, 1.43 mm wide (10 % wider than the rope) and 1 mm deep, on drums and rims alike, with 0.47 mm of print between
+neighbouring turns on the drum. The drum's groove is 9.1 mm across at its root, so the rope's centre runs at 5.2 mm radius; on the rims it runs at
+109.2 mm (legs) and 62.4 mm (abduction).</li>
+<li><b>Pitch 1.9 mm</b> on all three drums (the first issue said 2.3 mm, then proposed 2.0). The finer pitch is what makes the band fit on the rims with room to do the next point.</li>
+<li><b>The rim's grooves are set outward.</b> The rope leaves the small drum along its screw-thread groove, at a slant of 3.3°. If the rim's two grooves sat square opposite the drum's,
+the rope would meet each of them at that angle and rub on the groove's edge. So each run's groove on the rim is moved outward by the amount in the table, as far as the rim's width allows, which leaves the rope
+meeting its grooves at 1.5° (hip), 1.7° (knee) and 2.8° (abduction). <span class="ours">(About 2° is the figure usually quoted for wire rope on grooved drums; we opened no source for it,
+and none exists for this rope on printed grooves. The abduction joint is over it; see section 7.)</span></li>
+<li><b>Hand:</b> the rim's two grooves are two parallel shallow threads of the <b>opposite hand</b> to the motor drum's thread, as on a pair of meshing helical gears. A right leg's parts are the mirror image of a left leg's.</li>
+<li><b>Ends of the drum:</b> half a spare turn of groove and a raised lip at each end. A published failure of a copied drive was the turns feeding off the end of the drum.</li>
+<li><b>Ends of the rim:</b> each groove runs straight on past the last point the rope ever leaves from, so the rope can lift out of it cleanly, then round the rim's rounded end in a small channel.</li>
+</ul>
+<h3>Print files for the rope parts</h3>
+<p>In <code>cad/stl/capstan_dog_knees_back/print/</code>, in millimetres, each lying as it should on the printer's bed. L is a left leg's part as drawn and R its mirror image; A is the front left and back right
+abduction and B its mirror image. The sliders come in two hands (a, b) and two kinds: plain, and "crossed" for the two abduction rope ends that reach their slider from over it.</p>
+<table>
+<tr><th>File</th><th>Size on the bed, mm</th><th class="n">For one robot</th><th>Where</th><th>On the bed</th><th>Print</th></tr>
+<tr><td><code>hip_drum_L.stl</code></td><td>36 x 36 x 59</td><td class="n">2</td><td>left legs</td><td>axis upright, flange down</td><td>solid (100 percent), 0.12 mm layers, no supports</td></tr>
+<tr><td><code>hip_sector_L.stl</code></td><td>195 x 131.2 x 26</td><td class="n">2</td><td>left legs</td><td>flat on a side face, axis upright</td><td>0.2 mm layers, 4 walls, 40 percent infill, no supports; the layers then run round the rim, along the rope</td></tr>
+<tr><td><code>hip_drum_R.stl</code></td><td>36 x 36 x 59</td><td class="n">2</td><td>right legs</td><td>axis upright, flange down</td><td>solid (100 percent), 0.12 mm layers, no supports</td></tr>
+<tr><td><code>hip_sector_R.stl</code></td><td>195 x 131.2 x 26</td><td class="n">2</td><td>right legs</td><td>flat on a side face, axis upright</td><td>0.2 mm layers, 4 walls, 40 percent infill, no supports; the layers then run round the rim, along the rope</td></tr>
+<tr><td><code>knee_drum_L.stl</code></td><td>36 x 36 x 59.3</td><td class="n">2</td><td>left legs</td><td>axis upright, flange down</td><td>solid (100 percent), 0.12 mm layers, no supports</td></tr>
+<tr><td><code>knee_sector_L.stl</code></td><td>198.4 x 168.5 x 28.5</td><td class="n">2</td><td>left legs</td><td>flat on a side face, axis upright</td><td>0.2 mm layers, 4 walls, 40 percent infill, no supports; the layers then run round the rim, along the rope</td></tr>
+<tr><td><code>knee_drum_R.stl</code></td><td>36 x 36 x 59.3</td><td class="n">2</td><td>right legs</td><td>axis upright, flange down</td><td>solid (100 percent), 0.12 mm layers, no supports</td></tr>
+<tr><td><code>knee_sector_R.stl</code></td><td>198.4 x 168.5 x 28.5</td><td class="n">2</td><td>right legs</td><td>flat on a side face, axis upright</td><td>0.2 mm layers, 4 walls, 40 percent infill, no supports; the layers then run round the rim, along the rope</td></tr>
+<tr><td><code>abduction_drum_A.stl</code></td><td>36 x 36 x 33.7</td><td class="n">2</td><td>front left, back right</td><td>axis upright, flange down</td><td>solid (100 percent), 0.12 mm layers, no supports</td></tr>
+<tr><td><code>abduction_sector_A.stl</code></td><td>86.7 x 86.7 x 28</td><td class="n">2</td><td>front left, back right</td><td>flat on a side face, axis upright</td><td>0.2 mm layers, 4 walls, 40 percent infill, no supports; the layers then run round the rim, along the rope</td></tr>
+<tr><td><code>abduction_drum_B.stl</code></td><td>36 x 36 x 33.7</td><td class="n">2</td><td>front right, back left</td><td>axis upright, flange down</td><td>solid (100 percent), 0.12 mm layers, no supports</td></tr>
+<tr><td><code>abduction_sector_B.stl</code></td><td>86.7 x 86.7 x 28</td><td class="n">2</td><td>front right, back left</td><td>flat on a side face, axis upright</td><td>0.2 mm layers, 4 walls, 40 percent infill, no supports; the layers then run round the rim, along the rope</td></tr>
+<tr><td><code>slider_a.stl</code></td><td>9 x 10.9 x 8.5</td><td class="n">12</td><td>tensioners (section 4.6)</td><td>the nut's recess down, the face the rope is clamped on up</td><td>solid, 0.12 mm layers, no supports</td></tr>
+<tr><td><code>slider_b.stl</code></td><td>9 x 10.9 x 8.5</td><td class="n">12</td><td>tensioners (section 4.6)</td><td>the nut's recess down, the face the rope is clamped on up</td><td>solid, 0.12 mm layers, no supports</td></tr>
+<tr><td><code>slider_crossed_a.stl</code></td><td>9 x 10.9 x 8.5</td><td class="n">4</td><td>tensioners (section 4.6)</td><td>the nut's recess down, the face the rope is clamped on up</td><td>solid, 0.12 mm layers, no supports</td></tr>
+<tr><td><code>slider_crossed_b.stl</code></td><td>9 x 10.9 x 8.5</td><td class="n">4</td><td>tensioners (section 4.6)</td><td>the nut's recess down, the face the rope is clamped on up</td><td>solid, 0.12 mm layers, no supports</td></tr>
+<tr><td><code>thigh_L.stl</code></td><td>211.9 x 211.7 x 112.2</td><td class="n">2</td><td>left legs</td><td>lying, the hub upright, the outboard face (the one with the lip) down, turned 45.5 degrees to fit: 211.9 mm square</td><td>0.2 mm layers, 4 walls, 40 percent infill; supports under the beam (44.5 mm) and the cheek; keys and hub need none</td></tr>
+<tr><td><code>hip_sector_retainer_L.stl</code></td><td>53.4 x 32.5 x 2.4</td><td class="n">2</td><td>left legs</td><td>flat</td><td>solid, 0.2 mm layers, no supports</td></tr>
+<tr><td><code>thigh_R.stl</code></td><td>211.9 x 211.7 x 112.2</td><td class="n">2</td><td>right legs</td><td>lying, the hub upright, the outboard face (the one with the lip) down, turned 45.5 degrees to fit: 211.9 mm square</td><td>0.2 mm layers, 4 walls, 40 percent infill; supports under the beam (44.5 mm) and the cheek; keys and hub need none</td></tr>
+<tr><td><code>hip_sector_retainer_R.stl</code></td><td>53.4 x 32.5 x 2.4</td><td class="n">2</td><td>right legs</td><td>flat</td><td>solid, 0.2 mm layers, no supports</td></tr>
+</table>
+<p class="small">The settings are our starting point, not tested. Aaed Musa printed his small drums solid in carbon-filled PET because they are the highest-stressed printed part; ours have a 6 mm steel pin down the middle to carry the rope's pull.
+Printed upright, a drum's far lip has a 45° underside so it needs no support. The sectors print flat so their layers run round the rim, along the rope. <b>The hip sector's file now carries the ring that joins it to the thigh</b>, and the table lists the thigh and the small retainer plate with it (section 5.2).
+The parts that are cut to fit the bed, and the carriage's end plates and skins, are listed in sections 5.1 and 5.3.</p>
+
+<h3>4.6 Winding a rope on to a joint, step by step</h3>
+<p>This is the method of Aaed Musa's capstan test stand, adapted to our sector and our own tensioner. The hip is described. The knee and each abduction rope go the same way.</p>
+<img class="wide" src="img/tensioner.png" alt="A tensioner cut through its pull screw, slack and tight">
+<div class="two">
+<div><img src="img/tensioner_view.png" alt="One tensioner of the knee sector seen from its open side"></div>
+<div>
+<p><b>How a tensioner works.</b> Each rope end comes off the rim over the rim's rounded end, turns back under the rim and is clamped to a small printed <b>slider</b> (orange). The slider sits in a pocket in the block under the rim.
+One <b>pull screw</b> goes in through a hole in the rim's end, through the slider, and into a square nut held in the pocket's far wall. Turning it clockwise draws the slider away from the rim's end and tightens the rope:
+0.5 mm a turn, 8 mm of travel on a hip or knee tensioner (16 mm for the rope, with both ends) and 5 mm on an abduction one (10 mm for the rope).
+The pocket and the nut's slot are open to the rim's side face, so everything goes in from the side. There are no rollers at the rim's ends: the rope slides over the rounded end only while it is being tensioned.</p>
+<p class="small">Checked in the model: the sliders, screws and drum lips touch no other part of the leg or the body at 145 poses over the joints' ranges, and every pull screw can be reached with a straight 2.5 mm key at some angle of its own joint.</p>
+</div>
+</div>
+<p><b>Fit the tensioners first</b>, before any rope:</p>
+<ol>
+<li>Push an <b>M3 square nut</b> into the slot in each pocket's far wall, and an <b>M3 hexagon nut</b> into the recess in the back of each slider.</li>
+<li>Put each slider into its pocket from the side, nut inwards, its cut-back corner towards the rim's end. On the abduction sector the two inner rope ends take the "crossed" sliders.</li>
+<li>Put a small washer on an <b>M3 x 25</b> screw (M3 x 20 on the abduction sector), pass it through the hole in the rim's end and through the slider, and turn it <b>two turns only</b> into the square nut.
+The slider is now at the front of its pocket with its whole travel left.</li>
+<li>Start an <b>M3 x 10</b> screw with a small washer two turns into each slider's side. This is the rope's clamp.</li>
+</ol>
+<p><b>Then wind:</b></p>
+<ol>
+<li><b>Set the joint to the middle of its travel</b> and lock it there. The middle is where the two ends of the rim are the same distance from the motor drum.
+For the hip that is the thigh about 42.5° back from straight down; for the knee, 86.5° of bend.
+Use a printed jig or a clamp. The sector must not turn while you wind.</li>
+<li><b>Check both sliders are right forward</b> (pull screws two turns in), so each has its whole travel left for tightening.</li>
+<li><b>Start at the motor drum, with the rope's middle mark.</b> Turn the motor drum by hand until the middle of its groove faces away from the sector. Lay the middle mark
+in the groove there.</li>
+<li><b>Wind towards both ends at once.</b> From the middle mark, lay about two and a half turns in the groove going one way along the drum, and two and a half going the other way,
+so that both ends of the rope leave the drum on the side facing the sector. Every turn must sit in its own groove with no turn riding over another. Push the rope down with a
+paper clip, never with a blade. Keep the turns pulled snug with a finger on the drum.</li>
+<li><b>Cross the two ends over</b> in the gap, so the end leaving the left side of the drum goes to the right half of the rim and the other to the left half.
+Look along the motor's axis and compare with the small enlarged view in the drawing above.</li>
+<li><b>Lay each end along the rim</b> in its own groove, out to the rim's end. The outer mark should arrive at the rim's end within a few millimetres. If one mark is short and
+the other over, the drum is not centred: turn the motor drum a little to share the rope out.</li>
+<li><b>Take each tail round the rim's end</b>, in the small channel there, and across to its slider. Lead it <b>once round the clamp screw</b>, between the slider's face and the washer, passing on the hub's side of the screw first
+(as in the drawing above). Pull out all the slack by hand and tighten the clamp screw firmly on the rope. Then tie a <b>figure-of-eight stopper knot</b> in the tail, hard against the screw. The knot is what stops the rope pulling through;
+the turn and the washer keep most of the pull off it. Leave the tail long for now, tucked into the pocket.
+Do not use a bowline, a fisherman's knot or half hitches: in this rope they slip or cost far more strength. <span class="ours">(This clamp is our own design, not a published one: pull-test one clamped and knotted sample in a spare slider to 30 kg before trusting it.)</span></li>
+<li><b>Take up the tension evenly</b>, a turn at a time on one pull screw and then the same on the other, so the middle mark stays at the middle of the drum.
+Each screw is turned with a 2.5 mm hexagon key through the hole in the rim's end. If a slider reaches the back of its pocket before the rope is tight, slacken it, re-clamp the rope shorter and start again.</li>
+<li><b>How tight:</b> the hip and knee ropes want about <b>160 N</b> (16 kg) of standing tension, each abduction rope about <b>96 N</b>. By the rope's published stretch that is about
+<b>2.5 mm</b> of take-up on a hip or knee rope after the slack is gone, about 0.8 mm on an abduction rope, shared between the two tensioners.
+With M3 screws (0.5 mm a turn) that is roughly 2.5 turns on each tensioner for a hip or knee rope. <span class="mine">(Our estimate; set it properly with the slip test below.)</span></li>
+<li><b>Unlock the joint and work it</b> slowly by hand through its whole travel ten times. Watch the rope walk along the drum and stay in its grooves at both ends of the travel.
+It must never climb a groove wall or reach the drum's end.</li>
+<li><b>Re-tension.</b> The knots and the braid settle in those first movements. Bring the tension back, then only now trim the tails to about 15 mm, seal them and put a drop of thin glue on each knot.
+Knot and tail must lie wholly inside the pocket: the next sector passes 1 mm from the rim's side face.</li>
+<li><b>Put a paint mark</b> across the rope and the motor drum at one spot, and another across the rope and the rim's end. These are the slip witnesses.</li>
+</ol>
+
+<h3>4.7 The slip test</h3>
+<p>The rope is not tied to the motor drum in our drawing. It is held there by friction alone, and the standing tension is what makes that friction. Too slack and the drum
+turns inside the rope under load; the joint then loses its zero.</p>
+<ol>
+<li>Clamp the joint's output (thigh or shank) so it cannot move.</li>
+<li>Drive the motor against it, raising the current in steps up to the peak (14 A, 1.274 N·m), a second at a time, both directions.</li>
+<li>After each step look at the paint mark on the drum. <b>If the mark has moved, the rope slipped:</b> add half a turn to each tensioner and repeat.</li>
+<li>If it still slips with half as much take-up again as given above, stop tightening. At the planned tension the rope is already at its maker's working load at peak, so the answer is then a change to the design
+(section 7, point 1), not more tension.</li>
+</ol>
+<table>
+<tr><th>Rope</th><th class="n">Pull at the motor's peak, N</th><th class="n">Standing tension, N</th><th class="n">Tight side at peak, N</th><th class="n">Rope's strength over that</th><th class="n">Share of the maker's working load</th></tr>
+<tr><td>Hip, knee</td><td class="n">245</td><td class="n">160</td><td class="n">283</td><td class="n">3.47 times</td><td class="n">96 %</td></tr>
+<tr><td>Abduction, each of two</td><td class="n">122.5</td><td class="n">96</td><td class="n">157</td><td class="n">6.24 times</td><td class="n">53 %</td></tr>
+</table>
+<p class="small">The standing tension is sized with a friction of 0.08 between rope and drum and four full turns counted as holding (three on abduction, which is why its tension rose from 80 to 96 N in this issue). That is the published figure for bare Dyneema and so a worst case:
+this rope's polyester cover grips about 0.2 on metal, and nobody publishes a figure on printed plastic. If the slip test passes with less tension, use less, but never under 122 N
+on a leg rope (61 N on an abduction rope): below half the peak pull the slack side goes loose and the joint gets backlash.
+A knot in covered Dyneema holds only about half the rope's strength, so the 3.5 times above is on the straight rope; the turn round the clamp screw and the washer are there so the knot does not see the full pull.
+Pull-test one knotted sample to 30 kg before trusting it. Rope makers usually ask for 5 times; we are inside this maker's own working load, but only just.</p>
+
+<h3>4.8 Looking after the ropes</h3>
+<ul>
+<li>Check the paint marks before every session for the first week, then weekly. A moved mark means slip or a creeping knot.</li>
+<li>Re-tension after the first hour of walking. Expect to do it once or twice, then rarely.</li>
+<li>Replace a rope that looks fuzzy where it leaves the drum or at a rim's end. The motor drum is 7 rope thicknesses across, just under the 8 that rope makers ask for a running sheave,
+so bending wear at the drum is the expected way these ropes wear out. Keep four spare cut and marked ropes with the robot.</li>
+<li>After any re-tension, set the joint's zero again.</li>
+</ul>
+</section>
+<section class="page">
+<h2>5. Putting one leg together</h2>
+<h3>5.1 The prints, and fitting them on a 220 mm bed</h3>
+<p>The printer is a Flashforge Adventurer 5M: 220 x 220 x 220 mm. We keep 3 mm clear at each edge of the bed.
+Five parts of a leg are longer than that. <b>None of them is made smaller.</b> Each is cut in two and the halves are joined by dovetail keys: the keys are on one half (male), the sockets in the other (female), and the half
+with the keys slides in across the part's thickness. The put-together part is the size that was drawn, to the last hundredth of a millimetre in the model.</p>
+<img class="fit" src="img/split_leg_1.png" alt="A leg part cut in two: sliding together, and together"><img class="fit" src="img/split_leg_2.png" alt="A leg part cut in two: sliding together, and together"><img class="fit" src="img/split_leg_3.png" alt="A leg part cut in two: sliding together, and together"><img class="fit" src="img/split_leg_4.png" alt="A leg part cut in two: sliding together, and together"><img class="fit" src="img/split_leg_5.png" alt="A leg part cut in two: sliding together, and together">
+<table>
+<tr><th>Part</th><th>As printed, whole, mm</th><th>Pieces on the bed, mm</th><th class="n">Keys</th><th>Files, in <code>print_split/</code></th><th>Carries load</th></tr>
+<tr><td>Carriage outer plate</td><td>314 x 147 x 7</td><td>119 x 117 x 7; 188 x 188 x 7</td><td class="n">2</td><td>carriage_outer_plate_f_L/R.stl, carriage_outer_plate_m_L/R.stl</td><td>yes</td></tr>
+<tr><td>Carriage inner plate</td><td>308 x 134 x 7</td><td>185 x 185 x 7; 93 x 118 x 7</td><td class="n">2</td><td>carriage_inner_plate_f_L/R.stl, carriage_inner_plate_m_L/R.stl</td><td>yes</td></tr>
+<tr><td>Carriage outer skin, piece 1</td><td>294 x 172 x 2</td><td>139 x 139 x 2; 185 x 185 x 2</td><td class="n">3</td><td>carriage_outer_skin_f_L/R.stl, carriage_outer_skin_m_L/R.stl</td><td>no</td></tr>
+<tr><td>Carriage lid</td><td>308 x 122 x 28</td><td>122 x 154 x 28; 122 x 162 x 28</td><td class="n">4</td><td>carriage_lid_f_L/R.stl, carriage_lid_m_L/R.stl</td><td>no</td></tr>
+<tr><td>Shank and foot ball</td><td>326 x 60 x 50</td><td>210 x 211 x 24; 57 x 57 x 50</td><td class="n">1</td><td>shank_f_L/R.stl, shank_m_L/R.stl</td><td>yes</td></tr>
+</table>
+<div class="two">
+<div><img src="img/split_key.png" alt="Two keys close up, and the fit coupon"></div>
+<div>
+<p><b>The test fit.</b> Every joint was put together in the model with its printed surfaces moved in and out by up to 0.15 mm, at key clearances from 0.1 to 0.35 mm.
+The clearance in the files, <b>0.3 mm</b> all round each key, is the smallest at which every joint still goes together by hand with every surface 0.10 mm proud. That is a simulation, not a print.</p>
+<p><b>Print the fit coupon first</b> (<code>fit_coupon_male.stl</code> and <code>fit_coupon_sockets.stl</code>, both flat, with the filament and settings meant for the robot). The bar has six sockets with
+0.1, 0.15, 0.2, 0.25, 0.3, 0.35 mm of clearance, marked by one to six notches. The tightest socket the key pushes into by hand is your printer's clearance.
+If it is not 0.3 mm, tell us the number before printing the cut parts: the files are made again with it in a few minutes.</p>
+<p><b>Joining.</b> Push the keyed half in until the two faces are flush, with slow epoxy on the keys and the cut faces. The keys locate the halves and stop them pulling apart; the glue is what makes the joint stiff.
+Glue the two plates and the shank on a flat surface. <span class="ours">(The cut joints of the plates and the shank have not been put through the load checks: the cuts sit away from the bearings and standoffs, but treat them as the first place to look if a plate cracks.)</span></p>
+</div>
+</div>
+
+<h3>5.2 The hip sector's joint to the thigh</h3>
+<p>The thigh with the hip sector on its top does not fit the bed as one piece, so they are two prints. The joint has to carry the hip's whole torque (25.4 N·m at the motor's peak) and keep the sector's rim true to the hub.
+The thigh keeps its whole head and hub. It gains <b>two dovetail keys</b> on its head, either side of the sector's middle spoke, and a 1 mm <b>lip</b> on its outboard face. The sector loses its hub disc and gains a <b>ring</b>
+(49.2 mm bore, 82 mm outside, 15 mm thick) with a socket for each key.</p>
+<img class="mid" src="img/hip_joint_drawing.png" alt="The hip sector's joint to the thigh, seen along the hub">
+<img class="wide" src="img/hip_joint_parts.png" alt="The thigh, the hip sector and the retainer plate: apart, sliding on, together">
+<p class="small">Left: the three prints (retainer plate, sector, thigh; only the thigh's top is shown). Middle: the sector slides on along the hub from the inboard end. Right: home against the lip, with the retainer plate and its two screws.</p>
+<p><b>How it locates.</b> Each key touches its socket on <b>one flank only</b>, the one drawn blue, with no clearance. Everywhere else there is room: 0.6 mm round the head, 0.6 mm beyond each key's tip,
+0.45 mm beside each key's other side. The rope's pull draws the sector away from the head and seats both blue flanks at once, which centres the rim and takes out the play. With all four flanks touching, the model showed
+the joint would not go together at all once the print was 0.05 mm proud; with two it goes together from -0.10 to +0.10 mm.</p>
+<ol>
+<li><b>Inserts.</b> Press two M3 heat-set inserts (5.7 mm long) into the two 4.0 mm holes in the inboard face of the thigh's head, flush or a hair below the face. Let them cool.</li>
+<li><b>Dry fit.</b> Slide the sector along the hub from the <b>inboard</b> end, sockets over keys, until it stops against the lip. It should go on by hand. If it will not, file the keys' tips and their <b>non-seating</b> sides a little.
+Do not file the blue seating flanks: they set where the rim sits.</li>
+<li><b>Seat it.</b> Pull the sector away from the hub along its middle spoke until both seating flanks touch. Measure from the hub to the rim's groove at the two ends and the middle of the rim: the three should agree within 0.3 mm.
+By the model the rim sits off centre by about 3.49 times the print's surface error (up to 0.39 mm at 0.10 mm), and the rope's length round the rim changes by
+0.66 mm for each millimetre off centre, which the tensioners take up.</li>
+<li><b>Glue it</b> (recommended). Take the sector off, put a thin film of slow epoxy on the two seating flanks and on the lip, slide it home and pull it to its seat again.</li>
+<li><b>Retainer.</b> Lay the printed retainer plate on the head's inboard face, over the ring, and fix it with two <b>M3 x 8 button head</b> screws into the inserts. It stops the sector sliding back along the hub.
+Hold the sector on its seat (a strong rubber band from the rim's middle round the far side of the hub does it) until the glue has set.</li>
+</ol>
+<p class="small">Checked in the model: the sector slides on without cutting the thigh; the ring, keys, lip, retainer and its screws touch no other part at 132 poses over the joints' ranges
+(nearest: the ring 2.15 mm from the crank pin, the keys 1.5 mm from the rod).
+Hand strength checks give 2.23 or better, where 2.0 is asked for peak loads and 1.5 for loads held all the time (a key's seating flank taking the motor's peak alone 2.35, the ring 2.42).
+<b>Without glue</b> the joint stays seated up to about 15.6 N·m by an estimate that leaves friction out; above that the sector can shift by its clearances and comes back when the torque drops. That would be felt as backlash at the hip, so glue it.
+The ring is new material that the model and the simulation do not have: the printed thigh and sector together are 9.4 g lighter than the model counts for them.
+<b>The thigh's print</b> (211.9 x 211.7 x 112.2 mm on the bed, of 214 allowed): lying, the hub upright, the outboard face (the one with the lip) down, turned 45.5 degrees to fit: 211.9 mm square; 0.2 mm layers, 4 walls, 40 percent infill; supports under the beam (44.5 mm) and the cheek; keys and hub need none.
+Printed this way the hub's layers lie across its axis, the weak way for bending; the load check that passes the hub assumes the stronger way. Print the thigh with 5 or more walls and watch the hub's root on the first leg.</p>
+
+<h3>5.3 The carriage's frame: every screw</h3>
+<p>The carriage is two plates 98.2 mm apart with the motors and sectors between them, closed by two end plates, a lid and a thin outer skin. This is how they are held:</p>
+<img class="fit" src="img/frame_screws.png" alt="Where every screw of the carriage's frame goes">
+<img class="wide" src="img/frame_parts.png" alt="The frame's prints apart, together, and an end plate with its standoff">
+<p class="small">Left: the frame's prints apart; the end plates (orange) drop on to the inner plate's tabs, then the outer plate, the skin and the lid follow. Middle: together. Right: an end plate from inside the carriage, its boss with the standoff part way in; the inner plate is grey.</p>
+<ul>
+<li><b>Four standoffs</b>, stock 100 mm long, tapped M4 in both ends. The plates stay where they were drawn: each end of a standoff sits in a round pocket 0.9 mm deep, which also locates it. No standoff has to be cut.</li>
+<li><b>Outer plate:</b> one M4 x 12 countersunk screw into each standoff, flush with the outer face.</li>
+<li><b>End plates:</b> the two end standoffs run inside the end plates. Each end plate has a boss that wraps its standoff, so the standoff ties it to both plates. At the inboard end the screw's hole lies partly in the end plate and partly in the inner plate's end;
+a countersunk M4 x 12 seats in both and sits flush, which it must, because the board cover stands 3 mm from it. Each end plate is one print with its abduction hub.</li>
+<li><b>Inner plate:</b> two tabs at each end drop into notches in the end plate's inboard edge (male and female, 0.30 mm clearance), so an end plate cannot turn about its standoff. One M4 x 12 button head from the inboard side into each of the two middle standoffs.</li>
+<li><b>Outer skin:</b> the outer plate has a ledge 7 mm wide and 5 mm thick round its arms, under the skin. The skin's four larger pieces are screwed to it with 17 M3 x 5 button heads in heat-set inserts
+(6, 7, 2, 2 on pieces 1 to 4), and stand 0.2 mm clear of the arms all round. The fifth piece is a strip 4 mm tall under the lid's edge, too narrow for a screw: glue it to the ledge.
+The screw heads stand 1.65 mm proud of the skin.</li>
+<li><b>Lid:</b> four M3 x 6 button heads into inserts in the end plates' top edges.</li>
+</ul>
+<table>
+<tr><th>Fasteners, for one leg</th><th class="n">Number</th></tr>
+<tr><td>aluminium standoff, 100 mm long, 10 mm round or 8 mm hexagon, M4 tapped at least 8 mm deep at both ends</td><td class="n">4</td></tr>
+<tr><td>M4 x 12 countersunk screw (ISO 10642): outer plate to all four standoffs, and the inboard end of the two end standoffs</td><td class="n">6</td></tr>
+<tr><td>M4 x 12 button head screw (ISO 7380): inner plate to the two middle standoffs</td><td class="n">2</td></tr>
+<tr><td>M3 heat-set insert, 5.7 mm long, 4.0 mm hole: lid</td><td class="n">4</td></tr>
+<tr><td>M3 x 6 button head screw (ISO 7380): lid</td><td class="n">4</td></tr>
+<tr><td>M3 heat-set insert, 4 mm long, 4.0 mm hole: outer skin</td><td class="n">17</td></tr>
+<tr><td>M3 x 5 button head screw (ISO 7380): outer skin</td><td class="n">17</td></tr>
+<tr><td>M3 heat-set insert, 5.7 mm long, 4.0 mm hole: the hip sector's retainer, in the thigh's head</td><td class="n">2</td></tr>
+<tr><td>M3 x 8 button head screw (ISO 7380): the hip sector's retainer</td><td class="n">2</td></tr>
+</table>
+<table>
+<tr><th>Files, in <code>print_frame/</code></th><th>On the bed, mm</th><th>A robot</th><th>How it lies</th></tr>
+<tr><td><code>end_plate_long_hub_A.stl</code>, <code>_B</code></td><td>104 x 101 x 112</td><td>2 of each</td><td>standing on its inboard edge, the hub lying: supports under the hub only, and a brim</td></tr>
+<tr><td><code>end_plate_short_hub_A.stl</code>, <code>_B</code></td><td>78 x 78 x 112</td><td>2 of each</td><td>standing on its inboard edge, the hub lying: supports under the hub only, and a brim</td></tr>
+<tr><td><code>outer_skin_2_L.stl</code>, <code>_R</code></td><td>131 x 131 x 2</td><td>2 of each</td><td>flat, the outer face down</td></tr>
+<tr><td><code>outer_skin_3_L.stl</code>, <code>_R</code></td><td>68 x 68 x 2</td><td>2 of each</td><td>flat, the outer face down</td></tr>
+<tr><td><code>outer_skin_4_L.stl</code>, <code>_R</code></td><td>68 x 68 x 2</td><td>2 of each</td><td>flat, the outer face down</td></tr>
+<tr><td><code>outer_skin_5_L.stl</code>, <code>_R</code></td><td>62 x 62 x 2</td><td>2 of each</td><td>flat, the outer face down</td></tr>
+</table>
+<p class="small">The outer plate, inner plate, lid and skin piece 1 are in <code>print_split/</code> (section 5.1), cut, with these holes, tabs, pockets and ledge in them. A and B are the two hands of an end plate: A for the front left and back right legs.
+<b>Before assembly</b> press every insert: 17 of 4 mm in the outer plate's ledge, two of 5.7 mm in each end plate's top edge.</p>
+<p class="small">Checked in the model: no print cuts another or a standoff; each part goes on in the order below without cutting what is already there; the new material and the screw heads touch no other part of the leg or the body at 145 poses
+(nearest: 1.5 mm from the knee sector, as the plate itself was). Hand checks: bearing under the outer plate's screws 2.42, the tabs in shear 2.02, where 2.0 is asked.
+An end plate stands on its inboard edge to print, so its hub lies down and its layers run along the hub, the strong way; the wall between the standoff's bore and the end plate's outer face is 0.85 mm, two lines of print.
+Screws that hold printed plastic are tightened gently, about 1 N·m for M4, with thread-locker on the threads in aluminium. 0.4 cm³ of skin that the model draws poking up through the lid's rolled edge is left off the prints.</p>
+
+<h3 style="margin-top:18px">5.4 Assembly, step by step</h3>
+<p>The pictures are rendered from the model: the rear left leg, standing, seen from outside the dog unless the text says otherwise. The part added in each step is orange,
+rope is blue. The pictures show no screws, grooves or tensioner parts: they are rendered from the plain shapes the clash checks use. The order below is the order the parts can physically go together.</p>
+<div class="step">
+<img src="img/s01.png" alt="Inner plate and its bearing">
+<div><h3><span class="num">1</span>Inner plate and its bearing</h3>
+<p>Glue the inner plate's two halves first (section 5.1). Press one 30 x 42 x 7 bearing into the round boss at the bottom of the inner plate, square and flush. Press on the bearing's outer ring only. The two round holes near the plate's ends are where the motors' drums come through.</p>
+</div></div>
+
+<div class="step">
+<img src="img/s02.png" alt="Motors and their drums">
+<div><h3><span class="num">2</span>Motors and their drums</h3>
+<p>Press a 6 mm steel pin through each printed drum until it stands about 8 mm out of the far end. Fix each drum's flange to its motor's bell. Fix each motor's base to the inner plate so the drum points outward. The hip motor is the forward one and the knee motor the rear one, on all four legs.</p><p>Spin each drum by hand and watch its tip: it must run true. A drum that wobbles will throw the rope.</p><div class="wait">Waits on a motor and a board in the hand: the screws and bolt pattern for this step.</div>
+</div></div>
+
+<div class="step">
+<img src="img/s03.png" alt="Driver boards and covers">
+<div><h3><span class="num">3</span>Driver boards and covers</h3>
+<p>Seen from the body's side. One driver board sits behind each motor on the back of the inner plate, with the motor's three leads soldered or screwed to it and its magnet facing the board's sensor. Fit the printed cover over each board. Leave the covers off until the motors have been calibrated if you want to see the boards' lights.</p><div class="wait">Waits on a motor and a board in the hand: the screws and bolt pattern for this step.</div>
+</div></div>
+
+<div class="step">
+<img src="img/s04.png" alt="Thigh with the hip sector">
+<div><h3><span class="num">4</span>Thigh with the hip sector</h3>
+<p>On the bench first, join the hip sector to the thigh and fit its retainer plate (section 5.2). Then slide the thigh's 30 mm hub through the bearing in the inner plate from the outside. The sector's rim now passes 6 mm from the hip motor's drum. Swing the thigh through its travel and check nothing touches.</p><p>Fit the 6 mm pin for the spring's cord across the slot near the knee end of the thigh now, while it is easy to reach.</p>
+</div></div>
+
+<div class="step">
+<img src="img/s05.png" alt="Hip rope">
+<div><h3><span class="num">5</span>Hip rope</h3>
+<p>Wind the hip rope as in section 4.6, on the half of the drum next to the motor. Cut 670 mm, marks at 104, 335 and 566 mm. It is easiest now, with the sector in the open. Take the slack out but leave the final tension until the outer plate is on in step 9: until then the drum's far end is not supported.</p>
+</div></div>
+
+<div class="step">
+<img src="img/s06.png" alt="Knee sector">
+<div><h3><span class="num">6</span>Knee sector</h3>
+<p>Press two 30 x 42 x 7 bearings into the knee sector's hub, one from each side. Slide the sector on to the thigh's hub, in front of the hip sector. It must turn freely on the thigh. Fit the 8 mm crank pin and its steel bush in the crank's eye, 48 mm from the centre.</p>
+</div></div>
+
+<div class="step">
+<img src="img/s07.png" alt="Shank, knee pin and rod">
+<div><h3><span class="num">7</span>Shank, knee pin and rod</h3>
+<p>Join the shank to the thigh with the 10 mm knee pin and its bearings. Put the rod on the crank pin, then pin its lower end to the shank with the second 8 mm pin and bush, 48 mm below the knee. Check the parallelogram: turn the knee sector by hand and the shank must follow it exactly, with no slack felt at either pin.</p>
+</div></div>
+
+<div class="step">
+<img src="img/s08.png" alt="Knee rope">
+<div><h3><span class="num">8</span>Knee rope</h3>
+<p>Wind the knee rope the same way, on the outer half of the knee motor's drum. Cut 670 mm, marks at 101, 335 and 569 mm. Lock the knee at the middle of its travel first. Slack out only, as for the hip.</p>
+</div></div>
+
+<div class="step">
+<img src="img/s09.png" alt="Standoffs, end plates and outer plate">
+<div><h3><span class="num">9</span>Standoffs, end plates and outer plate</h3>
+<p>The end plates go on <b>before</b> the outer plate. Put a standoff into each end plate's boss. Lower each end plate on to its end of the inner plate from the outboard side, so the inner plate's two tabs drop into the notches and the standoff's end drops into its pocket. From the inboard side put an M4 x 12 countersunk screw through the shared hole into the standoff. Screw the two middle standoffs to the inner plate with M4 x 12 button heads from the inboard side.</p><p>Press a 30 x 42 x 7 bearing and two 6 x 19 x 6 bearings into the outer plate. Lower the outer plate on so that the thigh's hub enters the large bearing, both drum pins enter their small bearings and the four standoffs enter their pockets together. Fit the four M4 x 12 countersunk screws, then tighten all eight M4 screws evenly.</p><p><b>Now bring both ropes to full tension</b> and do the slip test (sections 4.6 and 4.7). Swing each joint until the hole in the rim's end points out of the carriage's open edge, and reach the pull screw through it with a long 2.5 mm key.</p>
+</div></div>
+
+<div class="step">
+<img src="img/s10.png" alt="Lid, skin and the abduction sector">
+<div><h3><span class="num">10</span>Lid, skin and the abduction sector</h3>
+<p>Fit the lid with four M3 x 6 button heads. Leave the skin off until the ropes have been re-tensioned after the first hour of walking, because the tensioners are behind it. Then screw the four larger skin pieces to the outer plate's ledge with M3 x 5 button heads and glue the narrow fifth piece under the lid's edge (section 5.3). The abduction hubs are already there: they are part of the end plates. The abduction sector goes on the long hub that reaches into the body's core.</p><div class='wait'>Waits on drawing: the abduction sector's joint to the long hub (it must carry 14.5 N·m; section 7).</div>
+</div></div>
+
+<div class="step">
+<img src="img/s11.png" alt="Knee spring, cord and foot">
+<div><h3><span class="num">11</span>Knee spring, cord and foot</h3>
+<p>Hook the spring's lower end on the 8 mm pin in the fork at the back of the shank. Cut about 300 mm of 3 mm cord. Tie it to the spring's upper hook, lead it up over the round heel at the top of the shank and tie it round the 6 mm pin in the thigh, so that with the knee straight the spring is just at its free length. Between the thigh's pin and the spring's hook the cord is 144 mm long. Fold the knee fully by hand and check the cord stays in the heel's groove.</p><p>Cast the silicone foot over the printed ball on the shank.</p><div class='wait'>Waits on: a catalogue spring (its hooks are not checked), and the foot's mould.</div>
+</div></div>
+
+<div class="step">
+<img src="img/s12.png" alt="On the body: abduction motor and its two ropes">
+<div><h3><span class="num">12</span>On the body: abduction motor and its two ropes</h3>
+<p>Seen from the body's side; the body's core, which holds this motor, is left out of the picture. With the leg's hubs in their three bearings in the body, fit the abduction motor, its drum and its board in the core. Wind the two abduction ropes side by side on the drum and the abduction sector: cut 2 x 460 mm, marks at 102, 230 and 358 mm, leg hanging straight down. Tension the two ropes equally.</p><div class="wait">Waits on a motor and a board in the hand: the screws and bolt pattern for this step.</div>
+</div></div>
+
+<img class="mid" src="img/spring.png" alt="The knee's helper spring and cord">
+</section>
+<section class="page">
+<h2>6. First power-up of one joint</h2>
+<p>Do this on the bench, on one joint, with the leg clamped and nothing in its way.</p>
+<ol>
+<li><b>Before the rope is on</b> (or with the tensioners backed off): connect one driver to its motor and a current-limited 24 V supply. The XDrive Mini runs ODrive firmware (0.5.1), so the
+settings are ODrive's. Its amps are the peak of the phase current, not RMS.
+<table>
+<tr><th>Setting</th><th>Value</th><th>Why</th></tr>
+<tr><td><code>motor.config.motor_type</code></td><td>high current (the default)</td><td>The gimbal type is for motors above 1 ohm a phase and gives no current control.</td></tr>
+<tr><td><code>motor.config.pole_pairs</code></td><td>7</td><td>14 magnets.</td></tr>
+<tr><td><code>motor.config.torque_constant</code></td><td>8.27 / your KV (about 0.092)</td><td>N·m for each amp.</td></tr>
+<tr><td><code>motor.config.calibration_current</code></td><td>3 to 4 A</td><td>The default of 10 A through about 0.5 ohm needs 5 V and the calibration stops with a resistance error.</td></tr>
+<tr><td><code>motor.config.resistance_calib_max_voltage</code></td><td>4 V</td><td>Default is 2 V. Must cover current x resistance and stay under half the supply voltage.</td></tr>
+<tr><td><code>motor.config.current_lim</code></td><td>5 A to begin with</td><td>Raise to 14 A only for the slip test.</td></tr>
+<tr><td><code>motor.config.requested_current_range</code></td><td>25 to 30 A</td><td>Default is 60 A; a smaller range reads small currents more finely. Needs a save and restart. Check the board's own allowed maximum first.</td></tr>
+</table>
+Run the driver's motor calibration and its encoder calibration with the motor free to turn. The resistance it reports is for one phase: about half your lead-to-lead reading.</li>
+<li>Command a slow speed. The motor should turn smoothly both ways and hold a position against a finger.</li>
+<li><b>With the rope on and tensioned:</b> move the joint slowly to each end of its travel under low current and note the motor's angle at each. Set the driver's position limits
+a few degrees inside those. The joint has no hard stops that protect the rope.</li>
+<li><b>Measure the real ratio:</b> turn the joint through a known angle against a protractor or a printed gauge and divide the motor's turns by it. Use the measured ratio in the software, not 21.
+Rope thickness changes under tension, so the real figure will be a few percent off.</li>
+<li>Raise the current limit in steps to 14 A and repeat the slip test.</li>
+<li><b>Heat.</b> With the rotor held, step the current up from 2 A, ten minutes a step, with a thermometer probe against the windings. Stop at the first step where the windings pass 80 °C and call the step before it the motor's all-day current.
+Our torque checks assume 5 A (0.45 N·m); published rules of thumb suggest it may be well under that without a fan. <b>Do this test on the first rewound motor, before winding the other eleven.</b></li>
+<li>Write down for each motor: measured KV, lead-to-lead resistance, the two angle limits, the tension take-up that passed the slip test.</li>
+</ol>
+<div class="wait">The driver's CAN wiring and firmware settings for twelve boards are a separate job, not covered here.</div>
+
+<h2 style="margin-top:18px">7. What changed in this issue, what is still open, and what is still to draw</h2>
+<h3>Drawn and checked in this, the third, issue</h3>
+<ul>
+<li><b>The printer's bed.</b> Every part longer than 220 mm is cut in two with male and female keys and test-fitted in the model at six clearances and five print errors (section 5.1). No part changed size.</li>
+<li><b>The hip sector's joint to the thigh</b> (section 5.2): two keys, a ring, a lip and a screwed retainer, with a test fit over six print errors and three directions of the rope's pull, strength checks and a clash sweep.</li>
+<li><b>The carriage's frame</b> (section 5.3): standoffs, screws, inserts, tabs and the skin's ledge, and a print file for each end plate and skin piece. The end plates are one print with their hubs.</li>
+<li>The model itself (<code>cad/capstan_dog.py</code>) and the walking simulation are <b>not</b> changed by any of this: the ring, ledge, bosses and screws add about 56 g a leg that the simulation does not carry.</li>
+</ul>
+<h3>Drawn and checked in the second issue</h3>
+<ul>
+<li><b>The grooves</b> on the three motor drums and the three sectors, the lips at the drums' ends and the channels round the rims' ends (section 4.5).</li>
+<li><b>The abduction sector's rim</b> now reaches 26° beyond the travel at each end (it was 20°). The rope stays on the rim over the whole ±30°, with 3 mm of rim to spare at the end of travel.
+The leg's clash checks give the same result as before the change.</li>
+<li><b>The rope's band now fits:</b> it needs 24.8 of the 26 mm rim on hip and knee, and 26.8 of 28 mm on abduction.
+To get there the pitch went to 1.9 mm, and the abduction ropes now make four turns in the groove in place of five. With one turn fewer holding, each abduction rope's standing tension rose from 80 to 96 N
+so the grip is the same; its strength over the tight side's load fell from 6.9 to 6.24 times, still inside what we ask.</li>
+<li><b>The tensioners</b> (section 4.6), with every screw, washer and nut, and a print file for each rope part.</li>
+<li>The model, its load checks and the walking tests were run again on the changed drawing. One leg is 27 g heavier (2.712 kg). All load checks that passed before still pass.</li>
+</ul>
+<h3>Two corrections to the first issue</h3>
+<ul>
+<li><b>The rope cannot be locked to the motor drum on hip and knee.</b> The first issue offered, as a choice, to lock the rope's middle in a notch or under a screw at the middle of the groove. That does not work:
+the drum holds 4.9 turns, but turns 6.1 times (hip) and 6.3 times (knee) over the joint's travel, so the rope's middle has left the drum well before either end of the travel.
+The rope is held by friction alone, as on CARA and the Stanford Hapkit, and the slip test in section 4.7 is the proof it needs. On abduction (3.9 turns held, 2 of travel) a lock would be possible; it is not drawn.</li>
+<li><b>The pitch is 1.9 mm, not the 2.0 mm proposed.</b> The first issue's arithmetic did not count the slant at which the rope leaves the small drum (section 4.5). Setting the rim's grooves outward to allow for it took the remaining width.</li>
+</ul>
+<h3>Still open</h3>
+<ol>
+<li><b>Friction on the motor drum.</b> The standing tension of 160 N was sized on a friction of 0.08 with four turns counted, which leaves no margin if the true figure on printed plastic is that low, and the motor's own
+sensor cannot see the rope slip. If the slip test fails at the planned tension, the choices are a larger motor drum (and sector), or two ropes side by side as on abduction. Neither is drawn.</li>
+<li><b>The abduction rope meets its rim grooves at 2.8°</b>, against 1.5° and 1.7° on the legs, because two ropes share that rim and leave little room to set the grooves outward.
+The abduction motor turns only 2 times over its travel and moves little in walking, so we have left it. Watch these ropes for fuzz at the rim first. The remedy, if needed, is three turns held and more tension.</li>
+<li><b>The end spokes</b> of each sector now have a 6.2 mm hole through them for the pull screw's head and key, and a slot for the rope. Their strength with those cuts has not been worked out again.</li>
+<li><b>Fits.</b> The sliders have 0.2 mm of clearance in their pockets and the nuts 0.15 mm in their slots. Print one slider and one sector first and adjust for your printer.</li>
+<li><b>The motor's all-day current</b> (section 6): prove it on the first rewound motor before winding the rest.</li>
+</ol>
+<h3>Still to draw</h3>
+<ul>
+<li><b>The motor's bolt pattern</b> on the inner plate and in the body's core, and <b>how each drum's flange fixes to the motor's bell.</b> This needs a motor in the hand: the maker publishes no dimensioned drawing, and the figures on its
+sales page (four M3 holes in the base on about 25 mm, M3 holes in the bell on about 12 mm, 33.5 mm long against the 38.2 mm Aaed Musa gives) do not agree well enough to print from. Measure with calipers: the base's hole circle and thread,
+the bell's hole circle, thread and number of holes, the shaft's diameter and how far it stands out at each end, the overall length, and where the wires leave. The fixing must be positive (screws into the bell), not a press fit:
+a published failure is a printed drum slipping on its shaft. If the bell's holes really are on 12 mm they fall under the drum's 11.1 mm body, so the flange will need its own design.</li>
+<li><b>The holder for the encoder magnet, and the board's mounting.</b> The driver board is 63 x 58 mm with six 3.3 mm holes and reads a magnet through a window under its middle; no magnet comes with it. The sensor's maker uses an 8 x 3 mm disc magnet
+magnetised across its diameter, 0.5 to 3 mm from the chip. <span class="ours">(Board and magnet figures are from the makers' published pages, read for us in a research pass; check them against the board in the hand.)</span> The holder depends on the motor's rear end, so it waits on the same measurements.</li>
+<li><b>The abduction sector's joint to the long hub.</b> The sector sits on the hub in the model with nothing to carry its 14.5 N·m. It wants a keyed seat like the hip's (section 5.2).</li>
+<li><b>The three board covers and their screws.</b> They wait on the board's own holes.</li>
+<li><b>Load checks of the cut joints</b> in the plates and the shank (section 5.1), and of the thigh's hub as it is printed, with its layers across the axis (section 5.2).</li>
+<li><b>The foot's mould</b>, and a <b>catalogue spring</b> with checked hooks for the knee.</li>
+</ul>
+</section>
+
+<section class="page">
+<h2>8. Set against open documentation</h2>
+<p>Each point of this guide that could be checked was compared with openly published sources on 5 December 2026. "Confirmed" means a source that was opened and read says the same. The sources are put in our own words.
+Not reached: Aaed Musa's videos and paid build guide, the RCGroups forum, and the bavaria-direct winding calculator (offline).</p>
+<h3>What the check changed in this guide</h3>
+<ul><li><b>Winding order.</b> All three phases are now wound with the same four moves, starting on teeth 1, 9 and 5. The first draft started phase B on tooth 3 with its own directions, which is correct but easier to get wrong.</li><li><b>Driver settings.</b> The default calibration current and voltage fail on a motor of about half an ohm a phase. Section 6 now gives settings that work, and says the driver's amps are peak, not RMS.</li><li><b>All-day current.</b> The 5 A (0.45 N·m) figure is several times the published rules of thumb for wire loading. It is now a target to prove on the first motor, before the other eleven are wound.</li><li><b>The rope's surface is polyester</b>, not bare Dyneema. Polyester grips two to three times better, so friction on the motor drum is likely better than the 0.08 assumed. It also seals cleanly with a lighter.</li><li><b>Hand of the rim's thread.</b> It is the opposite hand to the motor drum's, like two meshing helical gears. The first draft said the same hand.</li><li><b>Knot.</b> Bowlines, fisherman's knots and half hitches slip or cut the strength too far in this rope. The first issue used a double figure-of-eight behind three friction turns; with the tensioner as now drawn it is one turn round the clamp screw under a washer, then a figure-of-eight stopper knot, with the tail glued.</li><li><b>Added:</b> a trial tooth before winding, a test to the steel after each phase, a check of the star point, measuring the real ratio after assembly, rope checks tied to the drum's small bend radius, and a note that the no-creep claim holds below 40 °C.</li></ul>
+<h3>Point by point</h3>
+<table>
+<tr><th>What this guide says</th><th>Result</th><th>Source</th></tr>
+<tr><td>Tooth order for 12 teeth and 14 magnets is A a b B C c a A B b c C; neighbouring teeth of a phase are wound opposite ways.</td><td>Confirmed</td><td><a class="url" href="https://en.wikipedia.org/wiki/Outrunner">Wikipedia, Outrunner</a>; <a class="url" href="https://aotenjo.xyz/docs/winder/winding-config/">aotenjo winder docs</a></td></tr>
+<tr><td>Phases can all be wound with the same moves if they start on teeth 1, 5 and 9.</td><td>Confirmed</td><td><a class="url" href="https://www.desfordflyers.co.uk/Rewind.html">Desford Flyers rewind page</a> (its joins fall at those teeth)</td></tr>
+<tr><td>"Clockwise as seen from the tooth's tip", and how to carry the wire from tooth 2 to tooth 7.</td><td>No open source found</td><td>No guide defines a viewpoint or the jumper's route. Only one tooth's direction against another's matters, so this guide fixes its own.</td></tr>
+<tr><td>Star in place of delta divides KV by 1.73; KV falls as turns rise. 335 x 22/40 / 1.73 = 106.</td><td>Confirmed</td><td><a class="url" href="http://fishpepper.de/2017/11/10/tutorial-brushless-motor-rewinding-based-on-a-br1103b/">fishpepper rewinding tutorial</a>; <a class="url" href="https://rftools.io/blog/bldc-winding-turns-wire-gauge-patterns/">rftools</a></td></tr>
+<tr><td>Torque for each amp = 8.27 / KV, and the amp is the peak of the phase current.</td><td>Confirmed</td><td><a class="url" href="https://docs.odriverobotics.com/v/0.5.6/getting-started.html">ODrive 0.5.6, getting started</a>; <a class="url" href="https://discourse.odriverobotics.com/t/where-does-the-formula-for-calculating-torque-come-from/1169">ODrive forum, where the 8.27 comes from</a></td></tr>
+<tr><td>24 AWG is 0.511 mm, 0.205 mm², 84 milliohm a metre.</td><td>Confirmed</td><td><a class="url" href="https://en.wikipedia.org/wiki/American_wire_gauge">Wikipedia, American wire gauge</a></td></tr>
+<tr><td>14 magnets is 7 pole pairs.</td><td>Confirmed</td><td><a class="url" href="https://docs.odriverobotics.com/v/0.5.6/getting-started.html">ODrive 0.5.6, getting started</a></td></tr>
+<tr><td>One unbroken wire a phase; repair the stator's coating first; no reading from any phase to the steel; lead-to-lead resistances alike; scrape the enamel before soldering; flexible leads; lock the coils.</td><td>Confirmed</td><td><a class="url" href="https://www.desfordflyers.co.uk/Rewind.html">Desford Flyers</a>; <a class="url" href="http://fishpepper.de/2017/11/10/tutorial-brushless-motor-rewinding-based-on-a-br1103b/">fishpepper</a>; <a class="url" href="https://trybotics.com/project/Rewinding-a-Brushless-Motor-53061">Rewinding a Brushless Motor</a>; <a class="url" href="https://blog.uavmodel.com/fpv-motor-winding-diagnosis-detecting-burnt-phases-shorts-and-resistance-imbalance-2026-guide/">UAVMODEL winding diagnosis</a></td></tr>
+<tr><td>Measure KV by spinning the motor and reading AC volts between two leads: KV = rpm / (1.414 x volts).</td><td>Partly</td><td><a class="url" href="https://tytorobotics.com/blogs/articles/how-to-calculate-motor-poles-and-brushless-motor-kv">Tyto Robotics</a> and others add an empirical 0.95. The driver's 8.27 has no such factor, so this guide leaves it out.</td></tr>
+<tr><td>The driver's default calibration settings suit this motor.</td><td>Wrong: changed</td><td><a class="url" href="https://raw.githubusercontent.com/odriverobotics/ODrive/fw-v0.5.6/Firmware/MotorControl/motor.hpp">ODrive firmware, motor.hpp</a>: defaults are 10 A and 2 V, which about 0.5 ohm cannot meet. See section 6.</td></tr>
+<tr><td>About 5 A can be held all day (0.45 N·m).</td><td>Not supported</td><td><a class="url" href="https://rftools.io/blog/bldc-winding-turns-wire-gauge-patterns/">rftools</a> gives 3 to 5 A/mm² with no airflow, 5 to 8 with airflow, 8 to 12 forced. 5 A in this wire is about 17 A/mm² RMS. Now stated as a figure to prove by test.</td></tr>
+<tr><td>The ratio is taken to the middle of the rope, not to the bare drum.</td><td>Confirmed</td><td><a class="url" href="https://www.aaedmusa.com/projects/cara">Aaed Musa, CARA</a>: his first drives came out 7.9 and 8.2 to 1 for this reason. He advises measuring the real ratio.</td></tr>
+<tr><td>The rope crosses between the drums (figure of eight) and lies in a screw-thread groove on the motor drum.</td><td>Confirmed</td><td><a class="url" href="https://github.com/aaedmusa/Capstan-Drive">Aaed Musa, Capstan-Drive</a>; <a class="url" href="https://arxiv.org/html/2507.15693">Forte arm paper</a></td></tr>
+<tr><td>The sector's rim needs a shallow thread too, advancing (ratio x drum pitch) a turn.</td><td>Confirmed</td><td><a class="url" href="https://cctomm.ca/2023/CCToMM_M3_Symposium_paper_2.pdf">CCToMM 2023 capstan paper</a>, which also gives its hand: opposite to the motor drum's.</td></tr>
+<tr><td>Rope held on the motor drum by friction alone, about five turns.</td><td>Partly</td><td>Common in open designs: <a class="url" href="https://web.stanford.edu/group/hapkit/files/HapkitAssemblyInstructions_v11_11_15.pdf">Stanford Hapkit</a> uses 3 turns, <a class="url" href="https://www.aaedmusa.com/projects/capstandrive">Aaed Musa</a> says 3 to 5 turns are enough. Other designs lock the cable to the drum, and one paper notes a friction-only drum can slip.</td></tr>
+<tr><td>Friction of 0.08 between rope and drum.</td><td>Partly</td><td><a class="url" href="https://www.samsonrope.com/docs/default-source/technical-bulletins/tb_coeffecient_of_friction.pdf">Samson friction bulletin</a>: bare Dyneema on steel is 0.04 to 0.10. But this rope's surface is polyester (about 0.2 on metal, <a class="url" href="https://practical-sailor.com/?p=818467">Practical Sailor</a>). Nobody publishes either on printed plastic.</td></tr>
+<tr><td>Standing tension must be at least half the peak rope force; work the joint and re-tension.</td><td>Confirmed</td><td><a class="url" href="https://patents.google.com/patent/US20070149328">US 2007/0149328</a>; <a class="url" href="https://psdl.engin.umich.edu/pdf/PreEng-Awtar-CableTension.pdf">Awtar et al., cable tension</a></td></tr>
+<tr><td>Mastrant-M 1 mm: 1.3 mm across, 100 kg break, 30 kg working load, Dyneema DM20.</td><td>Confirmed, with a correction</td><td><a class="url" href="https://www.mastrant.com/our-story/ropes-details">Mastrant rope table</a>: the DM20 is the core; the cover is braided polyester.</td></tr>
+<tr><td>DM20 is the grade that does not creep.</td><td>Confirmed</td><td><a class="url" href="https://www.dyneema.com/design-with-dyneema/dyneema-product-portfolio">Dyneema product list</a>. The maker's claim is for under 40 °C and under 20 % of break.</td></tr>
+<tr><td>New rope beds in and should be pre-stretched and re-tensioned.</td><td>Confirmed</td><td><a class="url" href="https://samsonrope.com/resources/recreational-marine/elongation-and-creep">Samson, elongation and creep</a>; <a class="url" href="https://www.aaedmusa.com/projects/cara2">Aaed Musa, CARA 2.0</a> (he now pre-stretches).</td></tr>
+<tr><td>A knot costs this kind of rope a large share of its strength.</td><td>Confirmed</td><td><a class="url" href="https://www.yacht.de/en/equipment/cordage/tear-test-this-is-how-much-knots-in-ropes-reduce-the-breaking-load/">YACHT knot test</a> on covered Dyneema: double figure-of-eight loses 47 %, bowline 53 %, fisherman's 70 %. <a class="url" href="https://www.ussailing.org/wp-content/uploads/2018/01/Dyneema-Spectra-Lifeline-Revision-Jan-2014.pdf">US Sailing</a>: knots hold 40 to 50 %.</td></tr>
+<tr><td>A 9.1 mm drum is large enough for a 1.3 mm rope (7 to 1).</td><td>Partly</td><td><a class="url" href="https://www.elishawebb.com/Samson%20Rope/RopeUsersManual.pdf">Samson rope user's manual</a>: at least 8 to 1 for a running sheave, 3 to 1 for a fixed surface. Ours is just under the first.</td></tr>
+<tr><td>3.5 times the rope's strength over the tight side's load is enough.</td><td>Partly</td><td>It is inside Mastrant's own working load (3.3 to 1) but under the 5 to 1 that the Samson manual calls the usual minimum.</td></tr>
+<tr><td>Groove shape, pitch and the drum's material.</td><td>Partly</td><td>Round groove at least 10 % wider than the rope (Samson): ours is. Pitch about 1.5 rope thicknesses (<a class="url" href="https://arxiv.org/html/2507.15693">Forte</a>): ours is 1.9 mm, 1.46 thicknesses. Aaed Musa printed CARA's small drums solid in carbon-filled PET because they are the highest-stressed part. Print direction, groove depth and creep of a printed drum: nothing published.</td></tr>
+<tr><td>What goes wrong with printed rope drives.</td><td>Reported failures</td><td><a class="url" href="https://wilsonfabrication.com/open-source-robot-dog/">Wilson Fabrication</a>: the turns fed off the end of the drum and tension was lost; a printed drum slipped on its shaft. <a class="url" href="https://www.chiefdelphi.com/t/dyneema-capstan-drive-issue/518867">Chief Delphi</a>: rope walks and jams on a drum with no groove.</td></tr>
+</table>
+<h3>Sources this guide is built on</h3>
+<ul>
+<li>Aaed Musa, CARA 2.0 (the rewound TYI 5008, the rope, the XDrive Mini): <a class="url" href="https://www.aaedmusa.com/projects/cara2">https://www.aaedmusa.com/projects/cara2</a>.
+The motor figures marked as his in section 3 are from this page. His full build guide is behind a paywall and was not read.</li>
+<li>Aaed Musa, Capstan Drive Test Stand Build Guide (8 to 1), CC BY-NC 4.0. The rope method in section 4.6 follows it in our own words. It is kept outside the repository.</li>
+<li>ODrive documentation and firmware source (the XDrive Mini runs ODrive firmware), for section 6.</li>
+<li>Our own model: <code>cad/capstan_dog.py</code>; the rope parts as printed and their checks: <code>cad/capstan_leg_print.py</code>; the rope lengths: <code>docs/leg-build/rope_plan.py</code>.</li>
+</ul>
+<p class="small">This guide is generated by <code>docs/leg-build/make_leg_guide.py</code> from the model, so its numbers follow the drawing when the drawing changes.</p>
+</section>
+</body>
+</html>

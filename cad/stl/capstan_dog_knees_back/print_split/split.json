@@ -1,0 +1,5135 @@
+{
+ "printer": "Flashforge Adventurer 5M",
+ "bed_mm": [
+  220.0,
+  220.0,
+  220.0
+ ],
+ "kept_clear_at_each_edge_mm": 3.0,
+ "key": {
+  "flank_deg": 25.0,
+  "largest_head_mm": 16.0,
+  "largest_depth_mm": 8.0,
+  "corner_radius_mm": 0.6
+ },
+ "parts": [
+  {
+   "part": "carriage_outer_plate",
+   "what": "carriage's outer plate: holds the hip bearing and the two drums' outer bearings",
+   "carries_load": true,
+   "a_robot": 4,
+   "size_as_drawn_mm": [
+    314.0,
+    7.0,
+    147.0
+   ],
+   "pieces": [
+    {
+     "file": "carriage_outer_plate_m_L.stl",
+     "kind": "male (keys)",
+     "a_robot": 2,
+     "for_legs": "left",
+     "on_the_bed_mm": [
+      118.6,
+      117.3,
+      7.0
+     ],
+     "square_needed_mm": 118.6,
+     "spare_at_each_edge_mm": 50.7,
+     "fits_the_bed": true,
+     "one_body": true,
+     "footing_mm2": 6371.2,
+     "volume_cm3": 41.04
+    },
+    {
+     "file": "carriage_outer_plate_m_R.stl",
+     "kind": "male (keys)",
+     "a_robot": 2,
+     "for_legs": "right",
+     "on_the_bed_mm": [
+      118.6,
+      117.3,
+      7.0
+     ],
+     "square_needed_mm": 118.6,
+     "spare_at_each_edge_mm": 50.7,
+     "fits_the_bed": true,
+     "one_body": true,
+     "footing_mm2": 6371.2,
+     "volume_cm3": 41.04
+    },
+    {
+     "file": "carriage_outer_plate_f_L.stl",
+     "kind": "female (sockets)",
+     "a_robot": 2,
+     "for_legs": "left",
+     "on_the_bed_mm": [
+      188.2,
+      188.3,
+      7.0
+     ],
+     "square_needed_mm": 188.3,
+     "spare_at_each_edge_mm": 15.8,
+     "fits_the_bed": true,
+     "one_body": true,
+     "footing_mm2": 13168.7,
+     "volume_cm3": 83.37
+    },
+    {
+     "file": "carriage_outer_plate_f_R.stl",
+     "kind": "female (sockets)",
+     "a_robot": 2,
+     "for_legs": "right",
+     "on_the_bed_mm": [
+      188.2,
+      188.3,
+      7.0
+     ],
+     "square_needed_mm": 188.3,
+     "spare_at_each_edge_mm": 15.8,
+     "fits_the_bed": true,
+     "one_body": true,
+     "footing_mm2": 13168.7,
+     "volume_cm3": 83.37
+    }
+   ],
+   "joints": [
+    {
+     "overlap_mm3": 0.0,
+     "missing_from_the_part_mm3": 102.69,
+     "added_to_the_part_mm3": 0.0,
+     "size_as_drawn_mm": [
+      314.0,
+      146.996,
+      7.0
+     ],
+     "size_put_together_mm": [
+      314.0,
+      146.996,
+      7.0
+     ],
+     "same_size": true,
+     "cut_faces_touch": true,
+     "gap_between_cut_faces_as_drawn_mm": 0.001,
+     "worst_overlap_while_sliding_in_mm3": 0.0,
+     "held_against_1mm_moves_mm3": {
+      "pulled_apart": 8.57,
+      "sideways_plus": 55.44,
+      "sideways_minus": 55.44
+     },
+     "held": true,
+     "keys": 2,
+     "key_necks_mm": [
+      8.54,
+      3.55
+     ],
+     "key_heads_mm": [
+      16.0,
+      7.3
+     ],
+     "stretches_without_a_key": [],
+     "section_at_the_cut_mm2": 446.9,
+     "section_through_the_keys_necks_mm2": 105.6,
+     "share_left_in_tension": 0.236,
+     "nearest_bore": {
+      "clear_mm": 10.46,
+      "which": "skin screw 8"
+     },
+     "joint": "carriage_outer_plate",
+     "cut": {
+      "across": "x",
+      "at_mm": 44.0,
+      "slides_together_along": "y"
+     },
+     "test_fit": {
+      "overlap_as_drawn_seen_along_the_slide_mm2": 0.0,
+      "by_clearance_then_print_error": {
+       "0.10": {
+        "-0.10": {
+         "gap_between_cut_faces_mm": -0.2,
+         "can_be_pulled_apart_by_mm": 0.98,
+         "sideways_play_mm": 0.46,
+         "centred_off_by_mm": 0.0
+        },
+        "-0.05": {
+         "gap_between_cut_faces_mm": -0.1,
+         "can_be_pulled_apart_by_mm": 0.62,
+         "sideways_play_mm": 0.36,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.00": {
+         "gap_between_cut_faces_mm": 0.0,
+         "can_be_pulled_apart_by_mm": 0.26,
+         "sideways_play_mm": 0.2,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.05": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.02
+        },
+        "+0.10": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.07
+        },
+        "+0.15": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.12
+        }
+       },
+       "0.15": {
+        "-0.10": {
+         "gap_between_cut_faces_mm": -0.2,
+         "can_be_pulled_apart_by_mm": 1.11,
+         "sideways_play_mm": 0.58,
+         "centred_off_by_mm": 0.0
+        },
+        "-0.05": {
+         "gap_between_cut_faces_mm": -0.1,
+         "can_be_pulled_apart_by_mm": 0.75,
+         "sideways_play_mm": 0.46,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.00": {
+         "gap_between_cut_faces_mm": 0.0,
+         "can_be_pulled_apart_by_mm": 0.39,
+         "sideways_play_mm": 0.3,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.05": {
+         "gap_between_cut_faces_mm": 0.1,
+         "can_be_pulled_apart_by_mm": 0.03,
+         "sideways_play_mm": 0.02,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.10": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.05
+        },
+        "+0.15": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.1
+        }
+       },
+       "0.20": {
+        "-0.10": {
+         "gap_between_cut_faces_mm": -0.2,
+         "can_be_pulled_apart_by_mm": 1.24,
+         "sideways_play_mm": 0.7,
+         "centred_off_by_mm": 0.0
+        },
+        "-0.05": {
+         "gap_between_cut_faces_mm": -0.1,
+         "can_be_pulled_apart_by_mm": 0.88,
+         "sideways_play_mm": 0.56,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.00": {
+         "gap_between_cut_faces_mm": 0.0,
+         "can_be_pulled_apart_by_mm": 0.52,
+         "sideways_play_mm": 0.4,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.05": {
+         "gap_between_cut_faces_mm": 0.1,
+         "can_be_pulled_apart_by_mm": 0.16,
+         "sideways_play_mm": 0.12,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.10": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.03
+        },
+        "+0.15": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.08
+        }
+       },
+       "0.25": {
+        "-0.10": {
+         "gap_between_cut_faces_mm": -0.2,
+         "can_be_pulled_apart_by_mm": 1.38,
+         "sideways_play_mm": 0.8,
+         "centred_off_by_mm": 0.0
+        },
+        "-0.05": {
+         "gap_between_cut_faces_mm": -0.1,
+         "can_be_pulled_apart_by_mm": 1.01,
+         "sideways_play_mm": 0.66,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.00": {
+         "gap_between_cut_faces_mm": 0.0,
+         "can_be_pulled_apart_by_mm": 0.65,
+         "sideways_play_mm": 0.5,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.05": {
+         "gap_between_cut_faces_mm": 0.1,
+         "can_be_pulled_apart_by_mm": 0.29,
+         "sideways_play_mm": 0.22,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.10": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.01
+        },
+        "+0.15": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.06
+        }
+       },
+       "0.30": {
+        "-0.10": {
+         "gap_between_cut_faces_mm": -0.2,
+         "can_be_pulled_apart_by_mm": 1.51,
+         "sideways_play_mm": 0.92,
+         "centred_off_by_mm": 0.0
+        },
+        "-0.05": {
+         "gap_between_cut_faces_mm": -0.1,
+         "can_be_pulled_apart_by_mm": 1.14,
+         "sideways_play_mm": 0.78,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.00": {
+         "gap_between_cut_faces_mm": 0.0,
+         "can_be_pulled_apart_by_mm": 0.78,
+         "sideways_play_mm": 0.6,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.05": {
+         "gap_between_cut_faces_mm": 0.1,
+         "can_be_pulled_apart_by_mm": 0.42,
+         "sideways_play_mm": 0.34,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.10": {
+         "gap_between_cut_faces_mm": 0.2,
+         "can_be_pulled_apart_by_mm": 0.06,
+         "sideways_play_mm": 0.04,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.15": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.05
+        }
+       },
+       "0.35": {
+        "-0.10": {
+         "gap_between_cut_faces_mm": -0.2,
+         "can_be_pulled_apart_by_mm": 1.64,
+         "sideways_play_mm": 1.02,
+         "centred_off_by_mm": 0.0
+        },
+        "-0.05": {
+         "gap_between_cut_faces_mm": -0.1,
+         "can_be_pulled_apart_by_mm": 1.28,
+         "sideways_play_mm": 0.88,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.00": {
+         "gap_between_cut_faces_mm": 0.0,
+         "can_be_pulled_apart_by_mm": 0.91,
+         "sideways_play_mm": 0.7,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.05": {
+         "gap_between_cut_faces_mm": 0.1,
+         "can_be_pulled_apart_by_mm": 0.55,
+         "sideways_play_mm": 0.44,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.10": {
+         "gap_between_cut_faces_mm": 0.2,
+         "can_be_pulled_apart_by_mm": 0.19,
+         "sideways_play_mm": 0.14,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.15": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.03
+        }
+       }
+      }
+     },
+     "test_fit_more": {
+      "male 0.3 percent smaller than the female": {
+       "gap_between_cut_faces_mm": 0.0,
+       "can_be_pulled_apart_by_mm": 0.41,
+       "sideways_play_mm": 0.38,
+       "centred_off_by_mm": 0.0
+      },
+      "male 0.3 percent larger than the female": {
+       "gap_between_cut_faces_mm": 0.0,
+       "can_be_pulled_apart_by_mm": 0.37,
+       "sideways_play_mm": 0.32,
+       "centred_off_by_mm": 0.0
+      },
+      "first layer spread 0.2 mm on both pieces (no elephant's foot correction)": {
+       "goes_together": false,
+       "to_file_off_each_surface_mm": 0.1
+      }
+     }
+    }
+   ],
+   "put_together": {
+    "same_size_as_drawn": true,
+    "missing_mm3": 102.69,
+    "added_mm3": -0.0,
+    "share_of_the_part_missing": 0.00082,
+    "worst_overlap_between_pieces_mm3": 0.0
+   }
+  },
+  {
+   "part": "carriage_inner_plate",
+   "what": "carriage's inner plate: holds the hip bearing, both leg motors and their boards",
+   "carries_load": true,
+   "a_robot": 4,
+   "size_as_drawn_mm": [
+    308.0,
+    7.0,
+    134.0
+   ],
+   "pieces": [
+    {
+     "file": "carriage_inner_plate_m_L.stl",
+     "kind": "male (keys)",
+     "a_robot": 2,
+     "for_legs": "left",
+     "on_the_bed_mm": [
+      92.8,
+      118.0,
+      7.0
+     ],
+     "square_needed_mm": 118.0,
+     "spare_at_each_edge_mm": 51.0,
+     "fits_the_bed": true,
+     "one_body": true,
+     "footing_mm2": 7380.5,
+     "volume_cm3": 51.68
+    },
+    {
+     "file": "carriage_inner_plate_m_R.stl",
+     "kind": "male (keys)",
+     "a_robot": 2,
+     "for_legs": "right",
+     "on_the_bed_mm": [
+      92.8,
+      118.0,
+      7.0
+     ],
+     "square_needed_mm": 118.0,
+     "spare_at_each_edge_mm": 51.0,
+     "fits_the_bed": true,
+     "one_body": true,
+     "footing_mm2": 7380.5,
+     "volume_cm3": 51.68
+    },
+    {
+     "file": "carriage_inner_plate_f_L.stl",
+     "kind": "female (sockets)",
+     "a_robot": 2,
+     "for_legs": "left",
+     "on_the_bed_mm": [
+      185.4,
+      185.4,
+      7.0
+     ],
+     "square_needed_mm": 185.4,
+     "spare_at_each_edge_mm": 17.3,
+     "fits_the_bed": true,
+     "one_body": true,
+     "footing_mm2": 12674.0,
+     "volume_cm3": 88.73
+    },
+    {
+     "file": "carriage_inner_plate_f_R.stl",
+     "kind": "female (sockets)",
+     "a_robot": 2,
+     "for_legs": "right",
+     "on_the_bed_mm": [
+      185.4,
+      185.4,
+      7.0
+     ],
+     "square_needed_mm": 185.4,
+     "spare_at_each_edge_mm": 17.3,
+     "fits_the_bed": true,
+     "one_body": true,
+     "footing_mm2": 12674.0,
+     "volume_cm3": 88.73
+    }
+   ],
+   "joints": [
+    {
+     "overlap_mm3": 0.0,
+     "missing_from_the_part_mm3": 139.1,
+     "added_to_the_part_mm3": 0.0,
+     "size_as_drawn_mm": [
+      308.0,
+      134.0,
+      7.0
+     ],
+     "size_put_together_mm": [
+      308.0,
+      134.0,
+      7.0
+     ],
+     "same_size": true,
+     "cut_faces_touch": true,
+     "gap_between_cut_faces_as_drawn_mm": 0.001,
+     "worst_overlap_while_sliding_in_mm3": 0.0,
+     "held_against_1mm_moves_mm3": {
+      "pulled_apart": 14.54,
+      "sideways_plus": 74.21,
+      "sideways_minus": 74.21
+     },
+     "held": true,
+     "keys": 2,
+     "key_necks_mm": [
+      8.54,
+      8.54
+     ],
+     "key_heads_mm": [
+      16.0,
+      16.0
+     ],
+     "stretches_without_a_key": [],
+     "section_at_the_cut_mm2": 462.0,
+     "section_through_the_keys_necks_mm2": 141.6,
+     "share_left_in_tension": 0.306,
+     "nearest_bore": {
+      "clear_mm": 21.77,
+      "which": "standoff 1"
+     },
+     "joint": "carriage_inner_plate",
+     "cut": {
+      "across": "x",
+      "at_mm": 44.0,
+      "slides_together_along": "y"
+     },
+     "test_fit": {
+      "overlap_as_drawn_seen_along_the_slide_mm2": 0.0,
+      "by_clearance_then_print_error": {
+       "0.10": {
+        "-0.10": {
+         "gap_between_cut_faces_mm": -0.2,
+         "can_be_pulled_apart_by_mm": 0.98,
+         "sideways_play_mm": 0.46,
+         "centred_off_by_mm": 0.0
+        },
+        "-0.05": {
+         "gap_between_cut_faces_mm": -0.1,
+         "can_be_pulled_apart_by_mm": 0.62,
+         "sideways_play_mm": 0.36,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.00": {
+         "gap_between_cut_faces_mm": 0.0,
+         "can_be_pulled_apart_by_mm": 0.26,
+         "sideways_play_mm": 0.2,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.05": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.02
+        },
+        "+0.10": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.07
+        },
+        "+0.15": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.12
+        }
+       },
+       "0.15": {
+        "-0.10": {
+         "gap_between_cut_faces_mm": -0.2,
+         "can_be_pulled_apart_by_mm": 1.11,
+         "sideways_play_mm": 0.58,
+         "centred_off_by_mm": 0.0
+        },
+        "-0.05": {
+         "gap_between_cut_faces_mm": -0.1,
+         "can_be_pulled_apart_by_mm": 0.75,
+         "sideways_play_mm": 0.46,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.00": {
+         "gap_between_cut_faces_mm": 0.0,
+         "can_be_pulled_apart_by_mm": 0.39,
+         "sideways_play_mm": 0.3,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.05": {
+         "gap_between_cut_faces_mm": 0.1,
+         "can_be_pulled_apart_by_mm": 0.03,
+         "sideways_play_mm": 0.02,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.10": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.05
+        },
+        "+0.15": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.1
+        }
+       },
+       "0.20": {
+        "-0.10": {
+         "gap_between_cut_faces_mm": -0.2,
+         "can_be_pulled_apart_by_mm": 1.24,
+         "sideways_play_mm": 0.7,
+         "centred_off_by_mm": 0.0
+        },
+        "-0.05": {
+         "gap_between_cut_faces_mm": -0.1,
+         "can_be_pulled_apart_by_mm": 0.88,
+         "sideways_play_mm": 0.56,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.00": {
+         "gap_between_cut_faces_mm": 0.0,
+         "can_be_pulled_apart_by_mm": 0.52,
+         "sideways_play_mm": 0.4,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.05": {
+         "gap_between_cut_faces_mm": 0.1,
+         "can_be_pulled_apart_by_mm": 0.16,
+         "sideways_play_mm": 0.12,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.10": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.03
+        },
+        "+0.15": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.08
+        }
+       },
+       "0.25": {
+        "-0.10": {
+         "gap_between_cut_faces_mm": -0.2,
+         "can_be_pulled_apart_by_mm": 1.38,
+         "sideways_play_mm": 0.8,
+         "centred_off_by_mm": 0.0
+        },
+        "-0.05": {
+         "gap_between_cut_faces_mm": -0.1,
+         "can_be_pulled_apart_by_mm": 1.01,
+         "sideways_play_mm": 0.68,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.00": {
+         "gap_between_cut_faces_mm": 0.0,
+         "can_be_pulled_apart_by_mm": 0.65,
+         "sideways_play_mm": 0.5,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.05": {
+         "gap_between_cut_faces_mm": 0.1,
+         "can_be_pulled_apart_by_mm": 0.29,
+         "sideways_play_mm": 0.22,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.10": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.01
+        },
+        "+0.15": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.06
+        }
+       },
+       "0.30": {
+        "-0.10": {
+         "gap_between_cut_faces_mm": -0.2,
+         "can_be_pulled_apart_by_mm": 1.51,
+         "sideways_play_mm": 0.92,
+         "centred_off_by_mm": 0.0
+        },
+        "-0.05": {
+         "gap_between_cut_faces_mm": -0.1,
+         "can_be_pulled_apart_by_mm": 1.14,
+         "sideways_play_mm": 0.78,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.00": {
+         "gap_between_cut_faces_mm": 0.0,
+         "can_be_pulled_apart_by_mm": 0.78,
+         "sideways_play_mm": 0.6,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.05": {
+         "gap_between_cut_faces_mm": 0.1,
+         "can_be_pulled_apart_by_mm": 0.42,
+         "sideways_play_mm": 0.34,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.10": {
+         "gap_between_cut_faces_mm": 0.2,
+         "can_be_pulled_apart_by_mm": 0.06,
+         "sideways_play_mm": 0.04,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.15": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.05
+        }
+       },
+       "0.35": {
+        "-0.10": {
+         "gap_between_cut_faces_mm": -0.2,
+         "can_be_pulled_apart_by_mm": 1.64,
+         "sideways_play_mm": 1.02,
+         "centred_off_by_mm": 0.0
+        },
+        "-0.05": {
+         "gap_between_cut_faces_mm": -0.1,
+         "can_be_pulled_apart_by_mm": 1.28,
+         "sideways_play_mm": 0.88,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.00": {
+         "gap_between_cut_faces_mm": 0.0,
+         "can_be_pulled_apart_by_mm": 0.91,
+         "sideways_play_mm": 0.7,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.05": {
+         "gap_between_cut_faces_mm": 0.1,
+         "can_be_pulled_apart_by_mm": 0.55,
+         "sideways_play_mm": 0.44,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.10": {
+         "gap_between_cut_faces_mm": 0.2,
+         "can_be_pulled_apart_by_mm": 0.19,
+         "sideways_play_mm": 0.14,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.15": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.03
+        }
+       }
+      }
+     },
+     "test_fit_more": {
+      "male 0.3 percent smaller than the female": {
+       "gap_between_cut_faces_mm": 0.0,
+       "can_be_pulled_apart_by_mm": 0.66,
+       "sideways_play_mm": 0.54,
+       "centred_off_by_mm": 0.0
+      },
+      "male 0.3 percent larger than the female": {
+       "gap_between_cut_faces_mm": 0.0,
+       "can_be_pulled_apart_by_mm": 0.59,
+       "sideways_play_mm": 0.46,
+       "centred_off_by_mm": 0.0
+      },
+      "first layer spread 0.2 mm on both pieces (no elephant's foot correction)": {
+       "goes_together": false,
+       "to_file_off_each_surface_mm": 0.1
+      }
+     }
+    }
+   ],
+   "put_together": {
+    "same_size_as_drawn": true,
+    "missing_mm3": 139.1,
+    "added_mm3": 0.0,
+    "share_of_the_part_missing": 0.00099,
+    "worst_overlap_between_pieces_mm3": 0.0
+   }
+  },
+  {
+   "part": "carriage_outer_skin",
+   "what": "thin skin over the carriage's outer plate (its largest piece; the four small ones fit as drawn)",
+   "carries_load": false,
+   "a_robot": 4,
+   "size_as_drawn_mm": [
+    294.0,
+    2.0,
+    172.05
+   ],
+   "pieces": [
+    {
+     "file": "carriage_outer_skin_m_L.stl",
+     "kind": "male (keys)",
+     "a_robot": 2,
+     "for_legs": "left",
+     "on_the_bed_mm": [
+      139.4,
+      138.9,
+      2.0
+     ],
+     "square_needed_mm": 139.4,
+     "spare_at_each_edge_mm": 40.3,
+     "fits_the_bed": true,
+     "one_body": true,
+     "footing_mm2": 7249.1,
+     "volume_cm3": 14.5
+    },
+    {
+     "file": "carriage_outer_skin_m_R.stl",
+     "kind": "male (keys)",
+     "a_robot": 2,
+     "for_legs": "right",
+     "on_the_bed_mm": [
+      139.4,
+      138.9,
+      2.0
+     ],
+     "square_needed_mm": 139.4,
+     "spare_at_each_edge_mm": 40.3,
+     "fits_the_bed": true,
+     "one_body": true,
+     "footing_mm2": 7249.1,
+     "volume_cm3": 14.5
+    },
+    {
+     "file": "carriage_outer_skin_f_L.stl",
+     "kind": "female (sockets)",
+     "a_robot": 2,
+     "for_legs": "left",
+     "on_the_bed_mm": [
+      184.6,
+      185.3,
+      2.0
+     ],
+     "square_needed_mm": 185.3,
+     "spare_at_each_edge_mm": 17.3,
+     "fits_the_bed": true,
+     "one_body": true,
+     "footing_mm2": 14744.3,
+     "volume_cm3": 29.49
+    },
+    {
+     "file": "carriage_outer_skin_f_R.stl",
+     "kind": "female (sockets)",
+     "a_robot": 2,
+     "for_legs": "right",
+     "on_the_bed_mm": [
+      184.6,
+      185.3,
+      2.0
+     ],
+     "square_needed_mm": 185.3,
+     "spare_at_each_edge_mm": 17.3,
+     "fits_the_bed": true,
+     "one_body": true,
+     "footing_mm2": 14744.3,
+     "volume_cm3": 29.49
+    }
+   ],
+   "joints": [
+    {
+     "overlap_mm3": 0.0,
+     "missing_from_the_part_mm3": 59.62,
+     "added_to_the_part_mm3": 0.0,
+     "size_as_drawn_mm": [
+      294.0,
+      172.049,
+      2.0
+     ],
+     "size_put_together_mm": [
+      294.0,
+      172.049,
+      2.0
+     ],
+     "same_size": true,
+     "cut_faces_touch": true,
+     "gap_between_cut_faces_as_drawn_mm": 0.001,
+     "worst_overlap_while_sliding_in_mm3": 0.0,
+     "held_against_1mm_moves_mm3": {
+      "pulled_apart": 6.23,
+      "sideways_plus": 31.8,
+      "sideways_minus": 31.8
+     },
+     "held": true,
+     "keys": 3,
+     "key_necks_mm": [
+      8.54,
+      8.54,
+      8.54
+     ],
+     "key_heads_mm": [
+      16.0,
+      16.0,
+      16.0
+     ],
+     "stretches_without_a_key": [],
+     "section_at_the_cut_mm2": 197.3,
+     "section_through_the_keys_necks_mm2": 60.7,
+     "share_left_in_tension": 0.308,
+     "nearest_bore": {
+      "clear_mm": 5.2,
+      "which": "skin screw 2"
+     },
+     "joint": "carriage_outer_skin",
+     "cut": {
+      "across": "x",
+      "at_mm": 44.0,
+      "slides_together_along": "y"
+     },
+     "test_fit": {
+      "overlap_as_drawn_seen_along_the_slide_mm2": 0.0,
+      "by_clearance_then_print_error": {
+       "0.10": {
+        "-0.10": {
+         "gap_between_cut_faces_mm": -0.2,
+         "can_be_pulled_apart_by_mm": 0.98,
+         "sideways_play_mm": 0.46,
+         "centred_off_by_mm": 0.0
+        },
+        "-0.05": {
+         "gap_between_cut_faces_mm": -0.1,
+         "can_be_pulled_apart_by_mm": 0.62,
+         "sideways_play_mm": 0.36,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.00": {
+         "gap_between_cut_faces_mm": 0.0,
+         "can_be_pulled_apart_by_mm": 0.26,
+         "sideways_play_mm": 0.2,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.05": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.02
+        },
+        "+0.10": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.07
+        },
+        "+0.15": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.12
+        }
+       },
+       "0.15": {
+        "-0.10": {
+         "gap_between_cut_faces_mm": -0.2,
+         "can_be_pulled_apart_by_mm": 1.11,
+         "sideways_play_mm": 0.58,
+         "centred_off_by_mm": 0.0
+        },
+        "-0.05": {
+         "gap_between_cut_faces_mm": -0.1,
+         "can_be_pulled_apart_by_mm": 0.75,
+         "sideways_play_mm": 0.46,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.00": {
+         "gap_between_cut_faces_mm": 0.0,
+         "can_be_pulled_apart_by_mm": 0.39,
+         "sideways_play_mm": 0.3,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.05": {
+         "gap_between_cut_faces_mm": 0.1,
+         "can_be_pulled_apart_by_mm": 0.03,
+         "sideways_play_mm": 0.02,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.10": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.05
+        },
+        "+0.15": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.1
+        }
+       },
+       "0.20": {
+        "-0.10": {
+         "gap_between_cut_faces_mm": -0.2,
+         "can_be_pulled_apart_by_mm": 1.24,
+         "sideways_play_mm": 0.7,
+         "centred_off_by_mm": 0.0
+        },
+        "-0.05": {
+         "gap_between_cut_faces_mm": -0.1,
+         "can_be_pulled_apart_by_mm": 0.88,
+         "sideways_play_mm": 0.56,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.00": {
+         "gap_between_cut_faces_mm": 0.0,
+         "can_be_pulled_apart_by_mm": 0.52,
+         "sideways_play_mm": 0.4,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.05": {
+         "gap_between_cut_faces_mm": 0.1,
+         "can_be_pulled_apart_by_mm": 0.16,
+         "sideways_play_mm": 0.12,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.10": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.03
+        },
+        "+0.15": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.08
+        }
+       },
+       "0.25": {
+        "-0.10": {
+         "gap_between_cut_faces_mm": -0.2,
+         "can_be_pulled_apart_by_mm": 1.38,
+         "sideways_play_mm": 0.8,
+         "centred_off_by_mm": 0.0
+        },
+        "-0.05": {
+         "gap_between_cut_faces_mm": -0.1,
+         "can_be_pulled_apart_by_mm": 1.01,
+         "sideways_play_mm": 0.68,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.00": {
+         "gap_between_cut_faces_mm": 0.0,
+         "can_be_pulled_apart_by_mm": 0.65,
+         "sideways_play_mm": 0.5,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.05": {
+         "gap_between_cut_faces_mm": 0.1,
+         "can_be_pulled_apart_by_mm": 0.29,
+         "sideways_play_mm": 0.22,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.10": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.01
+        },
+        "+0.15": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.06
+        }
+       },
+       "0.30": {
+        "-0.10": {
+         "gap_between_cut_faces_mm": -0.2,
+         "can_be_pulled_apart_by_mm": 1.51,
+         "sideways_play_mm": 0.92,
+         "centred_off_by_mm": 0.0
+        },
+        "-0.05": {
+         "gap_between_cut_faces_mm": -0.1,
+         "can_be_pulled_apart_by_mm": 1.14,
+         "sideways_play_mm": 0.78,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.00": {
+         "gap_between_cut_faces_mm": 0.0,
+         "can_be_pulled_apart_by_mm": 0.78,
+         "sideways_play_mm": 0.6,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.05": {
+         "gap_between_cut_faces_mm": 0.1,
+         "can_be_pulled_apart_by_mm": 0.42,
+         "sideways_play_mm": 0.34,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.10": {
+         "gap_between_cut_faces_mm": 0.2,
+         "can_be_pulled_apart_by_mm": 0.06,
+         "sideways_play_mm": 0.04,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.15": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.05
+        }
+       },
+       "0.35": {
+        "-0.10": {
+         "gap_between_cut_faces_mm": -0.2,
+         "can_be_pulled_apart_by_mm": 1.64,
+         "sideways_play_mm": 1.02,
+         "centred_off_by_mm": 0.0
+        },
+        "-0.05": {
+         "gap_between_cut_faces_mm": -0.1,
+         "can_be_pulled_apart_by_mm": 1.28,
+         "sideways_play_mm": 0.88,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.00": {
+         "gap_between_cut_faces_mm": 0.0,
+         "can_be_pulled_apart_by_mm": 0.91,
+         "sideways_play_mm": 0.7,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.05": {
+         "gap_between_cut_faces_mm": 0.1,
+         "can_be_pulled_apart_by_mm": 0.55,
+         "sideways_play_mm": 0.44,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.10": {
+         "gap_between_cut_faces_mm": 0.2,
+         "can_be_pulled_apart_by_mm": 0.19,
+         "sideways_play_mm": 0.14,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.15": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.03
+        }
+       }
+      }
+     },
+     "test_fit_more": {
+      "male 0.3 percent smaller than the female": {
+       "gap_between_cut_faces_mm": 0.0,
+       "can_be_pulled_apart_by_mm": 0.4,
+       "sideways_play_mm": 0.46,
+       "centred_off_by_mm": 0.0
+      },
+      "male 0.3 percent larger than the female": {
+       "gap_between_cut_faces_mm": 0.0,
+       "can_be_pulled_apart_by_mm": 0.33,
+       "sideways_play_mm": 0.38,
+       "centred_off_by_mm": 0.0
+      },
+      "first layer spread 0.2 mm on both pieces (no elephant's foot correction)": {
+       "goes_together": false,
+       "to_file_off_each_surface_mm": 0.1
+      }
+     }
+    }
+   ],
+   "put_together": {
+    "same_size_as_drawn": true,
+    "missing_mm3": 59.62,
+    "added_mm3": 0.0,
+    "share_of_the_part_missing": 0.00135,
+    "worst_overlap_between_pieces_mm3": 0.0
+   }
+  },
+  {
+   "part": "carriage_lid",
+   "what": "carriage's lid",
+   "carries_load": false,
+   "a_robot": 4,
+   "size_as_drawn_mm": [
+    308.0,
+    122.0,
+    28.2
+   ],
+   "pieces": [
+    {
+     "file": "carriage_lid_m_L.stl",
+     "kind": "male (keys)",
+     "a_robot": 2,
+     "for_legs": "left",
+     "on_the_bed_mm": [
+      122.0,
+      162.0,
+      28.2
+     ],
+     "square_needed_mm": 162.0,
+     "spare_at_each_edge_mm": 29.0,
+     "fits_the_bed": true,
+     "one_body": true,
+     "footing_mm2": 1114.9,
+     "volume_cm3": 23.01
+    },
+    {
+     "file": "carriage_lid_m_R.stl",
+     "kind": "male (keys)",
+     "a_robot": 2,
+     "for_legs": "right",
+     "on_the_bed_mm": [
+      122.0,
+      162.0,
+      28.2
+     ],
+     "square_needed_mm": 162.0,
+     "spare_at_each_edge_mm": 29.0,
+     "fits_the_bed": true,
+     "one_body": true,
+     "footing_mm2": 1114.9,
+     "volume_cm3": 23.01
+    },
+    {
+     "file": "carriage_lid_f_L.stl",
+     "kind": "female (sockets)",
+     "a_robot": 2,
+     "for_legs": "left",
+     "on_the_bed_mm": [
+      122.0,
+      154.0,
+      28.2
+     ],
+     "square_needed_mm": 154.0,
+     "spare_at_each_edge_mm": 33.0,
+     "fits_the_bed": true,
+     "one_body": true,
+     "footing_mm2": 410.6,
+     "volume_cm3": 21.99
+    },
+    {
+     "file": "carriage_lid_f_R.stl",
+     "kind": "female (sockets)",
+     "a_robot": 2,
+     "for_legs": "right",
+     "on_the_bed_mm": [
+      122.0,
+      154.0,
+      28.2
+     ],
+     "square_needed_mm": 154.0,
+     "spare_at_each_edge_mm": 33.0,
+     "fits_the_bed": true,
+     "one_body": true,
+     "footing_mm2": 410.6,
+     "volume_cm3": 21.99
+    }
+   ],
+   "joints": [
+    {
+     "overlap_mm3": 0.0,
+     "missing_from_the_part_mm3": 47.69,
+     "added_to_the_part_mm3": 0.0,
+     "size_as_drawn_mm": [
+      308.0,
+      122.0,
+      28.2
+     ],
+     "size_put_together_mm": [
+      308.0,
+      122.0,
+      28.2
+     ],
+     "same_size": true,
+     "cut_faces_touch": true,
+     "gap_between_cut_faces_as_drawn_mm": 0.001,
+     "worst_overlap_while_sliding_in_mm3": 0.0,
+     "held_against_1mm_moves_mm3": {
+      "pulled_apart": 4.96,
+      "sideways_plus": 25.12,
+      "sideways_minus": 25.44
+     },
+     "held": true,
+     "keys": 4,
+     "key_necks_mm": [
+      8.54,
+      8.54,
+      8.54,
+      8.54
+     ],
+     "key_heads_mm": [
+      16.0,
+      16.0,
+      16.0,
+      16.0
+     ],
+     "stretches_without_a_key": [],
+     "section_at_the_cut_mm2": 146.4,
+     "section_through_the_keys_necks_mm2": 48.5,
+     "share_left_in_tension": 0.332,
+     "nearest_bore": null,
+     "joint": "carriage_lid",
+     "cut": {
+      "across": "x",
+      "at_mm": 0.0,
+      "slides_together_along": "z"
+     },
+     "test_fit": {
+      "overlap_as_drawn_seen_along_the_slide_mm2": 0.0,
+      "by_clearance_then_print_error": {
+       "0.10": {
+        "-0.10": {
+         "gap_between_cut_faces_mm": -0.2,
+         "can_be_pulled_apart_by_mm": 0.98,
+         "sideways_play_mm": 0.46,
+         "centred_off_by_mm": 0.0
+        },
+        "-0.05": {
+         "gap_between_cut_faces_mm": -0.1,
+         "can_be_pulled_apart_by_mm": 0.62,
+         "sideways_play_mm": 0.36,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.00": {
+         "gap_between_cut_faces_mm": 0.0,
+         "can_be_pulled_apart_by_mm": 0.26,
+         "sideways_play_mm": 0.2,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.05": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.02
+        },
+        "+0.10": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.07
+        },
+        "+0.15": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.12
+        }
+       },
+       "0.15": {
+        "-0.10": {
+         "gap_between_cut_faces_mm": -0.2,
+         "can_be_pulled_apart_by_mm": 1.11,
+         "sideways_play_mm": 0.58,
+         "centred_off_by_mm": 0.0
+        },
+        "-0.05": {
+         "gap_between_cut_faces_mm": -0.1,
+         "can_be_pulled_apart_by_mm": 0.75,
+         "sideways_play_mm": 0.46,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.00": {
+         "gap_between_cut_faces_mm": 0.0,
+         "can_be_pulled_apart_by_mm": 0.39,
+         "sideways_play_mm": 0.3,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.05": {
+         "gap_between_cut_faces_mm": 0.1,
+         "can_be_pulled_apart_by_mm": 0.03,
+         "sideways_play_mm": 0.02,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.10": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.05
+        },
+        "+0.15": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.1
+        }
+       },
+       "0.20": {
+        "-0.10": {
+         "gap_between_cut_faces_mm": -0.2,
+         "can_be_pulled_apart_by_mm": 1.24,
+         "sideways_play_mm": 0.7,
+         "centred_off_by_mm": 0.0
+        },
+        "-0.05": {
+         "gap_between_cut_faces_mm": -0.1,
+         "can_be_pulled_apart_by_mm": 0.88,
+         "sideways_play_mm": 0.56,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.00": {
+         "gap_between_cut_faces_mm": 0.0,
+         "can_be_pulled_apart_by_mm": 0.52,
+         "sideways_play_mm": 0.4,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.05": {
+         "gap_between_cut_faces_mm": 0.1,
+         "can_be_pulled_apart_by_mm": 0.16,
+         "sideways_play_mm": 0.12,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.10": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.03
+        },
+        "+0.15": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.08
+        }
+       },
+       "0.25": {
+        "-0.10": {
+         "gap_between_cut_faces_mm": -0.2,
+         "can_be_pulled_apart_by_mm": 1.38,
+         "sideways_play_mm": 0.8,
+         "centred_off_by_mm": 0.0
+        },
+        "-0.05": {
+         "gap_between_cut_faces_mm": -0.1,
+         "can_be_pulled_apart_by_mm": 1.01,
+         "sideways_play_mm": 0.68,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.00": {
+         "gap_between_cut_faces_mm": 0.0,
+         "can_be_pulled_apart_by_mm": 0.65,
+         "sideways_play_mm": 0.5,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.05": {
+         "gap_between_cut_faces_mm": 0.1,
+         "can_be_pulled_apart_by_mm": 0.29,
+         "sideways_play_mm": 0.22,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.10": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.01
+        },
+        "+0.15": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.06
+        }
+       },
+       "0.30": {
+        "-0.10": {
+         "gap_between_cut_faces_mm": -0.2,
+         "can_be_pulled_apart_by_mm": 1.51,
+         "sideways_play_mm": 0.92,
+         "centred_off_by_mm": 0.0
+        },
+        "-0.05": {
+         "gap_between_cut_faces_mm": -0.1,
+         "can_be_pulled_apart_by_mm": 1.14,
+         "sideways_play_mm": 0.78,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.00": {
+         "gap_between_cut_faces_mm": 0.0,
+         "can_be_pulled_apart_by_mm": 0.78,
+         "sideways_play_mm": 0.6,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.05": {
+         "gap_between_cut_faces_mm": 0.1,
+         "can_be_pulled_apart_by_mm": 0.42,
+         "sideways_play_mm": 0.34,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.10": {
+         "gap_between_cut_faces_mm": 0.2,
+         "can_be_pulled_apart_by_mm": 0.06,
+         "sideways_play_mm": 0.04,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.15": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.05
+        }
+       },
+       "0.35": {
+        "-0.10": {
+         "gap_between_cut_faces_mm": -0.2,
+         "can_be_pulled_apart_by_mm": 1.64,
+         "sideways_play_mm": 1.02,
+         "centred_off_by_mm": 0.0
+        },
+        "-0.05": {
+         "gap_between_cut_faces_mm": -0.1,
+         "can_be_pulled_apart_by_mm": 1.28,
+         "sideways_play_mm": 0.88,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.00": {
+         "gap_between_cut_faces_mm": 0.0,
+         "can_be_pulled_apart_by_mm": 0.91,
+         "sideways_play_mm": 0.7,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.05": {
+         "gap_between_cut_faces_mm": 0.1,
+         "can_be_pulled_apart_by_mm": 0.55,
+         "sideways_play_mm": 0.44,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.10": {
+         "gap_between_cut_faces_mm": 0.2,
+         "can_be_pulled_apart_by_mm": 0.19,
+         "sideways_play_mm": 0.14,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.15": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.03
+        }
+       }
+      }
+     },
+     "test_fit_more": {
+      "male 0.3 percent smaller than the female": {
+       "gap_between_cut_faces_mm": 0.0,
+       "can_be_pulled_apart_by_mm": 0.51,
+       "sideways_play_mm": 0.36,
+       "centred_off_by_mm": 0.0
+      },
+      "male 0.3 percent larger than the female": {
+       "gap_between_cut_faces_mm": 0.0,
+       "can_be_pulled_apart_by_mm": 0.44,
+       "sideways_play_mm": 0.28,
+       "centred_off_by_mm": 0.0
+      },
+      "first layer spread 0.2 mm on both pieces (no elephant's foot correction)": {
+       "goes_together": false,
+       "to_file_off_each_surface_mm": 0.1
+      }
+     }
+    }
+   ],
+   "put_together": {
+    "same_size_as_drawn": true,
+    "missing_mm3": 47.69,
+    "added_mm3": 0.0,
+    "share_of_the_part_missing": 0.00106,
+    "worst_overlap_between_pieces_mm3": 0.0
+   }
+  },
+  {
+   "part": "shank",
+   "what": "shank: the foot's ball and a short stub become their own piece",
+   "carries_load": true,
+   "a_robot": 4,
+   "size_as_drawn_mm": [
+    60.04,
+    50.0,
+    325.5
+   ],
+   "pieces": [
+    {
+     "file": "shank_m_L.stl",
+     "kind": "male (keys)",
+     "a_robot": 2,
+     "for_legs": "left",
+     "on_the_bed_mm": [
+      209.8,
+      210.6,
+      23.5
+     ],
+     "square_needed_mm": 210.6,
+     "spare_at_each_edge_mm": 4.7,
+     "fits_the_bed": true,
+     "one_body": true,
+     "footing_mm2": 8047.4,
+     "volume_cm3": 126.75
+    },
+    {
+     "file": "shank_m_R.stl",
+     "kind": "male (keys)",
+     "a_robot": 2,
+     "for_legs": "right",
+     "on_the_bed_mm": [
+      209.8,
+      210.6,
+      23.5
+     ],
+     "square_needed_mm": 210.6,
+     "spare_at_each_edge_mm": 4.7,
+     "fits_the_bed": true,
+     "one_body": true,
+     "footing_mm2": 8047.4,
+     "volume_cm3": 126.75
+    },
+    {
+     "file": "shank_f_L.stl",
+     "kind": "female (sockets)",
+     "a_robot": 2,
+     "for_legs": "left",
+     "on_the_bed_mm": [
+      56.8,
+      56.8,
+      50.0
+     ],
+     "square_needed_mm": 56.8,
+     "spare_at_each_edge_mm": 81.6,
+     "fits_the_bed": true,
+     "one_body": true,
+     "footing_mm2": 1.2,
+     "volume_cm3": 67.37
+    },
+    {
+     "file": "shank_f_R.stl",
+     "kind": "female (sockets)",
+     "a_robot": 2,
+     "for_legs": "right",
+     "on_the_bed_mm": [
+      56.8,
+      56.8,
+      50.0
+     ],
+     "square_needed_mm": 56.8,
+     "spare_at_each_edge_mm": 81.6,
+     "fits_the_bed": true,
+     "one_body": true,
+     "footing_mm2": 1.2,
+     "volume_cm3": 67.37
+    }
+   ],
+   "joints": [
+    {
+     "overlap_mm3": 0.0,
+     "missing_from_the_part_mm3": 92.57,
+     "added_to_the_part_mm3": 0.0,
+     "size_as_drawn_mm": [
+      325.497,
+      60.042,
+      50.0
+     ],
+     "size_put_together_mm": [
+      325.497,
+      60.042,
+      50.0
+     ],
+     "same_size": true,
+     "cut_faces_touch": true,
+     "gap_between_cut_faces_as_drawn_mm": 0.001,
+     "worst_overlap_while_sliding_in_mm3": 0.0,
+     "held_against_1mm_moves_mm3": {
+      "pulled_apart": 5.56,
+      "sideways_plus": 51.45,
+      "sideways_minus": 51.45
+     },
+     "held": true,
+     "keys": 1,
+     "key_necks_mm": [
+      4.34
+     ],
+     "key_heads_mm": [
+      8.9
+     ],
+     "stretches_without_a_key": [],
+     "section_at_the_cut_mm2": 353.4,
+     "section_through_the_keys_necks_mm2": 92.9,
+     "share_left_in_tension": 0.263,
+     "nearest_bore": {
+      "clear_mm": 13.65,
+      "which": "spring pin"
+     },
+     "joint": "shank",
+     "cut": {
+      "across": "z",
+      "at_mm": -236.0,
+      "slides_together_along": "y"
+     },
+     "test_fit": {
+      "overlap_as_drawn_seen_along_the_slide_mm2": 0.0,
+      "by_clearance_then_print_error": {
+       "0.10": {
+        "-0.10": {
+         "gap_between_cut_faces_mm": -0.2,
+         "can_be_pulled_apart_by_mm": 1.03,
+         "sideways_play_mm": 0.46,
+         "centred_off_by_mm": 0.0
+        },
+        "-0.05": {
+         "gap_between_cut_faces_mm": -0.1,
+         "can_be_pulled_apart_by_mm": 0.65,
+         "sideways_play_mm": 0.36,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.00": {
+         "gap_between_cut_faces_mm": 0.0,
+         "can_be_pulled_apart_by_mm": 0.28,
+         "sideways_play_mm": 0.2,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.05": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.02
+        },
+        "+0.10": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.07
+        },
+        "+0.15": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.12
+        }
+       },
+       "0.15": {
+        "-0.10": {
+         "gap_between_cut_faces_mm": -0.2,
+         "can_be_pulled_apart_by_mm": 1.17,
+         "sideways_play_mm": 0.58,
+         "centred_off_by_mm": 0.0
+        },
+        "-0.05": {
+         "gap_between_cut_faces_mm": -0.1,
+         "can_be_pulled_apart_by_mm": 0.79,
+         "sideways_play_mm": 0.46,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.00": {
+         "gap_between_cut_faces_mm": 0.0,
+         "can_be_pulled_apart_by_mm": 0.42,
+         "sideways_play_mm": 0.3,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.05": {
+         "gap_between_cut_faces_mm": 0.1,
+         "can_be_pulled_apart_by_mm": 0.04,
+         "sideways_play_mm": 0.02,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.10": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.05
+        },
+        "+0.15": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.1
+        }
+       },
+       "0.20": {
+        "-0.10": {
+         "gap_between_cut_faces_mm": -0.2,
+         "can_be_pulled_apart_by_mm": 1.31,
+         "sideways_play_mm": 0.7,
+         "centred_off_by_mm": 0.0
+        },
+        "-0.05": {
+         "gap_between_cut_faces_mm": -0.1,
+         "can_be_pulled_apart_by_mm": 0.93,
+         "sideways_play_mm": 0.56,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.00": {
+         "gap_between_cut_faces_mm": 0.0,
+         "can_be_pulled_apart_by_mm": 0.55,
+         "sideways_play_mm": 0.4,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.05": {
+         "gap_between_cut_faces_mm": 0.1,
+         "can_be_pulled_apart_by_mm": 0.18,
+         "sideways_play_mm": 0.12,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.10": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.03
+        },
+        "+0.15": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.08
+        }
+       },
+       "0.25": {
+        "-0.10": {
+         "gap_between_cut_faces_mm": -0.2,
+         "can_be_pulled_apart_by_mm": 1.45,
+         "sideways_play_mm": 0.8,
+         "centred_off_by_mm": 0.0
+        },
+        "-0.05": {
+         "gap_between_cut_faces_mm": -0.1,
+         "can_be_pulled_apart_by_mm": 1.07,
+         "sideways_play_mm": 0.66,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.00": {
+         "gap_between_cut_faces_mm": 0.0,
+         "can_be_pulled_apart_by_mm": 0.69,
+         "sideways_play_mm": 0.5,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.05": {
+         "gap_between_cut_faces_mm": 0.1,
+         "can_be_pulled_apart_by_mm": 0.32,
+         "sideways_play_mm": 0.24,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.10": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.01
+        },
+        "+0.15": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.06
+        }
+       },
+       "0.30": {
+        "-0.10": {
+         "gap_between_cut_faces_mm": -0.2,
+         "can_be_pulled_apart_by_mm": 1.59,
+         "sideways_play_mm": 0.92,
+         "centred_off_by_mm": 0.0
+        },
+        "-0.05": {
+         "gap_between_cut_faces_mm": -0.1,
+         "can_be_pulled_apart_by_mm": 1.21,
+         "sideways_play_mm": 0.78,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.00": {
+         "gap_between_cut_faces_mm": 0.0,
+         "can_be_pulled_apart_by_mm": 0.83,
+         "sideways_play_mm": 0.6,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.05": {
+         "gap_between_cut_faces_mm": 0.1,
+         "can_be_pulled_apart_by_mm": 0.45,
+         "sideways_play_mm": 0.34,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.10": {
+         "gap_between_cut_faces_mm": 0.2,
+         "can_be_pulled_apart_by_mm": 0.08,
+         "sideways_play_mm": 0.04,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.15": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.04
+        }
+       },
+       "0.35": {
+        "-0.10": {
+         "gap_between_cut_faces_mm": -0.2,
+         "can_be_pulled_apart_by_mm": 1.72,
+         "sideways_play_mm": 1.02,
+         "centred_off_by_mm": 0.0
+        },
+        "-0.05": {
+         "gap_between_cut_faces_mm": -0.1,
+         "can_be_pulled_apart_by_mm": 1.35,
+         "sideways_play_mm": 0.88,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.00": {
+         "gap_between_cut_faces_mm": 0.0,
+         "can_be_pulled_apart_by_mm": 0.97,
+         "sideways_play_mm": 0.7,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.05": {
+         "gap_between_cut_faces_mm": 0.1,
+         "can_be_pulled_apart_by_mm": 0.59,
+         "sideways_play_mm": 0.44,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.10": {
+         "gap_between_cut_faces_mm": 0.2,
+         "can_be_pulled_apart_by_mm": 0.22,
+         "sideways_play_mm": 0.16,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.15": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.03
+        }
+       }
+      }
+     },
+     "test_fit_more": {
+      "male 0.3 percent smaller than the female": {
+       "gap_between_cut_faces_mm": 0.0,
+       "can_be_pulled_apart_by_mm": 0.83,
+       "sideways_play_mm": 0.61,
+       "centred_off_by_mm": 0.0
+      },
+      "male 0.3 percent larger than the female": {
+       "gap_between_cut_faces_mm": 0.0,
+       "can_be_pulled_apart_by_mm": 0.79,
+       "sideways_play_mm": 0.56,
+       "centred_off_by_mm": 0.0
+      },
+      "first layer spread 0.2 mm on both pieces (no elephant's foot correction)": {
+       "goes_together": false,
+       "to_file_off_each_surface_mm": 0.09
+      }
+     }
+    }
+   ],
+   "put_together": {
+    "same_size_as_drawn": true,
+    "missing_mm3": 92.57,
+    "added_mm3": 0.0,
+    "share_of_the_part_missing": 0.00048,
+    "worst_overlap_between_pieces_mm3": 0.0
+   }
+  },
+  {
+   "part": "core_wall",
+   "what": "body core wall: holds two abduction bearings and two abduction motors",
+   "carries_load": true,
+   "a_robot": 2,
+   "size_as_drawn_mm": [
+    7.0,
+    256.0,
+    111.0
+   ],
+   "pieces": [
+    {
+     "file": "core_wall_m.stl",
+     "kind": "male (keys)",
+     "a_robot": 2,
+     "for_legs": null,
+     "on_the_bed_mm": [
+      111.0,
+      111.3,
+      7.0
+     ],
+     "square_needed_mm": 111.3,
+     "spare_at_each_edge_mm": 54.4,
+     "fits_the_bed": true,
+     "one_body": true,
+     "footing_mm2": 7406.8,
+     "volume_cm3": 51.85
+    },
+    {
+     "file": "core_wall_f.stl",
+     "kind": "female (sockets)",
+     "a_robot": 2,
+     "for_legs": null,
+     "on_the_bed_mm": [
+      111.0,
+      152.0,
+      7.0
+     ],
+     "square_needed_mm": 152.0,
+     "spare_at_each_edge_mm": 34.0,
+     "fits_the_bed": true,
+     "one_body": true,
+     "footing_mm2": 9683.5,
+     "volume_cm3": 67.78
+    }
+   ],
+   "joints": [
+    {
+     "overlap_mm3": 0.0,
+     "missing_from_the_part_mm3": 180.84,
+     "added_to_the_part_mm3": 0.0,
+     "size_as_drawn_mm": [
+      256.0,
+      111.0,
+      7.0
+     ],
+     "size_put_together_mm": [
+      256.0,
+      111.0,
+      7.0
+     ],
+     "same_size": true,
+     "cut_faces_touch": true,
+     "gap_between_cut_faces_as_drawn_mm": 0.001,
+     "worst_overlap_while_sliding_in_mm3": 0.0,
+     "held_against_1mm_moves_mm3": {
+      "pulled_apart": 18.14,
+      "sideways_plus": 100.88,
+      "sideways_minus": 100.88
+     },
+     "held": true,
+     "keys": 3,
+     "key_necks_mm": [
+      6.43,
+      6.43,
+      6.43
+     ],
+     "key_heads_mm": [
+      13.2,
+      13.2,
+      13.2
+     ],
+     "stretches_without_a_key": [
+      [
+       0.0,
+       7.0
+      ]
+     ],
+     "section_at_the_cut_mm2": 567.0,
+     "section_through_the_keys_necks_mm2": 167.7,
+     "share_left_in_tension": 0.296,
+     "nearest_bore": {
+      "clear_mm": 4.32,
+      "which": "abduction motor's centre and screws +1 (screw circle assumed 32 mm across)"
+     },
+     "joint": "core_wall",
+     "cut": {
+      "across": "y",
+      "at_mm": 24.0,
+      "slides_together_along": "x"
+     },
+     "test_fit": {
+      "overlap_as_drawn_seen_along_the_slide_mm2": 0.0,
+      "by_clearance_then_print_error": {
+       "0.10": {
+        "-0.10": {
+         "gap_between_cut_faces_mm": -0.2,
+         "can_be_pulled_apart_by_mm": 0.99,
+         "sideways_play_mm": 0.46,
+         "centred_off_by_mm": 0.0
+        },
+        "-0.05": {
+         "gap_between_cut_faces_mm": -0.1,
+         "can_be_pulled_apart_by_mm": 0.63,
+         "sideways_play_mm": 0.36,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.00": {
+         "gap_between_cut_faces_mm": 0.0,
+         "can_be_pulled_apart_by_mm": 0.26,
+         "sideways_play_mm": 0.2,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.05": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.02
+        },
+        "+0.10": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.07
+        },
+        "+0.15": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.12
+        }
+       },
+       "0.15": {
+        "-0.10": {
+         "gap_between_cut_faces_mm": -0.2,
+         "can_be_pulled_apart_by_mm": 1.12,
+         "sideways_play_mm": 0.58,
+         "centred_off_by_mm": 0.0
+        },
+        "-0.05": {
+         "gap_between_cut_faces_mm": -0.1,
+         "can_be_pulled_apart_by_mm": 0.76,
+         "sideways_play_mm": 0.46,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.00": {
+         "gap_between_cut_faces_mm": 0.0,
+         "can_be_pulled_apart_by_mm": 0.4,
+         "sideways_play_mm": 0.3,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.05": {
+         "gap_between_cut_faces_mm": 0.1,
+         "can_be_pulled_apart_by_mm": 0.03,
+         "sideways_play_mm": 0.02,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.10": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.05
+        },
+        "+0.15": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.1
+        }
+       },
+       "0.20": {
+        "-0.10": {
+         "gap_between_cut_faces_mm": -0.2,
+         "can_be_pulled_apart_by_mm": 1.26,
+         "sideways_play_mm": 0.7,
+         "centred_off_by_mm": 0.0
+        },
+        "-0.05": {
+         "gap_between_cut_faces_mm": -0.1,
+         "can_be_pulled_apart_by_mm": 0.89,
+         "sideways_play_mm": 0.56,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.00": {
+         "gap_between_cut_faces_mm": 0.0,
+         "can_be_pulled_apart_by_mm": 0.53,
+         "sideways_play_mm": 0.4,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.05": {
+         "gap_between_cut_faces_mm": 0.1,
+         "can_be_pulled_apart_by_mm": 0.16,
+         "sideways_play_mm": 0.12,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.10": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.03
+        },
+        "+0.15": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.08
+        }
+       },
+       "0.25": {
+        "-0.10": {
+         "gap_between_cut_faces_mm": -0.2,
+         "can_be_pulled_apart_by_mm": 1.39,
+         "sideways_play_mm": 0.8,
+         "centred_off_by_mm": 0.0
+        },
+        "-0.05": {
+         "gap_between_cut_faces_mm": -0.1,
+         "can_be_pulled_apart_by_mm": 1.02,
+         "sideways_play_mm": 0.66,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.00": {
+         "gap_between_cut_faces_mm": 0.0,
+         "can_be_pulled_apart_by_mm": 0.66,
+         "sideways_play_mm": 0.5,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.05": {
+         "gap_between_cut_faces_mm": 0.1,
+         "can_be_pulled_apart_by_mm": 0.3,
+         "sideways_play_mm": 0.22,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.10": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.01
+        },
+        "+0.15": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.06
+        }
+       },
+       "0.30": {
+        "-0.10": {
+         "gap_between_cut_faces_mm": -0.2,
+         "can_be_pulled_apart_by_mm": 1.52,
+         "sideways_play_mm": 0.92,
+         "centred_off_by_mm": 0.0
+        },
+        "-0.05": {
+         "gap_between_cut_faces_mm": -0.1,
+         "can_be_pulled_apart_by_mm": 1.16,
+         "sideways_play_mm": 0.78,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.00": {
+         "gap_between_cut_faces_mm": 0.0,
+         "can_be_pulled_apart_by_mm": 0.79,
+         "sideways_play_mm": 0.6,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.05": {
+         "gap_between_cut_faces_mm": 0.1,
+         "can_be_pulled_apart_by_mm": 0.43,
+         "sideways_play_mm": 0.34,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.10": {
+         "gap_between_cut_faces_mm": 0.2,
+         "can_be_pulled_apart_by_mm": 0.06,
+         "sideways_play_mm": 0.04,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.15": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.05
+        }
+       },
+       "0.35": {
+        "-0.10": {
+         "gap_between_cut_faces_mm": -0.2,
+         "can_be_pulled_apart_by_mm": 1.65,
+         "sideways_play_mm": 1.02,
+         "centred_off_by_mm": 0.0
+        },
+        "-0.05": {
+         "gap_between_cut_faces_mm": -0.1,
+         "can_be_pulled_apart_by_mm": 1.29,
+         "sideways_play_mm": 0.88,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.00": {
+         "gap_between_cut_faces_mm": 0.0,
+         "can_be_pulled_apart_by_mm": 0.92,
+         "sideways_play_mm": 0.7,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.05": {
+         "gap_between_cut_faces_mm": 0.1,
+         "can_be_pulled_apart_by_mm": 0.56,
+         "sideways_play_mm": 0.44,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.10": {
+         "gap_between_cut_faces_mm": 0.2,
+         "can_be_pulled_apart_by_mm": 0.2,
+         "sideways_play_mm": 0.14,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.15": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.03
+        }
+       }
+      }
+     },
+     "test_fit_more": {
+      "male 0.3 percent smaller than the female": {
+       "gap_between_cut_faces_mm": 0.0,
+       "can_be_pulled_apart_by_mm": 0.52,
+       "sideways_play_mm": 0.49,
+       "centred_off_by_mm": 0.0
+      },
+      "male 0.3 percent larger than the female": {
+       "gap_between_cut_faces_mm": 0.0,
+       "can_be_pulled_apart_by_mm": 0.47,
+       "sideways_play_mm": 0.43,
+       "centred_off_by_mm": 0.0
+      },
+      "first layer spread 0.2 mm on both pieces (no elephant's foot correction)": {
+       "goes_together": false,
+       "to_file_off_each_surface_mm": 0.1
+      }
+     }
+    }
+   ],
+   "put_together": {
+    "same_size_as_drawn": true,
+    "missing_mm3": 180.84,
+    "added_mm3": 0.0,
+    "share_of_the_part_missing": 0.00151,
+    "worst_overlap_between_pieces_mm3": 0.0
+   },
+   "notes": [
+    "core_wall: no key on the stretch(es) [[0.0, 7.0]] of the cut face (too narrow); they only butt"
+   ]
+  },
+  {
+   "part": "core_brace",
+   "what": "body core brace: holds two abduction bearings and two abduction drums' outer bearings",
+   "carries_load": true,
+   "a_robot": 2,
+   "size_as_drawn_mm": [
+    7.0,
+    256.0,
+    111.0
+   ],
+   "pieces": [
+    {
+     "file": "core_brace_m.stl",
+     "kind": "male (keys)",
+     "a_robot": 2,
+     "for_legs": null,
+     "on_the_bed_mm": [
+      111.0,
+      111.3,
+      7.0
+     ],
+     "square_needed_mm": 111.3,
+     "spare_at_each_edge_mm": 54.4,
+     "fits_the_bed": true,
+     "one_body": true,
+     "footing_mm2": 7324.4,
+     "volume_cm3": 51.27
+    },
+    {
+     "file": "core_brace_f.stl",
+     "kind": "female (sockets)",
+     "a_robot": 2,
+     "for_legs": null,
+     "on_the_bed_mm": [
+      111.0,
+      152.0,
+      7.0
+     ],
+     "square_needed_mm": 152.0,
+     "spare_at_each_edge_mm": 34.0,
+     "fits_the_bed": true,
+     "one_body": true,
+     "footing_mm2": 9601.1,
+     "volume_cm3": 67.21
+    }
+   ],
+   "joints": [
+    {
+     "overlap_mm3": 0.0,
+     "missing_from_the_part_mm3": 180.84,
+     "added_to_the_part_mm3": 0.0,
+     "size_as_drawn_mm": [
+      256.0,
+      111.0,
+      7.0
+     ],
+     "size_put_together_mm": [
+      256.0,
+      111.0,
+      7.0
+     ],
+     "same_size": true,
+     "cut_faces_touch": true,
+     "gap_between_cut_faces_as_drawn_mm": 0.001,
+     "worst_overlap_while_sliding_in_mm3": 0.0,
+     "held_against_1mm_moves_mm3": {
+      "pulled_apart": 18.14,
+      "sideways_plus": 100.88,
+      "sideways_minus": 100.88
+     },
+     "held": true,
+     "keys": 3,
+     "key_necks_mm": [
+      6.43,
+      6.43,
+      6.43
+     ],
+     "key_heads_mm": [
+      13.2,
+      13.2,
+      13.2
+     ],
+     "stretches_without_a_key": [
+      [
+       0.0,
+       7.0
+      ]
+     ],
+     "section_at_the_cut_mm2": 567.0,
+     "section_through_the_keys_necks_mm2": 167.7,
+     "share_left_in_tension": 0.296,
+     "nearest_bore": {
+      "clear_mm": 4.32,
+      "which": "abduction motor's centre and screws +1 (screw circle assumed 32 mm across)"
+     },
+     "joint": "core_brace",
+     "cut": {
+      "across": "y",
+      "at_mm": 24.0,
+      "slides_together_along": "x"
+     },
+     "test_fit": {
+      "overlap_as_drawn_seen_along_the_slide_mm2": 0.0,
+      "by_clearance_then_print_error": {
+       "0.10": {
+        "-0.10": {
+         "gap_between_cut_faces_mm": -0.2,
+         "can_be_pulled_apart_by_mm": 0.99,
+         "sideways_play_mm": 0.46,
+         "centred_off_by_mm": 0.0
+        },
+        "-0.05": {
+         "gap_between_cut_faces_mm": -0.1,
+         "can_be_pulled_apart_by_mm": 0.63,
+         "sideways_play_mm": 0.36,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.00": {
+         "gap_between_cut_faces_mm": 0.0,
+         "can_be_pulled_apart_by_mm": 0.26,
+         "sideways_play_mm": 0.2,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.05": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.02
+        },
+        "+0.10": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.07
+        },
+        "+0.15": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.12
+        }
+       },
+       "0.15": {
+        "-0.10": {
+         "gap_between_cut_faces_mm": -0.2,
+         "can_be_pulled_apart_by_mm": 1.12,
+         "sideways_play_mm": 0.58,
+         "centred_off_by_mm": 0.0
+        },
+        "-0.05": {
+         "gap_between_cut_faces_mm": -0.1,
+         "can_be_pulled_apart_by_mm": 0.76,
+         "sideways_play_mm": 0.46,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.00": {
+         "gap_between_cut_faces_mm": 0.0,
+         "can_be_pulled_apart_by_mm": 0.4,
+         "sideways_play_mm": 0.3,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.05": {
+         "gap_between_cut_faces_mm": 0.1,
+         "can_be_pulled_apart_by_mm": 0.03,
+         "sideways_play_mm": 0.02,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.10": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.05
+        },
+        "+0.15": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.1
+        }
+       },
+       "0.20": {
+        "-0.10": {
+         "gap_between_cut_faces_mm": -0.2,
+         "can_be_pulled_apart_by_mm": 1.26,
+         "sideways_play_mm": 0.7,
+         "centred_off_by_mm": 0.0
+        },
+        "-0.05": {
+         "gap_between_cut_faces_mm": -0.1,
+         "can_be_pulled_apart_by_mm": 0.89,
+         "sideways_play_mm": 0.56,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.00": {
+         "gap_between_cut_faces_mm": 0.0,
+         "can_be_pulled_apart_by_mm": 0.53,
+         "sideways_play_mm": 0.4,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.05": {
+         "gap_between_cut_faces_mm": 0.1,
+         "can_be_pulled_apart_by_mm": 0.16,
+         "sideways_play_mm": 0.12,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.10": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.03
+        },
+        "+0.15": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.08
+        }
+       },
+       "0.25": {
+        "-0.10": {
+         "gap_between_cut_faces_mm": -0.2,
+         "can_be_pulled_apart_by_mm": 1.39,
+         "sideways_play_mm": 0.8,
+         "centred_off_by_mm": 0.0
+        },
+        "-0.05": {
+         "gap_between_cut_faces_mm": -0.1,
+         "can_be_pulled_apart_by_mm": 1.02,
+         "sideways_play_mm": 0.66,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.00": {
+         "gap_between_cut_faces_mm": 0.0,
+         "can_be_pulled_apart_by_mm": 0.66,
+         "sideways_play_mm": 0.5,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.05": {
+         "gap_between_cut_faces_mm": 0.1,
+         "can_be_pulled_apart_by_mm": 0.3,
+         "sideways_play_mm": 0.22,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.10": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.01
+        },
+        "+0.15": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.06
+        }
+       },
+       "0.30": {
+        "-0.10": {
+         "gap_between_cut_faces_mm": -0.2,
+         "can_be_pulled_apart_by_mm": 1.52,
+         "sideways_play_mm": 0.92,
+         "centred_off_by_mm": 0.0
+        },
+        "-0.05": {
+         "gap_between_cut_faces_mm": -0.1,
+         "can_be_pulled_apart_by_mm": 1.16,
+         "sideways_play_mm": 0.78,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.00": {
+         "gap_between_cut_faces_mm": 0.0,
+         "can_be_pulled_apart_by_mm": 0.79,
+         "sideways_play_mm": 0.6,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.05": {
+         "gap_between_cut_faces_mm": 0.1,
+         "can_be_pulled_apart_by_mm": 0.43,
+         "sideways_play_mm": 0.34,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.10": {
+         "gap_between_cut_faces_mm": 0.2,
+         "can_be_pulled_apart_by_mm": 0.06,
+         "sideways_play_mm": 0.04,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.15": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.05
+        }
+       },
+       "0.35": {
+        "-0.10": {
+         "gap_between_cut_faces_mm": -0.2,
+         "can_be_pulled_apart_by_mm": 1.65,
+         "sideways_play_mm": 1.02,
+         "centred_off_by_mm": 0.0
+        },
+        "-0.05": {
+         "gap_between_cut_faces_mm": -0.1,
+         "can_be_pulled_apart_by_mm": 1.29,
+         "sideways_play_mm": 0.88,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.00": {
+         "gap_between_cut_faces_mm": 0.0,
+         "can_be_pulled_apart_by_mm": 0.92,
+         "sideways_play_mm": 0.7,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.05": {
+         "gap_between_cut_faces_mm": 0.1,
+         "can_be_pulled_apart_by_mm": 0.56,
+         "sideways_play_mm": 0.44,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.10": {
+         "gap_between_cut_faces_mm": 0.2,
+         "can_be_pulled_apart_by_mm": 0.2,
+         "sideways_play_mm": 0.14,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.15": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.03
+        }
+       }
+      }
+     },
+     "test_fit_more": {
+      "male 0.3 percent smaller than the female": {
+       "gap_between_cut_faces_mm": 0.0,
+       "can_be_pulled_apart_by_mm": 0.52,
+       "sideways_play_mm": 0.49,
+       "centred_off_by_mm": 0.0
+      },
+      "male 0.3 percent larger than the female": {
+       "gap_between_cut_faces_mm": 0.0,
+       "can_be_pulled_apart_by_mm": 0.47,
+       "sideways_play_mm": 0.43,
+       "centred_off_by_mm": 0.0
+      },
+      "first layer spread 0.2 mm on both pieces (no elephant's foot correction)": {
+       "goes_together": false,
+       "to_file_off_each_surface_mm": 0.1
+      }
+     }
+    }
+   ],
+   "put_together": {
+    "same_size_as_drawn": true,
+    "missing_mm3": 180.84,
+    "added_mm3": 0.0,
+    "share_of_the_part_missing": 0.00152,
+    "worst_overlap_between_pieces_mm3": 0.0
+   },
+   "notes": [
+    "core_brace: no key on the stretch(es) [[0.0, 7.0]] of the cut face (too narrow); they only butt"
+   ]
+  },
+  {
+   "part": "spine_front",
+   "what": "front half of the spine: a closed box beam from the core to the nose plate",
+   "carries_load": true,
+   "a_robot": 1,
+   "size_as_drawn_mm": [
+    311.0,
+    44.0,
+    98.0
+   ],
+   "pieces": [
+    {
+     "file": "spine_front_m.stl",
+     "kind": "male (keys)",
+     "a_robot": 1,
+     "for_legs": null,
+     "on_the_bed_mm": [
+      98.0,
+      44.0,
+      163.5
+     ],
+     "square_needed_mm": 98.0,
+     "spare_at_each_edge_mm": 61.0,
+     "fits_the_bed": true,
+     "one_body": true,
+     "footing_mm2": 816.0,
+     "volume_cm3": 128.71
+    },
+    {
+     "file": "spine_front_f.stl",
+     "kind": "female (sockets)",
+     "a_robot": 1,
+     "for_legs": null,
+     "on_the_bed_mm": [
+      98.0,
+      44.0,
+      155.5
+     ],
+     "square_needed_mm": 98.0,
+     "spare_at_each_edge_mm": 61.0,
+     "fits_the_bed": true,
+     "one_body": true,
+     "footing_mm2": 816.0,
+     "volume_cm3": 124.88
+    }
+   ],
+   "joints": [
+    {
+     "overlap_mm3": 0.0,
+     "missing_from_the_part_mm3": 178.85,
+     "added_to_the_part_mm3": 0.0,
+     "size_as_drawn_mm": [
+      311.0,
+      98.0,
+      44.0
+     ],
+     "size_put_together_mm": [
+      311.0,
+      98.0,
+      44.0
+     ],
+     "same_size": true,
+     "cut_faces_touch": true,
+     "gap_between_cut_faces_as_drawn_mm": 0.0,
+     "worst_overlap_while_sliding_in_mm3": 0.0,
+     "held_against_1mm_moves_mm3": {
+      "pulled_apart": 18.7,
+      "sideways_plus": 95.41,
+      "sideways_minus": 95.41
+     },
+     "held": true,
+     "keys": 3,
+     "key_necks_mm": [
+      8.54,
+      8.54,
+      8.54
+     ],
+     "key_heads_mm": [
+      16.0,
+      16.0,
+      16.0
+     ],
+     "stretches_without_a_key": [],
+     "section_at_the_cut_mm2": 816.0,
+     "section_through_the_keys_necks_mm2": 182.1,
+     "share_left_in_tension": 0.223,
+     "nearest_bore": null,
+     "joint": "spine_front",
+     "cut": {
+      "across": "x",
+      "at_mm": 271.7,
+      "slides_together_along": "y"
+     },
+     "test_fit": {
+      "overlap_as_drawn_seen_along_the_slide_mm2": 0.0,
+      "by_clearance_then_print_error": {
+       "0.10": {
+        "-0.10": {
+         "gap_between_cut_faces_mm": -0.2,
+         "can_be_pulled_apart_by_mm": 0.98,
+         "sideways_play_mm": 0.46,
+         "centred_off_by_mm": 0.0
+        },
+        "-0.05": {
+         "gap_between_cut_faces_mm": -0.1,
+         "can_be_pulled_apart_by_mm": 0.62,
+         "sideways_play_mm": 0.36,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.00": {
+         "gap_between_cut_faces_mm": 0.0,
+         "can_be_pulled_apart_by_mm": 0.26,
+         "sideways_play_mm": 0.2,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.05": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.02
+        },
+        "+0.10": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.07
+        },
+        "+0.15": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.12
+        }
+       },
+       "0.15": {
+        "-0.10": {
+         "gap_between_cut_faces_mm": -0.2,
+         "can_be_pulled_apart_by_mm": 1.11,
+         "sideways_play_mm": 0.58,
+         "centred_off_by_mm": 0.0
+        },
+        "-0.05": {
+         "gap_between_cut_faces_mm": -0.1,
+         "can_be_pulled_apart_by_mm": 0.75,
+         "sideways_play_mm": 0.46,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.00": {
+         "gap_between_cut_faces_mm": 0.0,
+         "can_be_pulled_apart_by_mm": 0.39,
+         "sideways_play_mm": 0.3,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.05": {
+         "gap_between_cut_faces_mm": 0.1,
+         "can_be_pulled_apart_by_mm": 0.03,
+         "sideways_play_mm": 0.02,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.10": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.05
+        },
+        "+0.15": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.1
+        }
+       },
+       "0.20": {
+        "-0.10": {
+         "gap_between_cut_faces_mm": -0.2,
+         "can_be_pulled_apart_by_mm": 1.24,
+         "sideways_play_mm": 0.7,
+         "centred_off_by_mm": 0.0
+        },
+        "-0.05": {
+         "gap_between_cut_faces_mm": -0.1,
+         "can_be_pulled_apart_by_mm": 0.88,
+         "sideways_play_mm": 0.56,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.00": {
+         "gap_between_cut_faces_mm": 0.0,
+         "can_be_pulled_apart_by_mm": 0.52,
+         "sideways_play_mm": 0.4,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.05": {
+         "gap_between_cut_faces_mm": 0.1,
+         "can_be_pulled_apart_by_mm": 0.16,
+         "sideways_play_mm": 0.12,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.10": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.03
+        },
+        "+0.15": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.08
+        }
+       },
+       "0.25": {
+        "-0.10": {
+         "gap_between_cut_faces_mm": -0.2,
+         "can_be_pulled_apart_by_mm": 1.38,
+         "sideways_play_mm": 0.8,
+         "centred_off_by_mm": 0.0
+        },
+        "-0.05": {
+         "gap_between_cut_faces_mm": -0.1,
+         "can_be_pulled_apart_by_mm": 1.01,
+         "sideways_play_mm": 0.68,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.00": {
+         "gap_between_cut_faces_mm": 0.0,
+         "can_be_pulled_apart_by_mm": 0.65,
+         "sideways_play_mm": 0.5,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.05": {
+         "gap_between_cut_faces_mm": 0.1,
+         "can_be_pulled_apart_by_mm": 0.29,
+         "sideways_play_mm": 0.22,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.10": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.01
+        },
+        "+0.15": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.06
+        }
+       },
+       "0.30": {
+        "-0.10": {
+         "gap_between_cut_faces_mm": -0.2,
+         "can_be_pulled_apart_by_mm": 1.51,
+         "sideways_play_mm": 0.92,
+         "centred_off_by_mm": 0.0
+        },
+        "-0.05": {
+         "gap_between_cut_faces_mm": -0.1,
+         "can_be_pulled_apart_by_mm": 1.14,
+         "sideways_play_mm": 0.78,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.00": {
+         "gap_between_cut_faces_mm": 0.0,
+         "can_be_pulled_apart_by_mm": 0.78,
+         "sideways_play_mm": 0.6,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.05": {
+         "gap_between_cut_faces_mm": 0.1,
+         "can_be_pulled_apart_by_mm": 0.42,
+         "sideways_play_mm": 0.34,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.10": {
+         "gap_between_cut_faces_mm": 0.2,
+         "can_be_pulled_apart_by_mm": 0.06,
+         "sideways_play_mm": 0.04,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.15": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.05
+        }
+       },
+       "0.35": {
+        "-0.10": {
+         "gap_between_cut_faces_mm": -0.2,
+         "can_be_pulled_apart_by_mm": 1.64,
+         "sideways_play_mm": 1.02,
+         "centred_off_by_mm": 0.0
+        },
+        "-0.05": {
+         "gap_between_cut_faces_mm": -0.1,
+         "can_be_pulled_apart_by_mm": 1.28,
+         "sideways_play_mm": 0.88,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.00": {
+         "gap_between_cut_faces_mm": 0.0,
+         "can_be_pulled_apart_by_mm": 0.91,
+         "sideways_play_mm": 0.7,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.05": {
+         "gap_between_cut_faces_mm": 0.1,
+         "can_be_pulled_apart_by_mm": 0.55,
+         "sideways_play_mm": 0.44,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.10": {
+         "gap_between_cut_faces_mm": 0.2,
+         "can_be_pulled_apart_by_mm": 0.19,
+         "sideways_play_mm": 0.14,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.15": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.03
+        }
+       }
+      }
+     },
+     "test_fit_more": {
+      "male 0.3 percent smaller than the female": {
+       "gap_between_cut_faces_mm": 0.0,
+       "can_be_pulled_apart_by_mm": 0.62,
+       "sideways_play_mm": 0.46,
+       "centred_off_by_mm": 0.0
+      },
+      "male 0.3 percent larger than the female": {
+       "gap_between_cut_faces_mm": 0.0,
+       "can_be_pulled_apart_by_mm": 0.55,
+       "sideways_play_mm": 0.38,
+       "centred_off_by_mm": 0.0
+      },
+      "first layer spread 0.2 mm on both pieces (no elephant's foot correction)": {
+       "goes_together": false,
+       "to_file_off_each_surface_mm": 0.1
+      }
+     }
+    }
+   ],
+   "put_together": {
+    "same_size_as_drawn": true,
+    "missing_mm3": 178.85,
+    "added_mm3": 0.0,
+    "share_of_the_part_missing": 0.0007,
+    "worst_overlap_between_pieces_mm3": -0.0
+   }
+  },
+  {
+   "part": "spine_rear",
+   "what": "rear half of the spine: a closed box beam from the core to the rump plate",
+   "carries_load": true,
+   "a_robot": 1,
+   "size_as_drawn_mm": [
+    311.0,
+    44.0,
+    98.0
+   ],
+   "pieces": [
+    {
+     "file": "spine_rear_m.stl",
+     "kind": "male (keys)",
+     "a_robot": 1,
+     "for_legs": null,
+     "on_the_bed_mm": [
+      98.0,
+      44.0,
+      163.5
+     ],
+     "square_needed_mm": 98.0,
+     "spare_at_each_edge_mm": 61.0,
+     "fits_the_bed": true,
+     "one_body": true,
+     "footing_mm2": 816.0,
+     "volume_cm3": 128.71
+    },
+    {
+     "file": "spine_rear_f.stl",
+     "kind": "female (sockets)",
+     "a_robot": 1,
+     "for_legs": null,
+     "on_the_bed_mm": [
+      98.0,
+      44.0,
+      155.5
+     ],
+     "square_needed_mm": 98.0,
+     "spare_at_each_edge_mm": 61.0,
+     "fits_the_bed": true,
+     "one_body": true,
+     "footing_mm2": 816.0,
+     "volume_cm3": 124.88
+    }
+   ],
+   "joints": [
+    {
+     "overlap_mm3": 0.0,
+     "missing_from_the_part_mm3": 178.85,
+     "added_to_the_part_mm3": 0.0,
+     "size_as_drawn_mm": [
+      311.0,
+      98.0,
+      44.0
+     ],
+     "size_put_together_mm": [
+      311.0,
+      98.0,
+      44.0
+     ],
+     "same_size": true,
+     "cut_faces_touch": true,
+     "gap_between_cut_faces_as_drawn_mm": 0.0,
+     "worst_overlap_while_sliding_in_mm3": 0.0,
+     "held_against_1mm_moves_mm3": {
+      "pulled_apart": 18.7,
+      "sideways_plus": 95.41,
+      "sideways_minus": 95.41
+     },
+     "held": true,
+     "keys": 3,
+     "key_necks_mm": [
+      8.54,
+      8.54,
+      8.54
+     ],
+     "key_heads_mm": [
+      16.0,
+      16.0,
+      16.0
+     ],
+     "stretches_without_a_key": [],
+     "section_at_the_cut_mm2": 816.0,
+     "section_through_the_keys_necks_mm2": 182.1,
+     "share_left_in_tension": 0.223,
+     "nearest_bore": null,
+     "joint": "spine_rear",
+     "cut": {
+      "across": "x",
+      "at_mm": -271.7,
+      "slides_together_along": "y"
+     },
+     "test_fit": {
+      "overlap_as_drawn_seen_along_the_slide_mm2": 0.0,
+      "by_clearance_then_print_error": {
+       "0.10": {
+        "-0.10": {
+         "gap_between_cut_faces_mm": -0.2,
+         "can_be_pulled_apart_by_mm": 0.98,
+         "sideways_play_mm": 0.46,
+         "centred_off_by_mm": 0.0
+        },
+        "-0.05": {
+         "gap_between_cut_faces_mm": -0.1,
+         "can_be_pulled_apart_by_mm": 0.62,
+         "sideways_play_mm": 0.36,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.00": {
+         "gap_between_cut_faces_mm": 0.0,
+         "can_be_pulled_apart_by_mm": 0.26,
+         "sideways_play_mm": 0.2,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.05": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.02
+        },
+        "+0.10": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.07
+        },
+        "+0.15": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.12
+        }
+       },
+       "0.15": {
+        "-0.10": {
+         "gap_between_cut_faces_mm": -0.2,
+         "can_be_pulled_apart_by_mm": 1.11,
+         "sideways_play_mm": 0.58,
+         "centred_off_by_mm": 0.0
+        },
+        "-0.05": {
+         "gap_between_cut_faces_mm": -0.1,
+         "can_be_pulled_apart_by_mm": 0.75,
+         "sideways_play_mm": 0.46,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.00": {
+         "gap_between_cut_faces_mm": 0.0,
+         "can_be_pulled_apart_by_mm": 0.39,
+         "sideways_play_mm": 0.3,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.05": {
+         "gap_between_cut_faces_mm": 0.1,
+         "can_be_pulled_apart_by_mm": 0.03,
+         "sideways_play_mm": 0.02,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.10": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.05
+        },
+        "+0.15": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.1
+        }
+       },
+       "0.20": {
+        "-0.10": {
+         "gap_between_cut_faces_mm": -0.2,
+         "can_be_pulled_apart_by_mm": 1.24,
+         "sideways_play_mm": 0.7,
+         "centred_off_by_mm": 0.0
+        },
+        "-0.05": {
+         "gap_between_cut_faces_mm": -0.1,
+         "can_be_pulled_apart_by_mm": 0.88,
+         "sideways_play_mm": 0.56,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.00": {
+         "gap_between_cut_faces_mm": 0.0,
+         "can_be_pulled_apart_by_mm": 0.52,
+         "sideways_play_mm": 0.4,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.05": {
+         "gap_between_cut_faces_mm": 0.1,
+         "can_be_pulled_apart_by_mm": 0.16,
+         "sideways_play_mm": 0.12,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.10": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.03
+        },
+        "+0.15": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.08
+        }
+       },
+       "0.25": {
+        "-0.10": {
+         "gap_between_cut_faces_mm": -0.2,
+         "can_be_pulled_apart_by_mm": 1.38,
+         "sideways_play_mm": 0.8,
+         "centred_off_by_mm": 0.0
+        },
+        "-0.05": {
+         "gap_between_cut_faces_mm": -0.1,
+         "can_be_pulled_apart_by_mm": 1.01,
+         "sideways_play_mm": 0.68,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.00": {
+         "gap_between_cut_faces_mm": 0.0,
+         "can_be_pulled_apart_by_mm": 0.65,
+         "sideways_play_mm": 0.5,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.05": {
+         "gap_between_cut_faces_mm": 0.1,
+         "can_be_pulled_apart_by_mm": 0.29,
+         "sideways_play_mm": 0.22,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.10": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.01
+        },
+        "+0.15": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.06
+        }
+       },
+       "0.30": {
+        "-0.10": {
+         "gap_between_cut_faces_mm": -0.2,
+         "can_be_pulled_apart_by_mm": 1.51,
+         "sideways_play_mm": 0.92,
+         "centred_off_by_mm": 0.0
+        },
+        "-0.05": {
+         "gap_between_cut_faces_mm": -0.1,
+         "can_be_pulled_apart_by_mm": 1.14,
+         "sideways_play_mm": 0.78,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.00": {
+         "gap_between_cut_faces_mm": 0.0,
+         "can_be_pulled_apart_by_mm": 0.78,
+         "sideways_play_mm": 0.6,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.05": {
+         "gap_between_cut_faces_mm": 0.1,
+         "can_be_pulled_apart_by_mm": 0.42,
+         "sideways_play_mm": 0.34,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.10": {
+         "gap_between_cut_faces_mm": 0.2,
+         "can_be_pulled_apart_by_mm": 0.06,
+         "sideways_play_mm": 0.04,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.15": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.05
+        }
+       },
+       "0.35": {
+        "-0.10": {
+         "gap_between_cut_faces_mm": -0.2,
+         "can_be_pulled_apart_by_mm": 1.64,
+         "sideways_play_mm": 1.02,
+         "centred_off_by_mm": 0.0
+        },
+        "-0.05": {
+         "gap_between_cut_faces_mm": -0.1,
+         "can_be_pulled_apart_by_mm": 1.28,
+         "sideways_play_mm": 0.88,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.00": {
+         "gap_between_cut_faces_mm": 0.0,
+         "can_be_pulled_apart_by_mm": 0.91,
+         "sideways_play_mm": 0.7,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.05": {
+         "gap_between_cut_faces_mm": 0.1,
+         "can_be_pulled_apart_by_mm": 0.55,
+         "sideways_play_mm": 0.44,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.10": {
+         "gap_between_cut_faces_mm": 0.2,
+         "can_be_pulled_apart_by_mm": 0.19,
+         "sideways_play_mm": 0.14,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.15": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.03
+        }
+       }
+      }
+     },
+     "test_fit_more": {
+      "male 0.3 percent smaller than the female": {
+       "gap_between_cut_faces_mm": 0.0,
+       "can_be_pulled_apart_by_mm": 0.62,
+       "sideways_play_mm": 0.46,
+       "centred_off_by_mm": 0.0
+      },
+      "male 0.3 percent larger than the female": {
+       "gap_between_cut_faces_mm": 0.0,
+       "can_be_pulled_apart_by_mm": 0.55,
+       "sideways_play_mm": 0.38,
+       "centred_off_by_mm": 0.0
+      },
+      "first layer spread 0.2 mm on both pieces (no elephant's foot correction)": {
+       "goes_together": false,
+       "to_file_off_each_surface_mm": 0.1
+      }
+     }
+    }
+   ],
+   "put_together": {
+    "same_size_as_drawn": true,
+    "missing_mm3": 178.85,
+    "added_mm3": 0.0,
+    "share_of_the_part_missing": 0.0007,
+    "worst_overlap_between_pieces_mm3": 0.0
+   }
+  },
+  {
+   "part": "back_front",
+   "what": "front back shell",
+   "carries_load": false,
+   "a_robot": 1,
+   "size_as_drawn_mm": [
+    311.0,
+    148.0,
+    32.0
+   ],
+   "pieces": [
+    {
+     "file": "back_front_m.stl",
+     "kind": "male (keys)",
+     "a_robot": 1,
+     "for_legs": null,
+     "on_the_bed_mm": [
+      148.0,
+      163.5,
+      32.0
+     ],
+     "square_needed_mm": 163.5,
+     "spare_at_each_edge_mm": 28.2,
+     "fits_the_bed": true,
+     "one_body": true,
+     "footing_mm2": 64.1,
+     "volume_cm3": 47.04
+    },
+    {
+     "file": "back_front_f.stl",
+     "kind": "female (sockets)",
+     "a_robot": 1,
+     "for_legs": null,
+     "on_the_bed_mm": [
+      148.0,
+      155.5,
+      31.9
+     ],
+     "square_needed_mm": 155.5,
+     "spare_at_each_edge_mm": 32.2,
+     "fits_the_bed": true,
+     "one_body": true,
+     "footing_mm2": 24.8,
+     "volume_cm3": 31.36
+    }
+   ],
+   "joints": [
+    {
+     "overlap_mm3": 0.0,
+     "missing_from_the_part_mm3": 99.36,
+     "added_to_the_part_mm3": 0.0001,
+     "size_as_drawn_mm": [
+      311.0,
+      148.0,
+      32.0
+     ],
+     "size_put_together_mm": [
+      311.0,
+      148.0,
+      32.0
+     ],
+     "same_size": true,
+     "cut_faces_touch": true,
+     "gap_between_cut_faces_as_drawn_mm": 0.001,
+     "worst_overlap_while_sliding_in_mm3": 0.0,
+     "held_against_1mm_moves_mm3": {
+      "pulled_apart": 10.35,
+      "sideways_plus": 50.37,
+      "sideways_minus": 50.37
+     },
+     "held": true,
+     "keys": 5,
+     "key_necks_mm": [
+      8.54,
+      8.54,
+      8.54,
+      8.54,
+      8.54
+     ],
+     "key_heads_mm": [
+      16.0,
+      16.0,
+      16.0,
+      16.0,
+      16.0
+     ],
+     "stretches_without_a_key": [],
+     "section_at_the_cut_mm2": 296.0,
+     "section_through_the_keys_necks_mm2": 101.1,
+     "share_left_in_tension": 0.342,
+     "nearest_bore": null,
+     "joint": "back_front",
+     "cut": {
+      "across": "x",
+      "at_mm": 271.7,
+      "slides_together_along": "z"
+     },
+     "test_fit": {
+      "overlap_as_drawn_seen_along_the_slide_mm2": 0.0,
+      "by_clearance_then_print_error": {
+       "0.10": {
+        "-0.10": {
+         "gap_between_cut_faces_mm": -0.2,
+         "can_be_pulled_apart_by_mm": 0.98,
+         "sideways_play_mm": 0.46,
+         "centred_off_by_mm": 0.0
+        },
+        "-0.05": {
+         "gap_between_cut_faces_mm": -0.1,
+         "can_be_pulled_apart_by_mm": 0.62,
+         "sideways_play_mm": 0.36,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.00": {
+         "gap_between_cut_faces_mm": 0.0,
+         "can_be_pulled_apart_by_mm": 0.26,
+         "sideways_play_mm": 0.2,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.05": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.02
+        },
+        "+0.10": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.07
+        },
+        "+0.15": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.12
+        }
+       },
+       "0.15": {
+        "-0.10": {
+         "gap_between_cut_faces_mm": -0.2,
+         "can_be_pulled_apart_by_mm": 1.11,
+         "sideways_play_mm": 0.58,
+         "centred_off_by_mm": 0.0
+        },
+        "-0.05": {
+         "gap_between_cut_faces_mm": -0.1,
+         "can_be_pulled_apart_by_mm": 0.75,
+         "sideways_play_mm": 0.46,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.00": {
+         "gap_between_cut_faces_mm": 0.0,
+         "can_be_pulled_apart_by_mm": 0.39,
+         "sideways_play_mm": 0.3,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.05": {
+         "gap_between_cut_faces_mm": 0.1,
+         "can_be_pulled_apart_by_mm": 0.03,
+         "sideways_play_mm": 0.02,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.10": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.05
+        },
+        "+0.15": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.1
+        }
+       },
+       "0.20": {
+        "-0.10": {
+         "gap_between_cut_faces_mm": -0.2,
+         "can_be_pulled_apart_by_mm": 1.24,
+         "sideways_play_mm": 0.7,
+         "centred_off_by_mm": 0.0
+        },
+        "-0.05": {
+         "gap_between_cut_faces_mm": -0.1,
+         "can_be_pulled_apart_by_mm": 0.88,
+         "sideways_play_mm": 0.56,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.00": {
+         "gap_between_cut_faces_mm": 0.0,
+         "can_be_pulled_apart_by_mm": 0.52,
+         "sideways_play_mm": 0.4,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.05": {
+         "gap_between_cut_faces_mm": 0.1,
+         "can_be_pulled_apart_by_mm": 0.16,
+         "sideways_play_mm": 0.12,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.10": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.03
+        },
+        "+0.15": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.08
+        }
+       },
+       "0.25": {
+        "-0.10": {
+         "gap_between_cut_faces_mm": -0.2,
+         "can_be_pulled_apart_by_mm": 1.38,
+         "sideways_play_mm": 0.8,
+         "centred_off_by_mm": 0.0
+        },
+        "-0.05": {
+         "gap_between_cut_faces_mm": -0.1,
+         "can_be_pulled_apart_by_mm": 1.01,
+         "sideways_play_mm": 0.68,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.00": {
+         "gap_between_cut_faces_mm": 0.0,
+         "can_be_pulled_apart_by_mm": 0.65,
+         "sideways_play_mm": 0.5,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.05": {
+         "gap_between_cut_faces_mm": 0.1,
+         "can_be_pulled_apart_by_mm": 0.29,
+         "sideways_play_mm": 0.22,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.10": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.01
+        },
+        "+0.15": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.06
+        }
+       },
+       "0.30": {
+        "-0.10": {
+         "gap_between_cut_faces_mm": -0.2,
+         "can_be_pulled_apart_by_mm": 1.51,
+         "sideways_play_mm": 0.92,
+         "centred_off_by_mm": 0.0
+        },
+        "-0.05": {
+         "gap_between_cut_faces_mm": -0.1,
+         "can_be_pulled_apart_by_mm": 1.14,
+         "sideways_play_mm": 0.78,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.00": {
+         "gap_between_cut_faces_mm": 0.0,
+         "can_be_pulled_apart_by_mm": 0.78,
+         "sideways_play_mm": 0.6,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.05": {
+         "gap_between_cut_faces_mm": 0.1,
+         "can_be_pulled_apart_by_mm": 0.42,
+         "sideways_play_mm": 0.34,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.10": {
+         "gap_between_cut_faces_mm": 0.2,
+         "can_be_pulled_apart_by_mm": 0.06,
+         "sideways_play_mm": 0.04,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.15": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.05
+        }
+       },
+       "0.35": {
+        "-0.10": {
+         "gap_between_cut_faces_mm": -0.2,
+         "can_be_pulled_apart_by_mm": 1.64,
+         "sideways_play_mm": 1.02,
+         "centred_off_by_mm": 0.0
+        },
+        "-0.05": {
+         "gap_between_cut_faces_mm": -0.1,
+         "can_be_pulled_apart_by_mm": 1.28,
+         "sideways_play_mm": 0.88,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.00": {
+         "gap_between_cut_faces_mm": 0.0,
+         "can_be_pulled_apart_by_mm": 0.91,
+         "sideways_play_mm": 0.7,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.05": {
+         "gap_between_cut_faces_mm": 0.1,
+         "can_be_pulled_apart_by_mm": 0.55,
+         "sideways_play_mm": 0.44,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.10": {
+         "gap_between_cut_faces_mm": 0.2,
+         "can_be_pulled_apart_by_mm": 0.19,
+         "sideways_play_mm": 0.14,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.15": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.03
+        }
+       }
+      }
+     },
+     "test_fit_more": {
+      "male 0.3 percent smaller than the female": {
+       "gap_between_cut_faces_mm": 0.0,
+       "can_be_pulled_apart_by_mm": 0.41,
+       "sideways_play_mm": 0.28,
+       "centred_off_by_mm": 0.0
+      },
+      "male 0.3 percent larger than the female": {
+       "gap_between_cut_faces_mm": 0.0,
+       "can_be_pulled_apart_by_mm": 0.34,
+       "sideways_play_mm": 0.2,
+       "centred_off_by_mm": 0.0
+      },
+      "first layer spread 0.2 mm on both pieces (no elephant's foot correction)": {
+       "goes_together": false,
+       "to_file_off_each_surface_mm": 0.1
+      }
+     }
+    }
+   ],
+   "put_together": {
+    "same_size_as_drawn": true,
+    "missing_mm3": 99.36,
+    "added_mm3": 0.0001,
+    "share_of_the_part_missing": 0.00127,
+    "worst_overlap_between_pieces_mm3": 0.0
+   }
+  },
+  {
+   "part": "back_rear",
+   "what": "rear back shell",
+   "carries_load": false,
+   "a_robot": 1,
+   "size_as_drawn_mm": [
+    311.0,
+    148.0,
+    32.0
+   ],
+   "pieces": [
+    {
+     "file": "back_rear_m.stl",
+     "kind": "male (keys)",
+     "a_robot": 1,
+     "for_legs": null,
+     "on_the_bed_mm": [
+      148.0,
+      163.5,
+      32.0
+     ],
+     "square_needed_mm": 163.5,
+     "spare_at_each_edge_mm": 28.2,
+     "fits_the_bed": true,
+     "one_body": true,
+     "footing_mm2": 64.1,
+     "volume_cm3": 47.04
+    },
+    {
+     "file": "back_rear_f.stl",
+     "kind": "female (sockets)",
+     "a_robot": 1,
+     "for_legs": null,
+     "on_the_bed_mm": [
+      148.0,
+      155.5,
+      31.9
+     ],
+     "square_needed_mm": 155.5,
+     "spare_at_each_edge_mm": 32.2,
+     "fits_the_bed": true,
+     "one_body": true,
+     "footing_mm2": 24.8,
+     "volume_cm3": 44.91
+    }
+   ],
+   "joints": [
+    {
+     "overlap_mm3": 0.0,
+     "missing_from_the_part_mm3": 99.36,
+     "added_to_the_part_mm3": 0.0001,
+     "size_as_drawn_mm": [
+      311.0,
+      148.0,
+      32.0
+     ],
+     "size_put_together_mm": [
+      311.0,
+      148.0,
+      32.0
+     ],
+     "same_size": true,
+     "cut_faces_touch": true,
+     "gap_between_cut_faces_as_drawn_mm": 0.001,
+     "worst_overlap_while_sliding_in_mm3": 0.0,
+     "held_against_1mm_moves_mm3": {
+      "pulled_apart": 10.35,
+      "sideways_plus": 50.37,
+      "sideways_minus": 50.37
+     },
+     "held": true,
+     "keys": 5,
+     "key_necks_mm": [
+      8.54,
+      8.54,
+      8.54,
+      8.54,
+      8.54
+     ],
+     "key_heads_mm": [
+      16.0,
+      16.0,
+      16.0,
+      16.0,
+      16.0
+     ],
+     "stretches_without_a_key": [],
+     "section_at_the_cut_mm2": 296.0,
+     "section_through_the_keys_necks_mm2": 101.1,
+     "share_left_in_tension": 0.342,
+     "nearest_bore": null,
+     "joint": "back_rear",
+     "cut": {
+      "across": "x",
+      "at_mm": -271.7,
+      "slides_together_along": "z"
+     },
+     "test_fit": {
+      "overlap_as_drawn_seen_along_the_slide_mm2": 0.0,
+      "by_clearance_then_print_error": {
+       "0.10": {
+        "-0.10": {
+         "gap_between_cut_faces_mm": -0.2,
+         "can_be_pulled_apart_by_mm": 0.98,
+         "sideways_play_mm": 0.46,
+         "centred_off_by_mm": 0.0
+        },
+        "-0.05": {
+         "gap_between_cut_faces_mm": -0.1,
+         "can_be_pulled_apart_by_mm": 0.62,
+         "sideways_play_mm": 0.36,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.00": {
+         "gap_between_cut_faces_mm": 0.0,
+         "can_be_pulled_apart_by_mm": 0.26,
+         "sideways_play_mm": 0.2,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.05": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.02
+        },
+        "+0.10": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.07
+        },
+        "+0.15": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.12
+        }
+       },
+       "0.15": {
+        "-0.10": {
+         "gap_between_cut_faces_mm": -0.2,
+         "can_be_pulled_apart_by_mm": 1.11,
+         "sideways_play_mm": 0.58,
+         "centred_off_by_mm": 0.0
+        },
+        "-0.05": {
+         "gap_between_cut_faces_mm": -0.1,
+         "can_be_pulled_apart_by_mm": 0.75,
+         "sideways_play_mm": 0.46,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.00": {
+         "gap_between_cut_faces_mm": 0.0,
+         "can_be_pulled_apart_by_mm": 0.39,
+         "sideways_play_mm": 0.3,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.05": {
+         "gap_between_cut_faces_mm": 0.1,
+         "can_be_pulled_apart_by_mm": 0.03,
+         "sideways_play_mm": 0.02,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.10": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.05
+        },
+        "+0.15": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.1
+        }
+       },
+       "0.20": {
+        "-0.10": {
+         "gap_between_cut_faces_mm": -0.2,
+         "can_be_pulled_apart_by_mm": 1.24,
+         "sideways_play_mm": 0.7,
+         "centred_off_by_mm": 0.0
+        },
+        "-0.05": {
+         "gap_between_cut_faces_mm": -0.1,
+         "can_be_pulled_apart_by_mm": 0.88,
+         "sideways_play_mm": 0.56,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.00": {
+         "gap_between_cut_faces_mm": 0.0,
+         "can_be_pulled_apart_by_mm": 0.52,
+         "sideways_play_mm": 0.4,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.05": {
+         "gap_between_cut_faces_mm": 0.1,
+         "can_be_pulled_apart_by_mm": 0.16,
+         "sideways_play_mm": 0.12,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.10": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.03
+        },
+        "+0.15": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.08
+        }
+       },
+       "0.25": {
+        "-0.10": {
+         "gap_between_cut_faces_mm": -0.2,
+         "can_be_pulled_apart_by_mm": 1.38,
+         "sideways_play_mm": 0.8,
+         "centred_off_by_mm": 0.0
+        },
+        "-0.05": {
+         "gap_between_cut_faces_mm": -0.1,
+         "can_be_pulled_apart_by_mm": 1.01,
+         "sideways_play_mm": 0.68,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.00": {
+         "gap_between_cut_faces_mm": 0.0,
+         "can_be_pulled_apart_by_mm": 0.65,
+         "sideways_play_mm": 0.5,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.05": {
+         "gap_between_cut_faces_mm": 0.1,
+         "can_be_pulled_apart_by_mm": 0.29,
+         "sideways_play_mm": 0.22,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.10": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.01
+        },
+        "+0.15": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.06
+        }
+       },
+       "0.30": {
+        "-0.10": {
+         "gap_between_cut_faces_mm": -0.2,
+         "can_be_pulled_apart_by_mm": 1.51,
+         "sideways_play_mm": 0.92,
+         "centred_off_by_mm": 0.0
+        },
+        "-0.05": {
+         "gap_between_cut_faces_mm": -0.1,
+         "can_be_pulled_apart_by_mm": 1.14,
+         "sideways_play_mm": 0.78,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.00": {
+         "gap_between_cut_faces_mm": 0.0,
+         "can_be_pulled_apart_by_mm": 0.78,
+         "sideways_play_mm": 0.6,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.05": {
+         "gap_between_cut_faces_mm": 0.1,
+         "can_be_pulled_apart_by_mm": 0.42,
+         "sideways_play_mm": 0.34,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.10": {
+         "gap_between_cut_faces_mm": 0.2,
+         "can_be_pulled_apart_by_mm": 0.06,
+         "sideways_play_mm": 0.04,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.15": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.05
+        }
+       },
+       "0.35": {
+        "-0.10": {
+         "gap_between_cut_faces_mm": -0.2,
+         "can_be_pulled_apart_by_mm": 1.64,
+         "sideways_play_mm": 1.02,
+         "centred_off_by_mm": 0.0
+        },
+        "-0.05": {
+         "gap_between_cut_faces_mm": -0.1,
+         "can_be_pulled_apart_by_mm": 1.28,
+         "sideways_play_mm": 0.88,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.00": {
+         "gap_between_cut_faces_mm": 0.0,
+         "can_be_pulled_apart_by_mm": 0.91,
+         "sideways_play_mm": 0.7,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.05": {
+         "gap_between_cut_faces_mm": 0.1,
+         "can_be_pulled_apart_by_mm": 0.55,
+         "sideways_play_mm": 0.44,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.10": {
+         "gap_between_cut_faces_mm": 0.2,
+         "can_be_pulled_apart_by_mm": 0.19,
+         "sideways_play_mm": 0.14,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.15": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.03
+        }
+       }
+      }
+     },
+     "test_fit_more": {
+      "male 0.3 percent smaller than the female": {
+       "gap_between_cut_faces_mm": 0.0,
+       "can_be_pulled_apart_by_mm": 0.41,
+       "sideways_play_mm": 0.28,
+       "centred_off_by_mm": 0.0
+      },
+      "male 0.3 percent larger than the female": {
+       "gap_between_cut_faces_mm": 0.0,
+       "can_be_pulled_apart_by_mm": 0.34,
+       "sideways_play_mm": 0.2,
+       "centred_off_by_mm": 0.0
+      },
+      "first layer spread 0.2 mm on both pieces (no elephant's foot correction)": {
+       "goes_together": false,
+       "to_file_off_each_surface_mm": 0.1
+      }
+     }
+    }
+   ],
+   "put_together": {
+    "same_size_as_drawn": true,
+    "missing_mm3": 99.36,
+    "added_mm3": 0.0001,
+    "share_of_the_part_missing": 0.00108,
+    "worst_overlap_between_pieces_mm3": 0.0
+   }
+  },
+  {
+   "part": "core_skin",
+   "what": "skin over the body's core, in four quarters",
+   "carries_load": false,
+   "a_robot": 1,
+   "size_as_drawn_mm": [
+    217.4,
+    286.0,
+    111.0
+   ],
+   "pieces": [
+    {
+     "file": "core_skin_mm.stl",
+     "kind": "male (keys)",
+     "a_robot": 1,
+     "for_legs": null,
+     "on_the_bed_mm": [
+      151.0,
+      116.7,
+      111.0
+     ],
+     "square_needed_mm": 151.0,
+     "spare_at_each_edge_mm": 34.5,
+     "fits_the_bed": true,
+     "one_body": true,
+     "footing_mm2": 16448.0,
+     "volume_cm3": 48.64
+    },
+    {
+     "file": "core_skin_mf.stl",
+     "kind": "female (sockets)",
+     "a_robot": 1,
+     "for_legs": null,
+     "on_the_bed_mm": [
+      151.0,
+      108.7,
+      111.0
+     ],
+     "square_needed_mm": 151.0,
+     "spare_at_each_edge_mm": 34.5,
+     "fits_the_bed": true,
+     "one_body": true,
+     "footing_mm2": 15383.5,
+     "volume_cm3": 45.53
+    },
+    {
+     "file": "core_skin_fm.stl",
+     "kind": "male (keys)",
+     "a_robot": 1,
+     "for_legs": null,
+     "on_the_bed_mm": [
+      143.0,
+      116.7,
+      111.0
+     ],
+     "square_needed_mm": 143.0,
+     "spare_at_each_edge_mm": 38.5,
+     "fits_the_bed": true,
+     "one_body": true,
+     "footing_mm2": 15583.8,
+     "volume_cm3": 47.26
+    },
+    {
+     "file": "core_skin_ff.stl",
+     "kind": "female (sockets)",
+     "a_robot": 1,
+     "for_legs": null,
+     "on_the_bed_mm": [
+      143.0,
+      108.7,
+      111.0
+     ],
+     "square_needed_mm": 143.0,
+     "spare_at_each_edge_mm": 38.5,
+     "fits_the_bed": true,
+     "one_body": true,
+     "footing_mm2": 14584.2,
+     "volume_cm3": 44.25
+    }
+   ],
+   "joints": [
+    {
+     "overlap_mm3": 0.0,
+     "missing_from_the_part_mm3": 126.05,
+     "added_to_the_part_mm3": 0.0,
+     "size_as_drawn_mm": [
+      286.0,
+      217.4,
+      111.0
+     ],
+     "size_put_together_mm": [
+      286.0,
+      217.4,
+      111.0
+     ],
+     "same_size": true,
+     "cut_faces_touch": true,
+     "gap_between_cut_faces_as_drawn_mm": 0.001,
+     "worst_overlap_while_sliding_in_mm3": 0.0,
+     "held_against_1mm_moves_mm3": {
+      "pulled_apart": 13.3,
+      "sideways_plus": 67.85,
+      "sideways_minus": 67.85
+     },
+     "held": true,
+     "keys": 8,
+     "key_necks_mm": [
+      8.24,
+      8.24,
+      8.24,
+      8.24,
+      8.24,
+      8.24,
+      8.24,
+      8.24
+     ],
+     "key_heads_mm": [
+      15.71,
+      15.71,
+      15.71,
+      15.71,
+      15.71,
+      15.71,
+      15.71,
+      15.71
+     ],
+     "stretches_without_a_key": [],
+     "section_at_the_cut_mm2": 347.8,
+     "section_through_the_keys_necks_mm2": 125.7,
+     "share_left_in_tension": 0.361,
+     "nearest_bore": null,
+     "joint": "core_skin, cut 1",
+     "cut": {
+      "across": "y",
+      "at_mm": 0.0,
+      "slides_together_along": "z"
+     },
+     "test_fit": {
+      "overlap_as_drawn_seen_along_the_slide_mm2": 0.0,
+      "by_clearance_then_print_error": {
+       "0.10": {
+        "-0.10": {
+         "gap_between_cut_faces_mm": -0.2,
+         "can_be_pulled_apart_by_mm": 0.98,
+         "sideways_play_mm": 0.46,
+         "centred_off_by_mm": 0.0
+        },
+        "-0.05": {
+         "gap_between_cut_faces_mm": -0.1,
+         "can_be_pulled_apart_by_mm": 0.62,
+         "sideways_play_mm": 0.36,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.00": {
+         "gap_between_cut_faces_mm": 0.0,
+         "can_be_pulled_apart_by_mm": 0.26,
+         "sideways_play_mm": 0.2,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.05": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.02
+        },
+        "+0.10": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.07
+        },
+        "+0.15": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.12
+        }
+       },
+       "0.15": {
+        "-0.10": {
+         "gap_between_cut_faces_mm": -0.2,
+         "can_be_pulled_apart_by_mm": 1.11,
+         "sideways_play_mm": 0.58,
+         "centred_off_by_mm": 0.0
+        },
+        "-0.05": {
+         "gap_between_cut_faces_mm": -0.1,
+         "can_be_pulled_apart_by_mm": 0.75,
+         "sideways_play_mm": 0.46,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.00": {
+         "gap_between_cut_faces_mm": 0.0,
+         "can_be_pulled_apart_by_mm": 0.39,
+         "sideways_play_mm": 0.3,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.05": {
+         "gap_between_cut_faces_mm": 0.1,
+         "can_be_pulled_apart_by_mm": 0.03,
+         "sideways_play_mm": 0.02,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.10": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.05
+        },
+        "+0.15": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.1
+        }
+       },
+       "0.20": {
+        "-0.10": {
+         "gap_between_cut_faces_mm": -0.2,
+         "can_be_pulled_apart_by_mm": 1.24,
+         "sideways_play_mm": 0.7,
+         "centred_off_by_mm": 0.0
+        },
+        "-0.05": {
+         "gap_between_cut_faces_mm": -0.1,
+         "can_be_pulled_apart_by_mm": 0.88,
+         "sideways_play_mm": 0.56,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.00": {
+         "gap_between_cut_faces_mm": 0.0,
+         "can_be_pulled_apart_by_mm": 0.52,
+         "sideways_play_mm": 0.4,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.05": {
+         "gap_between_cut_faces_mm": 0.1,
+         "can_be_pulled_apart_by_mm": 0.16,
+         "sideways_play_mm": 0.12,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.10": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.03
+        },
+        "+0.15": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.08
+        }
+       },
+       "0.25": {
+        "-0.10": {
+         "gap_between_cut_faces_mm": -0.2,
+         "can_be_pulled_apart_by_mm": 1.38,
+         "sideways_play_mm": 0.8,
+         "centred_off_by_mm": 0.0
+        },
+        "-0.05": {
+         "gap_between_cut_faces_mm": -0.1,
+         "can_be_pulled_apart_by_mm": 1.01,
+         "sideways_play_mm": 0.68,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.00": {
+         "gap_between_cut_faces_mm": 0.0,
+         "can_be_pulled_apart_by_mm": 0.65,
+         "sideways_play_mm": 0.5,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.05": {
+         "gap_between_cut_faces_mm": 0.1,
+         "can_be_pulled_apart_by_mm": 0.29,
+         "sideways_play_mm": 0.22,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.10": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.01
+        },
+        "+0.15": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.06
+        }
+       },
+       "0.30": {
+        "-0.10": {
+         "gap_between_cut_faces_mm": -0.2,
+         "can_be_pulled_apart_by_mm": 1.51,
+         "sideways_play_mm": 0.92,
+         "centred_off_by_mm": 0.0
+        },
+        "-0.05": {
+         "gap_between_cut_faces_mm": -0.1,
+         "can_be_pulled_apart_by_mm": 1.14,
+         "sideways_play_mm": 0.78,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.00": {
+         "gap_between_cut_faces_mm": 0.0,
+         "can_be_pulled_apart_by_mm": 0.78,
+         "sideways_play_mm": 0.6,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.05": {
+         "gap_between_cut_faces_mm": 0.1,
+         "can_be_pulled_apart_by_mm": 0.42,
+         "sideways_play_mm": 0.34,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.10": {
+         "gap_between_cut_faces_mm": 0.2,
+         "can_be_pulled_apart_by_mm": 0.06,
+         "sideways_play_mm": 0.04,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.15": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.05
+        }
+       },
+       "0.35": {
+        "-0.10": {
+         "gap_between_cut_faces_mm": -0.2,
+         "can_be_pulled_apart_by_mm": 1.64,
+         "sideways_play_mm": 1.02,
+         "centred_off_by_mm": 0.0
+        },
+        "-0.05": {
+         "gap_between_cut_faces_mm": -0.1,
+         "can_be_pulled_apart_by_mm": 1.28,
+         "sideways_play_mm": 0.88,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.00": {
+         "gap_between_cut_faces_mm": 0.0,
+         "can_be_pulled_apart_by_mm": 0.91,
+         "sideways_play_mm": 0.7,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.05": {
+         "gap_between_cut_faces_mm": 0.1,
+         "can_be_pulled_apart_by_mm": 0.55,
+         "sideways_play_mm": 0.44,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.10": {
+         "gap_between_cut_faces_mm": 0.2,
+         "can_be_pulled_apart_by_mm": 0.19,
+         "sideways_play_mm": 0.14,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.15": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.03
+        }
+       }
+      }
+     },
+     "test_fit_more": {
+      "male 0.3 percent smaller than the female": {
+       "gap_between_cut_faces_mm": 0.0,
+       "can_be_pulled_apart_by_mm": 0.15,
+       "sideways_play_mm": 0.08,
+       "centred_off_by_mm": 0.0
+      },
+      "male 0.3 percent larger than the female": {
+       "gap_between_cut_faces_mm": 0.0,
+       "can_be_pulled_apart_by_mm": 0.06,
+       "sideways_play_mm": 0.0,
+       "centred_off_by_mm": 0.0
+      },
+      "first layer spread 0.2 mm on both pieces (no elephant's foot correction)": {
+       "goes_together": false,
+       "to_file_off_each_surface_mm": 0.1
+      }
+     }
+    },
+    {
+     "overlap_mm3": 0.0,
+     "missing_from_the_part_mm3": 110.04,
+     "added_to_the_part_mm3": 0.0,
+     "size_as_drawn_mm": [
+      217.4,
+      151.0,
+      111.0
+     ],
+     "size_put_together_mm": [
+      217.4,
+      151.0,
+      111.0
+     ],
+     "same_size": true,
+     "cut_faces_touch": true,
+     "gap_between_cut_faces_as_drawn_mm": 0.001,
+     "worst_overlap_while_sliding_in_mm3": 0.0,
+     "held_against_1mm_moves_mm3": {
+      "pulled_apart": 9.14,
+      "sideways_plus": 42.4,
+      "sideways_minus": 50.89
+     },
+     "held": true,
+     "keys": 5,
+     "key_necks_mm": [
+      8.54,
+      8.54,
+      8.54,
+      8.54,
+      8.54
+     ],
+     "key_heads_mm": [
+      16.0,
+      16.0,
+      16.0,
+      16.0,
+      16.0
+     ],
+     "stretches_without_a_key": [],
+     "section_at_the_cut_mm2": 427.8,
+     "section_through_the_keys_necks_mm2": 164.4,
+     "share_left_in_tension": 0.384,
+     "nearest_bore": null,
+     "joint": "core_skin piece m, cut 2",
+     "cut": {
+      "across": "x",
+      "at_mm": 0.0,
+      "slides_together_along": "z"
+     },
+     "test_fit": {
+      "overlap_as_drawn_seen_along_the_slide_mm2": 0.0,
+      "by_clearance_then_print_error": {
+       "0.10": {
+        "-0.10": {
+         "gap_between_cut_faces_mm": -0.2,
+         "can_be_pulled_apart_by_mm": 0.98,
+         "sideways_play_mm": 0.46,
+         "centred_off_by_mm": 0.0
+        },
+        "-0.05": {
+         "gap_between_cut_faces_mm": -0.1,
+         "can_be_pulled_apart_by_mm": 0.62,
+         "sideways_play_mm": 0.36,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.00": {
+         "gap_between_cut_faces_mm": 0.0,
+         "can_be_pulled_apart_by_mm": 0.26,
+         "sideways_play_mm": 0.2,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.05": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.02
+        },
+        "+0.10": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.07
+        },
+        "+0.15": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.12
+        }
+       },
+       "0.15": {
+        "-0.10": {
+         "gap_between_cut_faces_mm": -0.2,
+         "can_be_pulled_apart_by_mm": 1.11,
+         "sideways_play_mm": 0.58,
+         "centred_off_by_mm": 0.0
+        },
+        "-0.05": {
+         "gap_between_cut_faces_mm": -0.1,
+         "can_be_pulled_apart_by_mm": 0.75,
+         "sideways_play_mm": 0.46,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.00": {
+         "gap_between_cut_faces_mm": 0.0,
+         "can_be_pulled_apart_by_mm": 0.39,
+         "sideways_play_mm": 0.3,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.05": {
+         "gap_between_cut_faces_mm": 0.1,
+         "can_be_pulled_apart_by_mm": 0.03,
+         "sideways_play_mm": 0.02,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.10": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.05
+        },
+        "+0.15": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.1
+        }
+       },
+       "0.20": {
+        "-0.10": {
+         "gap_between_cut_faces_mm": -0.2,
+         "can_be_pulled_apart_by_mm": 1.24,
+         "sideways_play_mm": 0.7,
+         "centred_off_by_mm": 0.0
+        },
+        "-0.05": {
+         "gap_between_cut_faces_mm": -0.1,
+         "can_be_pulled_apart_by_mm": 0.88,
+         "sideways_play_mm": 0.56,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.00": {
+         "gap_between_cut_faces_mm": 0.0,
+         "can_be_pulled_apart_by_mm": 0.52,
+         "sideways_play_mm": 0.4,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.05": {
+         "gap_between_cut_faces_mm": 0.1,
+         "can_be_pulled_apart_by_mm": 0.16,
+         "sideways_play_mm": 0.12,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.10": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.03
+        },
+        "+0.15": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.08
+        }
+       },
+       "0.25": {
+        "-0.10": {
+         "gap_between_cut_faces_mm": -0.2,
+         "can_be_pulled_apart_by_mm": 1.38,
+         "sideways_play_mm": 0.8,
+         "centred_off_by_mm": 0.0
+        },
+        "-0.05": {
+         "gap_between_cut_faces_mm": -0.1,
+         "can_be_pulled_apart_by_mm": 1.01,
+         "sideways_play_mm": 0.68,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.00": {
+         "gap_between_cut_faces_mm": 0.0,
+         "can_be_pulled_apart_by_mm": 0.65,
+         "sideways_play_mm": 0.5,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.05": {
+         "gap_between_cut_faces_mm": 0.1,
+         "can_be_pulled_apart_by_mm": 0.29,
+         "sideways_play_mm": 0.22,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.10": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.01
+        },
+        "+0.15": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.06
+        }
+       },
+       "0.30": {
+        "-0.10": {
+         "gap_between_cut_faces_mm": -0.2,
+         "can_be_pulled_apart_by_mm": 1.51,
+         "sideways_play_mm": 0.92,
+         "centred_off_by_mm": 0.0
+        },
+        "-0.05": {
+         "gap_between_cut_faces_mm": -0.1,
+         "can_be_pulled_apart_by_mm": 1.14,
+         "sideways_play_mm": 0.78,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.00": {
+         "gap_between_cut_faces_mm": 0.0,
+         "can_be_pulled_apart_by_mm": 0.78,
+         "sideways_play_mm": 0.6,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.05": {
+         "gap_between_cut_faces_mm": 0.1,
+         "can_be_pulled_apart_by_mm": 0.42,
+         "sideways_play_mm": 0.34,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.10": {
+         "gap_between_cut_faces_mm": 0.2,
+         "can_be_pulled_apart_by_mm": 0.06,
+         "sideways_play_mm": 0.04,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.15": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.05
+        }
+       },
+       "0.35": {
+        "-0.10": {
+         "gap_between_cut_faces_mm": -0.2,
+         "can_be_pulled_apart_by_mm": 1.64,
+         "sideways_play_mm": 1.02,
+         "centred_off_by_mm": 0.0
+        },
+        "-0.05": {
+         "gap_between_cut_faces_mm": -0.1,
+         "can_be_pulled_apart_by_mm": 1.28,
+         "sideways_play_mm": 0.88,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.00": {
+         "gap_between_cut_faces_mm": 0.0,
+         "can_be_pulled_apart_by_mm": 0.91,
+         "sideways_play_mm": 0.7,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.05": {
+         "gap_between_cut_faces_mm": 0.1,
+         "can_be_pulled_apart_by_mm": 0.55,
+         "sideways_play_mm": 0.44,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.10": {
+         "gap_between_cut_faces_mm": 0.2,
+         "can_be_pulled_apart_by_mm": 0.19,
+         "sideways_play_mm": 0.14,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.15": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.03
+        }
+       }
+      }
+     },
+     "test_fit_more": {
+      "male 0.3 percent smaller than the female": {
+       "gap_between_cut_faces_mm": 0.0,
+       "can_be_pulled_apart_by_mm": 0.4,
+       "sideways_play_mm": 0.3,
+       "centred_off_by_mm": 0.0
+      },
+      "male 0.3 percent larger than the female": {
+       "gap_between_cut_faces_mm": 0.0,
+       "can_be_pulled_apart_by_mm": 0.33,
+       "sideways_play_mm": 0.22,
+       "centred_off_by_mm": 0.0
+      },
+      "first layer spread 0.2 mm on both pieces (no elephant's foot correction)": {
+       "goes_together": false,
+       "to_file_off_each_surface_mm": 0.1
+      }
+     }
+    },
+    {
+     "overlap_mm3": 0.0,
+     "missing_from_the_part_mm3": 108.34,
+     "added_to_the_part_mm3": 0.0,
+     "size_as_drawn_mm": [
+      217.4,
+      143.0,
+      111.0
+     ],
+     "size_put_together_mm": [
+      217.4,
+      143.0,
+      111.0
+     ],
+     "same_size": true,
+     "cut_faces_touch": true,
+     "gap_between_cut_faces_as_drawn_mm": 0.001,
+     "worst_overlap_while_sliding_in_mm3": 0.0,
+     "held_against_1mm_moves_mm3": {
+      "pulled_apart": 9.14,
+      "sideways_plus": 50.89,
+      "sideways_minus": 42.4
+     },
+     "held": true,
+     "keys": 5,
+     "key_necks_mm": [
+      7.74,
+      7.74,
+      7.74,
+      7.74,
+      7.74
+     ],
+     "key_heads_mm": [
+      15.2,
+      15.2,
+      15.2,
+      15.2,
+      15.2
+     ],
+     "stretches_without_a_key": [],
+     "section_at_the_cut_mm2": 427.8,
+     "section_through_the_keys_necks_mm2": 158.7,
+     "share_left_in_tension": 0.371,
+     "nearest_bore": null,
+     "joint": "core_skin piece f, cut 2",
+     "cut": {
+      "across": "x",
+      "at_mm": 0.0,
+      "slides_together_along": "z"
+     },
+     "test_fit": {
+      "overlap_as_drawn_seen_along_the_slide_mm2": 0.0,
+      "by_clearance_then_print_error": {
+       "0.10": {
+        "-0.10": {
+         "gap_between_cut_faces_mm": -0.2,
+         "can_be_pulled_apart_by_mm": 0.98,
+         "sideways_play_mm": 0.46,
+         "centred_off_by_mm": 0.0
+        },
+        "-0.05": {
+         "gap_between_cut_faces_mm": -0.1,
+         "can_be_pulled_apart_by_mm": 0.62,
+         "sideways_play_mm": 0.36,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.00": {
+         "gap_between_cut_faces_mm": 0.0,
+         "can_be_pulled_apart_by_mm": 0.26,
+         "sideways_play_mm": 0.2,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.05": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.02
+        },
+        "+0.10": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.07
+        },
+        "+0.15": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.12
+        }
+       },
+       "0.15": {
+        "-0.10": {
+         "gap_between_cut_faces_mm": -0.2,
+         "can_be_pulled_apart_by_mm": 1.11,
+         "sideways_play_mm": 0.58,
+         "centred_off_by_mm": 0.0
+        },
+        "-0.05": {
+         "gap_between_cut_faces_mm": -0.1,
+         "can_be_pulled_apart_by_mm": 0.75,
+         "sideways_play_mm": 0.46,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.00": {
+         "gap_between_cut_faces_mm": 0.0,
+         "can_be_pulled_apart_by_mm": 0.39,
+         "sideways_play_mm": 0.3,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.05": {
+         "gap_between_cut_faces_mm": 0.1,
+         "can_be_pulled_apart_by_mm": 0.03,
+         "sideways_play_mm": 0.02,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.10": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.05
+        },
+        "+0.15": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.1
+        }
+       },
+       "0.20": {
+        "-0.10": {
+         "gap_between_cut_faces_mm": -0.2,
+         "can_be_pulled_apart_by_mm": 1.24,
+         "sideways_play_mm": 0.7,
+         "centred_off_by_mm": 0.0
+        },
+        "-0.05": {
+         "gap_between_cut_faces_mm": -0.1,
+         "can_be_pulled_apart_by_mm": 0.88,
+         "sideways_play_mm": 0.56,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.00": {
+         "gap_between_cut_faces_mm": 0.0,
+         "can_be_pulled_apart_by_mm": 0.52,
+         "sideways_play_mm": 0.4,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.05": {
+         "gap_between_cut_faces_mm": 0.1,
+         "can_be_pulled_apart_by_mm": 0.16,
+         "sideways_play_mm": 0.12,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.10": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.03
+        },
+        "+0.15": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.08
+        }
+       },
+       "0.25": {
+        "-0.10": {
+         "gap_between_cut_faces_mm": -0.2,
+         "can_be_pulled_apart_by_mm": 1.38,
+         "sideways_play_mm": 0.8,
+         "centred_off_by_mm": 0.0
+        },
+        "-0.05": {
+         "gap_between_cut_faces_mm": -0.1,
+         "can_be_pulled_apart_by_mm": 1.01,
+         "sideways_play_mm": 0.68,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.00": {
+         "gap_between_cut_faces_mm": 0.0,
+         "can_be_pulled_apart_by_mm": 0.65,
+         "sideways_play_mm": 0.5,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.05": {
+         "gap_between_cut_faces_mm": 0.1,
+         "can_be_pulled_apart_by_mm": 0.29,
+         "sideways_play_mm": 0.22,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.10": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.01
+        },
+        "+0.15": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.06
+        }
+       },
+       "0.30": {
+        "-0.10": {
+         "gap_between_cut_faces_mm": -0.2,
+         "can_be_pulled_apart_by_mm": 1.51,
+         "sideways_play_mm": 0.92,
+         "centred_off_by_mm": 0.0
+        },
+        "-0.05": {
+         "gap_between_cut_faces_mm": -0.1,
+         "can_be_pulled_apart_by_mm": 1.14,
+         "sideways_play_mm": 0.78,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.00": {
+         "gap_between_cut_faces_mm": 0.0,
+         "can_be_pulled_apart_by_mm": 0.78,
+         "sideways_play_mm": 0.6,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.05": {
+         "gap_between_cut_faces_mm": 0.1,
+         "can_be_pulled_apart_by_mm": 0.42,
+         "sideways_play_mm": 0.34,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.10": {
+         "gap_between_cut_faces_mm": 0.2,
+         "can_be_pulled_apart_by_mm": 0.06,
+         "sideways_play_mm": 0.04,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.15": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.05
+        }
+       },
+       "0.35": {
+        "-0.10": {
+         "gap_between_cut_faces_mm": -0.2,
+         "can_be_pulled_apart_by_mm": 1.64,
+         "sideways_play_mm": 1.02,
+         "centred_off_by_mm": 0.0
+        },
+        "-0.05": {
+         "gap_between_cut_faces_mm": -0.1,
+         "can_be_pulled_apart_by_mm": 1.28,
+         "sideways_play_mm": 0.88,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.00": {
+         "gap_between_cut_faces_mm": 0.0,
+         "can_be_pulled_apart_by_mm": 0.91,
+         "sideways_play_mm": 0.7,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.05": {
+         "gap_between_cut_faces_mm": 0.1,
+         "can_be_pulled_apart_by_mm": 0.55,
+         "sideways_play_mm": 0.44,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.10": {
+         "gap_between_cut_faces_mm": 0.2,
+         "can_be_pulled_apart_by_mm": 0.19,
+         "sideways_play_mm": 0.14,
+         "centred_off_by_mm": 0.0
+        },
+        "+0.15": {
+         "goes_together": false,
+         "to_file_off_each_surface_mm": 0.03
+        }
+       }
+      }
+     },
+     "test_fit_more": {
+      "male 0.3 percent smaller than the female": {
+       "gap_between_cut_faces_mm": 0.0,
+       "can_be_pulled_apart_by_mm": 0.38,
+       "sideways_play_mm": 0.39,
+       "centred_off_by_mm": 0.0
+      },
+      "male 0.3 percent larger than the female": {
+       "gap_between_cut_faces_mm": 0.0,
+       "can_be_pulled_apart_by_mm": 0.18,
+       "sideways_play_mm": 0.15,
+       "centred_off_by_mm": 0.0
+      },
+      "first layer spread 0.2 mm on both pieces (no elephant's foot correction)": {
+       "goes_together": false,
+       "to_file_off_each_surface_mm": 0.11
+      }
+     }
+    }
+   ],
+   "put_together": {
+    "same_size_as_drawn": true,
+    "missing_mm3": 344.43,
+    "added_mm3": 0.0,
+    "share_of_the_part_missing": 0.00185,
+    "worst_overlap_between_pieces_mm3": 0.0,
+    "worst_overlap_dropping_any_piece_in_last_mm3": 0.0
+   }
+  }
+ ],
+ "clearance_tried_mm": [
+  0.1,
+  0.15,
+  0.2,
+  0.25,
+  0.3,
+  0.35
+ ],
+ "print_errors_tried_mm": [
+  -0.1,
+  -0.05,
+  0.0,
+  0.05,
+  0.1,
+  0.15
+ ],
+ "clearance_chosen_mm": 0.3,
+ "clearance_rule": "the smallest at which every joint goes together by hand with every printed surface up to 0.10 mm proud of the drawing",
+ "printed_parts_not_cut": [
+  {
+   "part": "leg abd_drum",
+   "lying_flat_square_mm": 41.0,
+   "lying_flat_height_mm": 36.0,
+   "fits_lying_flat": true,
+   "best_square_mm": 36.0,
+   "best_height_mm": 41.0,
+   "best_up": "x",
+   "fits": true
+  },
+  {
+   "part": "leg abd_cover",
+   "lying_flat_square_mm": 68.0,
+   "lying_flat_height_mm": 30.0,
+   "fits_lying_flat": true,
+   "best_square_mm": 63.0,
+   "best_height_mm": 68.0,
+   "best_up": "y",
+   "fits": true
+  },
+  {
+   "part": "leg outer_skin (body 2)",
+   "lying_flat_square_mm": 131.7,
+   "lying_flat_height_mm": 2.0,
+   "fits_lying_flat": true,
+   "best_square_mm": 45.1,
+   "best_height_mm": 183.5,
+   "best_up": "x",
+   "fits": true
+  },
+  {
+   "part": "leg outer_skin (body 3)",
+   "lying_flat_square_mm": 77.1,
+   "lying_flat_height_mm": 2.0,
+   "fits_lying_flat": true,
+   "best_square_mm": 35.3,
+   "best_height_mm": 97.1,
+   "best_up": "x",
+   "fits": true
+  },
+  {
+   "part": "leg outer_skin (body 4)",
+   "lying_flat_square_mm": 77.1,
+   "lying_flat_height_mm": 2.0,
+   "fits_lying_flat": true,
+   "best_square_mm": 35.3,
+   "best_height_mm": 97.1,
+   "best_up": "x",
+   "fits": true
+  },
+  {
+   "part": "leg outer_skin (body 5)",
+   "lying_flat_square_mm": 65.5,
+   "lying_flat_height_mm": 2.0,
+   "fits_lying_flat": true,
+   "best_square_mm": 7.1,
+   "best_height_mm": 92.6,
+   "best_up": "x",
+   "fits": true
+  },
+  {
+   "part": "leg end_plates",
+   "lying_flat_square_mm": 112.2,
+   "lying_flat_height_mm": 7.0,
+   "fits_lying_flat": true,
+   "best_square_mm": 77.1,
+   "best_height_mm": 112.2,
+   "best_up": "y",
+   "fits": true
+  },
+  {
+   "part": "leg end_plates (body 2)",
+   "lying_flat_square_mm": 112.2,
+   "lying_flat_height_mm": 7.0,
+   "fits_lying_flat": true,
+   "best_square_mm": 77.1,
+   "best_height_mm": 112.2,
+   "best_up": "y",
+   "fits": true
+  },
+  {
+   "part": "leg hip_drum",
+   "lying_flat_square_mm": 62.2,
+   "lying_flat_height_mm": 36.0,
+   "fits_lying_flat": true,
+   "best_square_mm": 36.0,
+   "best_height_mm": 67.0,
+   "best_up": "y",
+   "fits": true
+  },
+  {
+   "part": "leg hip_cover",
+   "lying_flat_square_mm": 68.0,
+   "lying_flat_height_mm": 30.0,
+   "fits_lying_flat": true,
+   "best_square_mm": 63.0,
+   "best_height_mm": 68.0,
+   "best_up": "x",
+   "fits": true
+  },
+  {
+   "part": "leg knee_drum",
+   "lying_flat_square_mm": 62.2,
+   "lying_flat_height_mm": 36.0,
+   "fits_lying_flat": true,
+   "best_square_mm": 36.0,
+   "best_height_mm": 67.0,
+   "best_up": "y",
+   "fits": true
+  },
+  {
+   "part": "leg knee_cover",
+   "lying_flat_square_mm": 68.0,
+   "lying_flat_height_mm": 30.0,
+   "fits_lying_flat": true,
+   "best_square_mm": 63.0,
+   "best_height_mm": 68.0,
+   "best_up": "x",
+   "fits": true
+  },
+  {
+   "part": "leg hubs",
+   "lying_flat_square_mm": 83.1,
+   "lying_flat_height_mm": 29.8,
+   "fits_lying_flat": true,
+   "best_square_mm": 29.8,
+   "best_height_mm": 87.7,
+   "best_up": "x",
+   "fits": true
+  },
+  {
+   "part": "leg hubs (body 2)",
+   "lying_flat_square_mm": 29.8,
+   "lying_flat_height_mm": 8.5,
+   "fits_lying_flat": true,
+   "best_square_mm": 27.1,
+   "best_height_mm": 29.8,
+   "best_up": "y",
+   "fits": true
+  },
+  {
+   "part": "leg abd_sector",
+   "lying_flat_square_mm": 86.7,
+   "lying_flat_height_mm": 28.0,
+   "fits_lying_flat": true,
+   "best_square_mm": 76.2,
+   "best_height_mm": 86.7,
+   "best_up": "z",
+   "fits": true
+  },
+  {
+   "part": "leg thigh_sector",
+   "lying_flat_square_mm": 168.5,
+   "lying_flat_height_mm": 26.0,
+   "fits_lying_flat": true,
+   "best_square_mm": 111.8,
+   "best_height_mm": 197.1,
+   "best_up": "x",
+   "fits": true
+  },
+  {
+   "part": "leg thigh_beam",
+   "lying_flat_square_mm": 244.8,
+   "lying_flat_height_mm": 59.0,
+   "fits_lying_flat": false,
+   "best_square_mm": 202.6,
+   "best_height_mm": 112.2,
+   "best_up": "y",
+   "fits": true
+  },
+  {
+   "part": "leg knee_sector",
+   "lying_flat_square_mm": 170.9,
+   "lying_flat_height_mm": 28.5,
+   "fits_lying_flat": true,
+   "best_square_mm": 132.8,
+   "best_height_mm": 200.4,
+   "best_up": "x",
+   "fits": true
+  },
+  {
+   "part": "body deck",
+   "lying_flat_square_mm": 120.0,
+   "lying_flat_height_mm": 5.0,
+   "fits_lying_flat": true,
+   "best_square_mm": 88.4,
+   "best_height_mm": 120.0,
+   "best_up": "x",
+   "fits": true
+  },
+  {
+   "part": "body battery_tray",
+   "lying_flat_square_mm": 192.3,
+   "lying_flat_height_mm": 50.0,
+   "fits_lying_flat": true,
+   "best_square_mm": 78.0,
+   "best_height_mm": 194.0,
+   "best_up": "y",
+   "fits": true
+  },
+  {
+   "part": "body arm_plinth",
+   "lying_flat_square_mm": 86.2,
+   "lying_flat_height_mm": 24.0,
+   "fits_lying_flat": true,
+   "best_square_mm": 76.4,
+   "best_height_mm": 86.2,
+   "best_up": "x",
+   "fits": true
+  },
+  {
+   "part": "body end_plates",
+   "lying_flat_square_mm": 196.8,
+   "lying_flat_height_mm": 7.0,
+   "fits_lying_flat": true,
+   "best_square_mm": 186.0,
+   "best_height_mm": 111.0,
+   "best_up": "z",
+   "fits": true
+  },
+  {
+   "part": "body end_plates (body 2)",
+   "lying_flat_square_mm": 196.8,
+   "lying_flat_height_mm": 7.0,
+   "fits_lying_flat": true,
+   "best_square_mm": 186.0,
+   "best_height_mm": 111.0,
+   "best_up": "z",
+   "fits": true
+  },
+  {
+   "part": "body head",
+   "lying_flat_square_mm": 119.9,
+   "lying_flat_height_mm": 94.0,
+   "fits_lying_flat": true,
+   "best_square_mm": 109.6,
+   "best_height_mm": 120.0,
+   "best_up": "y",
+   "fits": true
+  },
+  {
+   "part": "body visor",
+   "lying_flat_square_mm": 96.0,
+   "lying_flat_height_mm": 32.0,
+   "fits_lying_flat": true,
+   "best_square_mm": 36.0,
+   "best_height_mm": 113.4,
+   "best_up": "y",
+   "fits": true
+  },
+  {
+   "part": "body collar",
+   "lying_flat_square_mm": 126.0,
+   "lying_flat_height_mm": 10.0,
+   "fits_lying_flat": true,
+   "best_square_mm": 76.6,
+   "best_height_mm": 126.0,
+   "best_up": "y",
+   "fits": true
+  },
+  {
+   "part": "body rump",
+   "lying_flat_square_mm": 92.0,
+   "lying_flat_height_mm": 26.0,
+   "fits_lying_flat": true,
+   "best_square_mm": 64.3,
+   "best_height_mm": 92.0,
+   "best_up": "y",
+   "fits": true
+  },
+  {
+   "part": "body tail",
+   "lying_flat_square_mm": 46.9,
+   "lying_flat_height_mm": 20.8,
+   "fits_lying_flat": true,
+   "best_square_mm": 33.6,
+   "best_height_mm": 56.5,
+   "best_up": "z",
+   "fits": true
+  }
+ ],
+ "thigh_and_hip_sector_as_one_print": {
+  "square_needed_mm": 288.2,
+  "fits": false,
+  "note": "it does not fit: the hip sector and the thigh are two prints, joined by the keyed ring of cad/capstan_hip_joint.py (files in ../print/)"
+ },
+ "print_shapes": "the carriage's plates, lid and largest skin piece are cut here with their screw holes, tabs, pockets and ledge (cad/capstan_frame_print.py); its end plates and small skin pieces are in ../print_frame/, the leg's other prints in ../print/. printed_parts_not_cut lists the model's plain solids.",
+ "fit_coupon": {
+  "files": [
+   "fit_coupon_male.stl",
+   "fit_coupon_sockets.stl"
+  ],
+  "sockets_clearance_mm": [
+   0.1,
+   0.15,
+   0.2,
+   0.25,
+   0.3,
+   0.35
+  ],
+  "marked": "one to six notches in the bar's far edge, in the order of the clearances",
+  "use": "print both flat with the settings and filament meant for the robot; the tightest socket the key pushes into by hand is the clearance to use"
+ },
+ "out_of_line": []
+}

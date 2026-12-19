@@ -4,20 +4,21 @@
   <asset />
   <worldbody>
     <body name="base_link" pos="0 0 0.441">
-      <inertial pos="0.0362655 0.000110873 0.0620604" quat="0.710623 0.70347 -0.00844899 0.00859745" mass="6.92819" diaginertia="0.0427193 0.210183 0.223707" />
+      <inertial pos="0.0756864 0.000109991 0.0660373" quat="0.706425 0.701349 -0.0671552 0.0675467" mass="6.98374" diaginertia="0.0425489 0.323197 0.336457" />
       <joint name="base_joint" type="free" limited="false" actuatorfrclimited="false" />
       <site name="base_link" />
       <geom name="col_core" type="box" size="0.1162 0.143 0.0315" pos="0 0 0.0715" quat="1 0 0 0" />
       <geom name="col_deck" type="box" size="0.06 0.06 0.0025" pos="0 0 0.1055" quat="1 0 0 0" />
+      <geom name="col_arm_seat" type="box" size="0.0431 0.042 0.012" pos="0.3911 0 0.116" quat="1 0 0 0" />
       <geom name="col_bay_front" type="box" size="0.159 0.074 0.057" pos="0.2752 0 0.063" quat="1 0 0 0" />
       <geom name="col_bay_rear" type="box" size="0.159 0.074 0.057" pos="-0.2752 0 0.063" quat="1 0 0 0" />
       <geom name="col_head" type="box" size="0.055 0.06 0.047" pos="0.4892 0 0.061" quat="1 0 0 0" />
       <body name="FR_scapula_link" pos="0.2717 -0.101 0.02">
-        <inertial pos="-0.01646 -0.01351 0.02554" quat="0.995043 0.097098 -0.0117558 -0.0179746" mass="1.46135" diaginertia="0.00420937 0.0206366 0.0217889" />
+        <inertial pos="-0.01729 -0.01332 0.02552" quat="0.995298 0.0941986 -0.0118928 -0.0191538" mass="1.46894" diaginertia="0.00422886 0.0208475 0.0219999" />
         <joint name="FR_collar_joint" pos="0 0 0" axis="1 0 0" range="-0.5236 0.5236" actuatorfrcrange="-14.5 14.5" armature="0.0072" />
         <geom name="col_carriage_FR" type="box" size="0.154 0.0711 0.046" pos="0 -0.0189 0.026" quat="1 0 0 0" />
         <body name="FR_thigh_link" pos="0 -0.0375 -0.02">
-          <inertial pos="-0.00203058 -0.0125197 -0.0491911" quat="0.525817 -0.455415 -0.550458 -0.461638" mass="0.69685" diaginertia="0.00147658 0.00656485 0.00757966" />
+          <inertial pos="-0.00230716 -0.0126755 -0.0472662" quat="0.523634 -0.454113 -0.551711 -0.463901" mass="0.7183" diaginertia="0.00156331 0.00675256 0.00784467" />
           <joint name="FR_hip_joint" pos="0 0 0" axis="0 1 0" range="-0.1745 1.6581" actuatorfrcrange="-50.8 50.8" armature="0.0441" />
           <geom name="col_FR_thigh" type="capsule" size="0.016" fromto="0 -0.031 -0.03 0 -0.031 -0.21" />
           <body name="FR_calf_link" pos="0 -0.031 -0.23">
@@ -29,11 +30,11 @@
         </body>
       </body>
       <body name="FL_scapula_link" pos="0.2717 0.101 0.02">
-        <inertial pos="-0.01646 0.01351 0.02554" quat="0.995043 -0.097098 -0.0117558 0.0179746" mass="1.46135" diaginertia="0.00420937 0.0206366 0.0217889" />
+        <inertial pos="-0.01729 0.01332 0.02552" quat="0.995298 -0.0941986 -0.0118928 0.0191538" mass="1.46894" diaginertia="0.00422886 0.0208475 0.0219999" />
         <joint name="FL_collar_joint" pos="0 0 0" axis="1 0 0" range="-0.5236 0.5236" actuatorfrcrange="-14.5 14.5" armature="0.0072" />
         <geom name="col_carriage_FL" type="box" size="0.154 0.0711 0.046" pos="0 0.0189 0.026" quat="1 0 0 0" />
         <body name="FL_thigh_link" pos="0 0.0375 -0.02">
-          <inertial pos="-0.00203058 0.0125197 -0.0491911" quat="0.525817 0.455415 -0.550458 0.461638" mass="0.69685" diaginertia="0.00147658 0.00656485 0.00757966" />
+          <inertial pos="-0.00230716 0.0126755 -0.0472662" quat="0.523634 0.454113 -0.551711 0.463901" mass="0.7183" diaginertia="0.00156331 0.00675256 0.00784467" />
           <joint name="FL_hip_joint" pos="0 0 0" axis="0 1 0" range="-0.1745 1.6581" actuatorfrcrange="-50.8 50.8" armature="0.0441" />
           <geom name="col_FL_thigh" type="capsule" size="0.016" fromto="0 0.031 -0.03 0 0.031 -0.21" />
           <body name="FL_calf_link" pos="0 0.031 -0.23">
@@ -45,11 +46,11 @@
         </body>
       </body>
       <body name="BR_scapula_link" pos="-0.2717 -0.101 0.02">
-        <inertial pos="0.01646 -0.01351 0.02554" quat="0.99504 0.0971234 0.0117607 0.0180274" mass="1.46135" diaginertia="0.00420924 0.0206368 0.0217889" />
+        <inertial pos="0.01729 -0.01332 0.02552" quat="0.995295 0.0942229 0.0118972 0.0192027" mass="1.46894" diaginertia="0.00422873 0.0208476 0.0219999" />
         <joint name="BR_collar_joint" pos="0 0 0" axis="1 0 0" range="-0.5236 0.5236" actuatorfrcrange="-14.5 14.5" armature="0.0072" />
         <geom name="col_carriage_BR" type="box" size="0.154 0.0711 0.046" pos="0 -0.0189 0.026" quat="1 0 0 0" />
         <body name="BR_thigh_link" pos="0 -0.0375 -0.02">
-          <inertial pos="-0.00203058 -0.0125197 -0.0491911" quat="0.525817 -0.455415 -0.550458 -0.461638" mass="0.69685" diaginertia="0.00147658 0.00656485 0.00757966" />
+          <inertial pos="-0.00230716 -0.0126755 -0.0472662" quat="0.523634 -0.454113 -0.551711 -0.463901" mass="0.7183" diaginertia="0.00156331 0.00675256 0.00784467" />
           <joint name="BR_hip_joint" pos="0 0 0" axis="0 1 0" range="-0.1745 1.6581" actuatorfrcrange="-50.8 50.8" armature="0.0441" />
           <geom name="col_BR_thigh" type="capsule" size="0.016" fromto="0 -0.031 -0.03 0 -0.031 -0.21" />
           <body name="BR_calf_link" pos="0 -0.031 -0.23">
@@ -61,11 +62,11 @@
         </body>
       </body>
       <body name="BL_scapula_link" pos="-0.2717 0.101 0.02">
-        <inertial pos="0.01646 0.01351 0.02554" quat="0.99504 -0.0971234 0.0117607 -0.0180274" mass="1.46135" diaginertia="0.00420924 0.0206368 0.0217889" />
+        <inertial pos="0.01729 0.01332 0.02552" quat="0.995295 -0.0942229 0.0118972 -0.0192027" mass="1.46894" diaginertia="0.00422873 0.0208476 0.0219999" />
         <joint name="BL_collar_joint" pos="0 0 0" axis="1 0 0" range="-0.5236 0.5236" actuatorfrcrange="-14.5 14.5" armature="0.0072" />
         <geom name="col_carriage_BL" type="box" size="0.154 0.0711 0.046" pos="0 0.0189 0.026" quat="1 0 0 0" />
         <body name="BL_thigh_link" pos="0 0.0375 -0.02">
-          <inertial pos="-0.00203058 0.0125197 -0.0491911" quat="0.525817 0.455415 -0.550458 0.461638" mass="0.69685" diaginertia="0.00147658 0.00656485 0.00757966" />
+          <inertial pos="-0.00230716 0.0126755 -0.0472662" quat="0.523634 0.454113 -0.551711 0.463901" mass="0.7183" diaginertia="0.00156331 0.00675256 0.00784467" />
           <joint name="BL_hip_joint" pos="0 0 0" axis="0 1 0" range="-0.1745 1.6581" actuatorfrcrange="-50.8 50.8" armature="0.0441" />
           <geom name="col_BL_thigh" type="capsule" size="0.016" fromto="0 0.031 -0.03 0 0.031 -0.21" />
           <body name="BL_calf_link" pos="0 0.031 -0.23">

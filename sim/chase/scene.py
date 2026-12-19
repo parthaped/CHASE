@@ -16,11 +16,16 @@ WORLD = cm.C_GEN | cm.C_HULL          # collides with legs, arm, objects and the
 START = (0.0, 0.0)
 TABLE_A = dict(centre=(2.05, 0.49), size=(0.60, 0.40), height=0.60)     # side table, near edge at y = 0.29
 TABLE_B = dict(centre=(4.45, -1.49), size=(0.80, 0.44), height=0.60)    # side table by the sofa, near edge at y = -1.27
-STAND_A = (2.05, 0.0)          # where the robot stands to pick: table A on its left
-STAND_B = (4.45, -0.98)       # where it stands to place: table B on its right
-PLACE_B = (4.45, -1.32)       # where the bottle is set down
+# The arm stands at the front of the back, so the robot walks up to a table nose first and stops with its nose 0.10 m
+# short of the edge (the nose is 0.544 m ahead of the middle of the body, the arm's pan axis 0.413 m). The bottle
+# stands, and is set down, 0.09 m in from the edge: 0.32 m from the pan axis, where a level gripper reaches well.
+STAND_A, YAW_A = (2.05, -0.354), np.pi / 2      # where the robot stands to pick: nose to table A
+STAND_B, YAW_B = (4.45, -0.626), -np.pi / 2     # where it stands to place: nose to table B
+TO_A = [(1.45, -0.75), (2.05, -0.90)]           # the way to each, ending on a straight run at the table
+TO_B = [(3.20, -0.25), (4.40, -0.08)]
+PLACE_B = (4.45, -1.36)       # where the bottle is set down
 BOTTLE_R, BOTTLE_H, BOTTLE_MASS = 0.020, 0.090, 0.080
-BOTTLE_START = (2.05, 0.34)
+BOTTLE_START = (2.05, 0.38)
 PERSON = dict(pos=(5.55, -0.55), yaw=np.pi, height=1.70, name="Partha")
 ROOM = dict(x0=-1.6, x1=6.4, y0=-5.4, y1=1.6, wall_h=2.5)
 

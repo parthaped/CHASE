@@ -92,16 +92,23 @@ ROPE_REJECTED = dict(name="LIROS DC Pro 401, 1.55 mm (12-strand Dyneema SK99)", 
                      why="drawn for a few hours on 2026-12-03 and undone: SK99 is not a low-creep grade, and its maker gives no creep figure")
 ROPE_D = ROPE["d"]
 SMALL_ROOT = 7.0 * ROPE_D                        # groove diameter of the motor drum: seven rope diameters, as on the test stand
-PITCH = 2.3                                      # between turns of the helical groove (3.5 for the 2 mm rope, scaled to this one)
+PITCH = 1.9                                      # between turns of the helical groove, on every motor drum: 1.46 rope diameters. Hip and knee had 2.3 until
+                                                 # 2026-12-05, when the turns were counted properly and the rope's band came out wider than the sectors' rims
+GROOVE_W = round(1.1 * ROPE_D, 2)                # a round-bottomed groove 10 percent wider than the rope (rope makers' rule)
+RIM_EDGE, RIM_BETWEEN = 0.6, 0.5                 # print left beside the outermost groove of a rim, and between two ropes' grooves, at the least
 ROPE_OUT = 0.3                                   # the rope stands this far above a drum's land
 LAND = ROPE_D - ROPE_OUT                         # and the land this far above the groove
-GAP, WRAPS = 6.0, 4                              # between the two drums; turns of rope that stay on the motor drum
+GAP, WRAPS = 6.0, 4                              # between the two drums; turns of rope counted as holding on a leg motor's drum (one more lies in the groove)
 # Abduction runs on two ropes side by side (chosen 2026-12-03): it is the joint that sits at its motor's full torque longest (about 30
 # percent of a side step), and its drum's band lies along the body, so the second rope costs length and no width. Each rope has its own
 # helical groove on the motor drum, cut closer (1.9 mm, 1.46 rope diameters; the test stand's 3.5 mm for a rope really 2.2 to 2.4 mm
 # across is about 1.5), and its own tensioner. Hip and knee stay on one rope: two there would widen every carriage by about 10 mm a band.
 ROPES = dict(collar=2, hip=1, knee=1)
-PITCH_OF = dict(collar=1.9, hip=PITCH, knee=PITCH)
+# Abduction holds one turn fewer (2026-12-05): its two ropes with five turns each needed 28.7 mm of a 28 mm rim. Its ropes are the
+# lightest loaded, so the extra standing tension that three counted turns ask for is affordable there and not at hip or knee.
+WRAPS_OF = dict(collar=3, hip=WRAPS, knee=WRAPS)
+PITCH_OF = dict(collar=PITCH, hip=PITCH, knee=PITCH)
+L_BAND, L_COL = 27.0, 29.0                       # band of a leg drum across the carriage, of the abduction drum along x (18 with one rope)
 TRAVEL = dict(collar=60.0, hip=105.0, knee=108.0)                    # degrees each motor's sector has to cover
 RATIO = dict(collar=12.0, hip=21.0, knee=21.0)
 
@@ -112,20 +119,37 @@ def joint(name, ratio, travel):
     r_l = ratio * r_s
     groove = 2 * r_l - ROPE_D
     force = MOTOR["peak_Nm"] / (r_s / 1000.0)    # N in the rope from the motor's peak torque
-    n_r, pitch = ROPES[name], PITCH_OF[name]
+    n_r, pitch, wraps = ROPES[name], PITCH_OF[name], WRAPS_OF[name]
     each = force / n_r                           # ... shared between the ropes, taken as shared evenly
-    pre = CS.preload_needed(each, WRAPS)         # preload and tight side are per rope
+    pre = CS.preload_needed(each, wraps)         # preload and tight side are per rope
     tight = pre + each / 2
     turns = ratio * travel / 360.0
+    centre = r_l + r_s + GAP
+    leaves = math.degrees(math.acos((r_l + r_s) / centre))       # where the rope leaves each drum, from the line of centres (the ropes cross)
+    held = wraps + 1 - 2 * leaves / 360.0                        # turns that lie on the motor drum at any moment
+    lane = (turns + held) * pitch                                # one rope's band on the motor drum, centre line to centre line
+    # The rope leaves the motor drum along its groove, which is a helix: on a drum this small that is a slant of about 3 degrees.
+    # If the sector's grooves sat square opposite the drum's, the rope would meet every groove at that angle (the fleet angle; 2
+    # degrees is the usual limit). So each run's groove on the rim is set sideways, as far as the rim's width allows.
+    span = math.sqrt(centre ** 2 - (r_l + r_s) ** 2)             # the free length between the drums
+    slant = math.atan(pitch / (2 * math.pi * r_s))
+    rim_w = (L_COL if name == "collar" else L_BAND) - 1.0
+    room = rim_w - n_r * (lane + GROOVE_W) - 2 * RIM_EDGE - (n_r - 1) * RIM_BETWEEN
+    aside = max(0.0, min(span * math.tan(slant), room / (2 * n_r)))
+    fleet = math.degrees(slant - math.atan(aside / span))
     return dict(joint=name, ratio=ratio, range_deg=travel, small_drum_groove_mm=round(SMALL_ROOT, 2), large_drum_groove_mm=round(groove, 2),
-                large_drum_radius_mm=round(groove / 2, 3), centre_distance_mm=round(r_l + r_s + GAP, 2),
+                large_drum_radius_mm=round(groove / 2, 3), centre_distance_mm=round(centre, 2),
                 output_peak_torque_Nm=round(MOTOR["peak_Nm"] * ratio * CS.EFF_CAPSTAN, 1), output_no_load_speed_rad_s=round(MOTOR["kv"] * CS.V_BUS * 2 * math.pi / 60 / ratio, 1),
                 rope_force_at_peak_N=round(force), ropes=n_r, groove_pitch_mm=pitch, print_between_turns_mm=round(pitch - ROPE_D, 2),
-                wraps_on_motor_drum=WRAPS, preload_N=round(pre), tight_side_N=round(tight), rope_pull_on_the_drum_N=round(2 * pre * n_r),
+                wraps_on_motor_drum=wraps, preload_N=round(pre), tight_side_N=round(tight), rope_pull_on_the_drum_N=round(2 * pre * n_r),
                 strength_over_load=round(ROPE["breaks_N"] / tight, 2), motor_drum_over_rope=round(SMALL_ROOT / ROPE_D, 2),
                 share_of_the_makers_work_load=round(tight / ROPE["makers_work_load_N"], 2) if ROPE["makers_work_load_N"] else None,
-                rope_length_mm=round(n_r * (math.radians(travel + 60.0) * r_l + (WRAPS + 1) * 2 * math.pi * r_s + 2 * 80.0)),
-                motor_turns_over_range=round(turns, 2), motor_drum_length_mm=round(n_r * (turns + WRAPS + 1) * pitch, 1))
+                rope_length_mm=round(n_r * (math.radians(travel + 60.0) * r_l + (wraps + 1) * 2 * math.pi * r_s + 2 * 80.0)),
+                rope_leaves_the_drums_deg=round(leaves, 2), turns_held_on_motor_drum=round(held, 2),
+                motor_turns_over_range=round(turns, 2), rope_band_mm=round(n_r * (lane + GROOVE_W), 1),
+                motor_drum_length_mm=round(n_r * (lane + GROOVE_W), 1), free_length_mm=round(span, 1), groove_slant_deg=round(math.degrees(slant), 2),
+                rim_groove_set_aside_mm=round(aside, 3), fleet_angle_deg=round(fleet, 2), rim_width_mm=rim_w,
+                rim_band_mm=round(n_r * (lane + GROOVE_W + 2 * aside) + (n_r - 1) * RIM_BETWEEN, 1))
 
 
 J = {n: joint(n, RATIO[n], TRAVEL[n]) for n in ("collar", "hip", "knee")}
@@ -137,7 +161,6 @@ T_PLATE, T_FLANGE, T_COVER = 7.0, 4.0, 30.0
 R_FLANGE = 18.0                                  # the drum's flange on the motor's bell
 R_HUB, R_BRG, R_BOSS = 15.0, 21.0, 27.0          # 30 x 42 x 7 bearings on a 30 mm printed hub
 R_PB, R_PBO = 3.0, 9.5                           # 6 x 19 x 6 bearing (626) on the steel pin at the far end of a motor drum
-L_BAND, L_COL = 27.0, 29.0                       # band of a leg drum across the carriage, of the abduction drum along x (18 with one rope)
 T_SKIN = 2.0
 # sized by the load check (sim/capstan/capstan_loads.py)
 DRUM_PIN_R = 3.0                                 # a 6 mm hardened steel dowel through every motor drum: the print round it only carries the grooves
@@ -194,6 +217,12 @@ POST = (92.0, DECK_Z[0] - 6.0)                   # the core's two tie rods, y an
 BATTERY = dict(size=(74.0, 190.0, 46.0), centre=(0.0, 0.0, -33.0))    # catalogue box, laid across the core
 COMPUTER = dict(size=(103.0, 34.8, 90.5), centre=(X_HIP - 40.0, 0.0, 55.0))
 X0 = X_ENDP[1]                                   # the front face of the nose plate
+# The arm stands at the front of the back, on a plinth that comes up through the back over the front bay's box beam and
+# the nose plate (decided 2026-12-05: from the middle of the back it reached nothing ahead of the nose, from here it
+# reaches 0.29 m ahead at table height and the floor in a deep bow; docs/chase-dog/arm_front_mount). The plate over the
+# core stays, as a seat for things carried on the back.
+ARM_X = 390.0                                    # the middle of the arm's base, ahead of the middle of the body
+ARM_SEAT = dict(x=(ARM_X - 42.0, X0), half=42.0, top=128.0)      # its top clears the back's crown where the back is highest under it
 # The front of the body is a plain rounded pod with a dark sensor band, not a head: a head with eyes, muzzle and ears on a
 # machine looked uncanny (the user's word, 2026-12-03). What says "dog" is the body's proportions, not a face.
 HEAD = dict(box=(X0, X0 + 110.0, -60.0, 60.0, 14.0, 108.0), rear=(X0 - 14.0, X0 + 30.0, -60.0, 60.0, 14.0, 108.0),
@@ -211,8 +240,8 @@ FITTED = [
     ("OAK-D Lite camera", (17.5, 91.0, 28.0), (X0 + 93.0, 0.0, 64.0), "head"),
     ("speaker 40 mm", (18.0, 40.0, 40.0), (X0 + 52.0, 0.0, 58.0), "head"),
     ("microphone array 65 mm", (6.0, 65.0, 65.0), (X0 + 8.0, 0.0, 61.0), "head"),
-    ("SO-101 arm base", (80.0, 80.0, 60.0), (0.0, 0.0, DECK_Z[1] + 30.0), "deck"),
-    ("e-stop button", (40.0, 40.0, 30.0), (-140.0, 0.0, 120.0 + 15.0), "deck"),          # on a boss on the back behind the arm, where a hand reaches it
+    ("SO-101 arm base", (80.0, 80.0, 60.0), (ARM_X, 0.0, ARM_SEAT["top"] + 30.0), "deck"),
+    ("e-stop button", (40.0, 40.0, 30.0), (-ARM_X - 10.0, 0.0, 120.0 + 15.0), "deck"),          # on a boss over the croup: a hand reaches it from behind or beside, away from the arm, and the back between is free
 ]
 
 # ------------------------------------------------------------------ kinematics (mm, rad), front left
@@ -228,7 +257,8 @@ FOOT_R, FOOT_CORE_R = D.FOOT_R, D.FOOT_CORE_R
 RANGE = dict(collar=(-0.5236, 0.5236), hip=(-0.1745, 1.6581), knee=(-2.4958, -0.5236))     # -30..30, -10..95, -143..-30 degrees: folded further, the shank meets the leg drums
 SHANK = (-1.7104, 0.1745)             # hip + knee, the shank's angle to the body, which is what the knee motor turns: -98..10
 ARC_MARGIN = 25.0                     # degrees of sector beyond the travel at each end, for the rope's anchors
-COLLAR_MARGIN = 20.0
+COLLAR_MARGIN = 26.0                  # 20 until 2026-12-05: the rope leaves this rim 23.3 degrees from the line of centres, so over the last 3.3 degrees
+                                      # of travel each way it ran off the rim's end
 
 
 def stand_pose(hip_height):
@@ -349,21 +379,23 @@ def spoke(a, r0, r1, w):
     return LineString([(r0 * math.sin(a), r0 * math.cos(a)), (r1 * math.sin(a), r1 * math.cos(a))]).buffer(w / 2, cap_style=2)
 
 
-def drum_sector(R, a0, a1, hub=24.0, rim=10.0, w=12.0):
+def drum_sector(R, a0, a1, hub=24.0, rim=10.0, w=12.0, length=None):
     """A large drum as a sector: the rim that carries the rope, and the web (three spokes and a hub) that carries the rim."""
     e = math.degrees((w / 2) / (R - rim))
     web = unary_union([Point(0, 0).buffer(hub, resolution=32)] + [spoke(a, hub - 2, R - rim + 1, w) for a in (a0 + e, (a0 + a1) / 2, a1 - e)])
-    return ring_sector(R - rim, R, a0, a1), unary_union([web, tensioner_blocks(R, a0, a1, rim, w)])
+    return ring_sector(R - rim, R, a0, a1), unary_union([web, tensioner_blocks(R, a0, a1, rim, w, length)])
 
 
-def tensioner_blocks(R, a0, a1, rim=10.0, w=12.0):
-    """The two tensioners: a block inside the rim next to each end spoke, where a rope end is pulled tight by a screw."""
+def tensioner_blocks(R, a0, a1, rim=10.0, w=12.0, length=None):
+    """The two tensioner blocks: under the rim next to each end spoke, as wide as the rim. Each holds, in a pocket, a small
+    slider that a rope end is clamped to and one M3 screw that pulls the slider (cad/capstan_leg_print.py draws them)."""
     e = math.degrees((w / 2) / (R - rim))
-    d = math.degrees(TENSIONER[0] / (R - rim - TENSIONER[1] / 2))
+    d = math.degrees((length or TENSIONER[0]) / (R - rim - TENSIONER[1] / 2))
     return unary_union([ring_sector(R - rim - TENSIONER[1], R - rim + 1, a, a + d, 12) for a in (a0 + 2 * e + 1.0, a1 - 2 * e - 1.0 - d)])
 
 
-TENSIONER = (16.0, 11.0)                          # mm along the rim and towards the hub; as wide as the web
+TENSIONER = (23.0, 13.5)                          # mm along the rim (a 9 mm slider, 8 mm of travel, a 6 mm wall for the screw's nut) and towards the hub
+TENSIONER_COLLAR = 19.0                           # the abduction sector is short: 5 mm of travel and a 5 mm wall
 
 
 def lanes(band, n):
@@ -429,18 +461,19 @@ def hump(x_from_hip):
 T_WEB = 14.0                                      # the web is thinner than the rim
 
 
-def sector_x(R, a0, a1, band, n=1):
-    """n ropes: with more than one the tensioner blocks run across the whole rim, one screw a rope side by side."""
-    rim, web = drum_sector(R, a0, a1)
+def sector_x(R, a0, a1, band, n=1, length=None):
+    """The tensioner blocks run across the whole rim: a rope's end comes off the rim near one of its edges."""
+    rim, web = drum_sector(R, a0, a1, length=length)
     mid = (band[0] + band[1]) / 2
     m = D.prism_x(rim, band[0] + 0.5, band[1] - 0.5) + D.prism_x(web, mid - T_WEB / 2, mid + T_WEB / 2)
-    return m + D.prism_x(tensioner_blocks(R, a0, a1), band[0] + 0.5, band[1] - 0.5) if n > 1 else m
+    return m + D.prism_x(tensioner_blocks(R, a0, a1, length=length), band[0] + 0.5, band[1] - 0.5)
 
 
 def sector_y(R, a0, a1, rim_y):
     """rim_y: where the rim sits across the link; the web is in the link's own plane, y = 0."""
     rim, web = drum_sector(R, a0, a1)
-    return D.prism_y(rim, rim_y[0] + 0.5, rim_y[1] - 0.5) + D.prism_y(web, -T_WEB / 2, T_WEB / 2)
+    return (D.prism_y(rim, rim_y[0] + 0.5, rim_y[1] - 0.5) + D.prism_y(web, -T_WEB / 2, T_WEB / 2)
+            + D.prism_y(tensioner_blocks(R, a0, a1), rim_y[0] + 0.5, rim_y[1] - 0.5))
 
 
 def box(x0, x1, y0, y1, z0, z1):
@@ -541,7 +574,7 @@ def carriage():
     a = math.degrees(math.atan2(M_YZ[0], M_YZ[1]))            # the motor's direction, from +z towards +y
     lo, hi = (math.degrees(v) for v in RANGE["collar"])
     band = (XC_BAND[0] - X_HIP, XC_BAND[1] - X_HIP)
-    core_end["abd_sector"] = (sector_x(R_ABD, a + lo - COLLAR_MARGIN, a + hi + COLLAR_MARGIN, band, ROPES["collar"]), "sector", "collar")
+    core_end["abd_sector"] = (sector_x(R_ABD, a + lo - COLLAR_MARGIN, a + hi + COLLAR_MARGIN, band, ROPES["collar"], TENSIONER_COLLAR), "sector", "collar")
     core_end["abd_rope"] = (rope_x(R_ABD, a + lo - COLLAR_MARGIN, a + hi + COLLAR_MARGIN, band, ROPES["collar"]), "rope", "collar")
     return plane, core_end
 
@@ -677,7 +710,11 @@ def body_parts():
         x0, x1 = sorted((s * XC_BRACE[1], s * X_ENDP[0]))
         parts[name] = (hollow(x0, x1, -BAY["half"], BAY["half"], BAY["z0"], BAY["z1"], BAY["t"], ["x0", "x1"]), "frame")       # closed all round: open on top it has no stiffness in twist
         crown = lambda x, y: BACK["edge"] + hump(abs(x) - X_HIP) + BACK["crown"] * (1.0 - (y / BACK["half"]) ** 2)        # noqa: E731
-        parts[name.replace("bay", "back")] = (sheet(np.linspace(x0, x1, 41), np.linspace(-BACK["half"], BACK["half"], 21), crown, BACK["t"]), "shell")
+        back = sheet(np.linspace(x0, x1, 41), np.linspace(-BACK["half"], BACK["half"], 21), crown, BACK["t"])
+        if s > 0:                                                      # the arm's plinth comes up through the back
+            back = back - box(ARM_SEAT["x"][0] - 0.5, x1 + 1.0, -ARM_SEAT["half"] - 0.5, ARM_SEAT["half"] + 0.5, BAY["z1"] - 10.0, ARM_SEAT["top"] + 10.0)
+        parts[name.replace("bay", "back")] = (back, "shell")
+    parts["arm_plinth"] = (hollow(*ARM_SEAT["x"], -ARM_SEAT["half"], ARM_SEAT["half"], BAY["z1"], ARM_SEAT["top"], 6.0, ["z0"]), "frame")     # a tub upside down: 6 mm top for the arm's four screws, 6 mm walls down to the beam and the plate
     end = D.hull(*bosses, c(0, BAY["z1"] - 10.0, 10.0), c(0, 16.0, 10.0))
     holes = [(R_BRG, s * YA, ZA) for s in (1, -1)]
     parts["end_plates"] = (plate_x(end, X_ENDP, holes) + plate_x(end, (-X_ENDP[1], -X_ENDP[0]), holes), "frame")
@@ -914,13 +951,20 @@ def capstan_check():
         root_l, root_s = 2 * (R - LAND), 2 * (R_PIN - LAND)                    # groove diameters
         ratio = (root_l + d) / (root_s + d)
         turns = ratio * TRAVEL[n] / 360.0
-        need = ROPES[n] * (turns + J[n]["wraps_on_motor_drum"] + 1) * PITCH_OF[n]
+        need = J[n]["rim_band_mm"]                                             # on the rim: every rope's turns held, its walk over the travel, its groove's width, and what its two grooves are set aside
+        rim = band - 1.0                                                       # the sector's rim is 0.5 mm narrower than the band at each side
+        past = margin - J[n]["rope_leaves_the_drums_deg"]                      # rim still under the rope on the short side at the end of travel
         rows[n] = dict(ratio_on_the_rope_centre_line=round(ratio, 3), ratio_if_rope_ignored=round(root_l / root_s, 3), sector_travel_deg=TRAVEL[n],
                        ropes_side_by_side=ROPES[n], groove_pitch_mm=PITCH_OF[n], print_between_turns_mm=J[n]["print_between_turns_mm"],
-                       rope_pull_on_the_drum_N=J[n]["rope_pull_on_the_drum_N"],
-                       motor_turns_over_travel=round(turns, 2), drum_length_needed_mm=round(need, 1), band_drawn_mm=band - 1.0, drum_fits=bool(need <= band - 1.0),
-                       sector_arc_deg=TRAVEL[n] + 2 * margin, rim_beyond_travel_each_end_mm=round(math.radians(margin) * R, 1), tensioner_mm=TENSIONER[0],
-                       anchors_fit=bool(math.radians(margin) * R >= TENSIONER[0]), rope_outer_radius_mm=R + ROPE_OUT,
+                       rope_pull_on_the_drum_N=J[n]["rope_pull_on_the_drum_N"], turns_held_on_motor_drum=J[n]["turns_held_on_motor_drum"],
+                       motor_turns_over_travel=round(turns, 2), drum_length_needed_mm=need, band_drawn_mm=rim, drum_fits=bool(need <= rim),
+                       band_to_spare_mm=round(rim - need, 1), band_on_the_motor_drum_mm=J[n]["rope_band_mm"],
+                       groove_slant_deg=J[n]["groove_slant_deg"], rim_groove_set_aside_mm=J[n]["rim_groove_set_aside_mm"], fleet_angle_deg=J[n]["fleet_angle_deg"],
+                       sector_arc_deg=TRAVEL[n] + 2 * margin, rim_beyond_travel_each_end_mm=round(math.radians(margin) * R, 1),
+                       rope_leaves_the_rim_deg_from_line_of_centres=J[n]["rope_leaves_the_drums_deg"],
+                       rim_under_the_rope_at_end_of_travel_deg=round(past, 2), rim_under_the_rope_at_end_of_travel_mm=round(math.radians(past) * R, 1),
+                       rope_stays_on_the_rim=bool(past > 0), tensioner_mm=TENSIONER[0],
+                       anchors_fit=bool(past > 0), rope_outer_radius_mm=R + ROPE_OUT,
                        clear_of_the_carriage_skin_mm=None if n == "collar" else round(R_SHROUD - R - ROPE_OUT, 1),
                        centre_distance_mm=J[n]["centre_distance_mm"], gap_between_rope_on_the_two_drums_mm=round(J[n]["centre_distance_mm"] - R - R_PIN - 2 * ROPE_OUT, 1),
                        rope_tight_side_N=J[n]["tight_side_N"], preload_N=J[n]["preload_N"], rope_strength_over_load=J[n]["strength_over_load"],
@@ -1100,7 +1144,7 @@ def main():
                     hip_height_crouched_mm=HIP_CROUCHED, range_rad=RANGE, shank_range_rad=list(SHANK),
                     carriage=dict(width_mm=V_COVER[1], length_mm=2 * X_CEND[1], motors_from_hip_axis_mm=C_LEG, lid_mm=LID["z"], axis_from_outer_face_mm=V_AXIS, abduction_axis_above_hip_axis_mm=ZA,
                                   outer_face_from_centre_line_mm=Y_OUT),
-                    core_length_mm=2 * XC_BRACE[1], core_skin=dict(step_mm=SKIN_STEP, half_width_mm=YA + R_BOSS + 15.0, lower_half_width_mm=YA + R_BOSS), body_box_mm=body_box, deck_top_mm=DECK_Z[1], bay=BAY, belly_below_hip_axis_mm=R_SHROUD,
+                    core_length_mm=2 * XC_BRACE[1], core_skin=dict(step_mm=SKIN_STEP, half_width_mm=YA + R_BOSS + 15.0, lower_half_width_mm=YA + R_BOSS), body_box_mm=body_box, deck_top_mm=DECK_Z[1], arm_seat=dict(x_mm=ARM_X, top_mm=ARM_SEAT["top"], from_mm=ARM_SEAT["x"][0], to_mm=ARM_SEAT["x"][1], half_mm=ARM_SEAT["half"], stands_on_mm=BAY["z1"]), bay=BAY, belly_below_hip_axis_mm=R_SHROUD,
                     nose_front_mm=HEAD["box"][1], head=HEAD, back=BACK, hump_mm=HUMP, tail_top_mm=TAIL_TOP, end_plate_mm=X0, battery=BATTERY, computer=COMPUTER, board_mm=[hb["length"], hb["width"], hb["height"]]),
         envelope_standing_mm=dict(low=lo, high=hi, length=round(hi[0] - lo[0], 1), width=round(hi[1] - lo[1], 1)),
         links=links, body=body, mass_table_front_left=table, mass_table_body=body_table,
@@ -1118,8 +1162,8 @@ def main():
     for n, r in report["capstan_check"].items():
         if n != "side_step":
             print(f"capstan {n:6s} ratio {r['ratio_on_the_rope_centre_line']} (ignoring the rope {r['ratio_if_rope_ignored']}), {r['motor_turns_over_travel']} motor turns, "
-                  f"drum {r['drum_length_needed_mm']} of {r['band_drawn_mm']} mm {'fits' if r['drum_fits'] else 'DOES NOT FIT'}, "
-                  f"anchors {r['rim_beyond_travel_each_end_mm']} mm for a {r['tensioner_mm']} mm tensioner {'fit' if r['anchors_fit'] else 'DO NOT FIT'}, "
+                  f"rope band {r['drum_length_needed_mm']} of {r['band_drawn_mm']} mm of rim {'fits' if r['drum_fits'] else 'DOES NOT FIT'}, fleet angle {r['fleet_angle_deg']} deg, "
+                  f"rim past the rope at the end of travel {r['rim_under_the_rope_at_end_of_travel_mm']} mm {'ok' if r['anchors_fit'] else 'ROPE RUNS OFF THE RIM'}, "
                   f"rope to skin {r['clear_of_the_carriage_skin_mm']} mm, between drums {r['gap_between_rope_on_the_two_drums_mm']} mm")
     print("side step:", report["capstan_check"]["side_step"])
     for r in report["fit_check"]:

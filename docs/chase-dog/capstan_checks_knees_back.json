@@ -8,9 +8,9 @@
     0,
     0
    ],
-   "speed_m_s": 0.209,
-   "turn_deg_s": 0.6,
-   "max_tilt_deg": 0.8,
+   "speed_m_s": 0.202,
+   "turn_deg_s": 0.4,
+   "max_tilt_deg": 0.7,
    "share_of_time_a_motor_is_at_its_limit": 0.0
   },
   "forward_0.45": {
@@ -19,10 +19,10 @@
     0,
     0
    ],
-   "speed_m_s": 0.326,
-   "turn_deg_s": 0.6,
-   "max_tilt_deg": 1.8,
-   "share_of_time_a_motor_is_at_its_limit": 0.005
+   "speed_m_s": 0.319,
+   "turn_deg_s": 0.4,
+   "max_tilt_deg": 1.2,
+   "share_of_time_a_motor_is_at_its_limit": 0.01
   },
   "turn_0.6_rad_s": {
    "commanded": [
@@ -30,9 +30,9 @@
     0,
     0.6
    ],
-   "speed_m_s": 0.025,
-   "turn_deg_s": 22.8,
-   "max_tilt_deg": 1.5,
+   "speed_m_s": 0.027,
+   "turn_deg_s": 22.6,
+   "max_tilt_deg": 1.0,
    "share_of_time_a_motor_is_at_its_limit": 0.0
   },
   "forward_0.30_and_turn_0.4": {
@@ -41,39 +41,57 @@
     0,
     0.4
    ],
-   "speed_m_s": 0.188,
-   "turn_deg_s": 15.7,
-   "max_tilt_deg": 0.9,
-   "share_of_time_a_motor_is_at_its_limit": 0.001
+   "speed_m_s": 0.185,
+   "turn_deg_s": 13.8,
+   "max_tilt_deg": 1.1,
+   "share_of_time_a_motor_is_at_its_limit": 0.005
   }
  },
  "arm_reach_with_a_level_gripper": {
   "standing": {
-   "pan_axis_height_m": 0.614,
+   "pan_axis_height_m": 0.634,
    "floor": {
     "reaches": false,
-    "sideways_from_pan_axis_m": null
+    "sideways_from_pan_axis_m": null,
+    "ahead_from_pan_axis_m": null,
+    "ahead_of_the_nose_m": null,
+    "note": "inverse kinematics only: the arm is not checked against the body or the floor here (docs/chase-dog/arm_front_mount has that)"
    },
    "table_0.6_m": {
     "reaches": true,
     "sideways_from_pan_axis_m": [
-     0.2,
-     0.42
-    ]
+     0.24,
+     0.4
+    ],
+    "ahead_from_pan_axis_m": [
+     0.24,
+     0.4
+    ],
+    "ahead_of_the_nose_m": 0.268,
+    "note": "inverse kinematics only: the arm is not checked against the body or the floor here (docs/chase-dog/arm_front_mount has that)"
    }
   },
   "crouched": {
-   "pan_axis_height_m": 0.374,
+   "pan_axis_height_m": 0.394,
    "floor": {
     "reaches": false,
-    "sideways_from_pan_axis_m": null
+    "sideways_from_pan_axis_m": null,
+    "ahead_from_pan_axis_m": null,
+    "ahead_of_the_nose_m": null,
+    "note": "inverse kinematics only: the arm is not checked against the body or the floor here (docs/chase-dog/arm_front_mount has that)"
    },
    "table_0.6_m": {
     "reaches": true,
     "sideways_from_pan_axis_m": [
      0.16,
-     0.3
-    ]
+     0.32
+    ],
+    "ahead_from_pan_axis_m": [
+     0.16,
+     0.32
+    ],
+    "ahead_of_the_nose_m": 0.188,
+    "note": "inverse kinematics only: the arm is not checked against the body or the floor here (docs/chase-dog/arm_front_mount has that)"
    }
   }
  },
@@ -109,25 +127,25 @@
      0,
      0
     ],
-    "speed_m_s": 0.208,
+    "speed_m_s": 0.209,
     "share_of_time_a_motor_is_at_its_limit": 0.0,
     "abduction": {
-     "rms_Nm": 2.4,
-     "peak_Nm": 5.0,
-     "rms_over_continuous": 0.47,
-     "peak_over_peak": 0.34
+     "rms_Nm": 2.1,
+     "peak_Nm": 4.4,
+     "rms_over_continuous": 0.41,
+     "peak_over_peak": 0.3
     },
     "hip": {
-     "rms_Nm": 7.1,
-     "peak_Nm": 19.4,
-     "rms_over_continuous": 0.78,
-     "peak_over_peak": 0.77
+     "rms_Nm": 7.6,
+     "peak_Nm": 24.2,
+     "rms_over_continuous": 0.84,
+     "peak_over_peak": 0.95
     },
     "knee": {
-     "rms_Nm": 8.2,
-     "peak_Nm": 15.4,
-     "rms_over_continuous": 0.91,
-     "peak_over_peak": 0.61
+     "rms_Nm": 8.0,
+     "peak_Nm": 14.9,
+     "rms_over_continuous": 0.89,
+     "peak_over_peak": 0.59
     }
    },
    "trot_forward_0.45": {
@@ -136,25 +154,25 @@
      0,
      0
     ],
-    "speed_m_s": 0.325,
-    "share_of_time_a_motor_is_at_its_limit": 0.004,
+    "speed_m_s": 0.323,
+    "share_of_time_a_motor_is_at_its_limit": 0.01,
     "abduction": {
-     "rms_Nm": 2.7,
-     "peak_Nm": 6.4,
-     "rms_over_continuous": 0.52,
-     "peak_over_peak": 0.44
+     "rms_Nm": 2.5,
+     "peak_Nm": 5.9,
+     "rms_over_continuous": 0.49,
+     "peak_over_peak": 0.41
     },
     "hip": {
-     "rms_Nm": 7.6,
+     "rms_Nm": 7.7,
      "peak_Nm": 25.4,
-     "rms_over_continuous": 0.85,
+     "rms_over_continuous": 0.86,
      "peak_over_peak": 1.0
     },
     "knee": {
-     "rms_Nm": 8.9,
-     "peak_Nm": 18.6,
-     "rms_over_continuous": 0.98,
-     "peak_over_peak": 0.73
+     "rms_Nm": 8.6,
+     "peak_Nm": 17.9,
+     "rms_over_continuous": 0.95,
+     "peak_over_peak": 0.7
     }
    },
    "turn_0.6_rad_s": {
@@ -163,25 +181,25 @@
      0,
      0.6
     ],
-    "speed_m_s": 0.023,
+    "speed_m_s": 0.024,
     "share_of_time_a_motor_is_at_its_limit": 0.0,
     "abduction": {
      "rms_Nm": 3.4,
-     "peak_Nm": 6.0,
+     "peak_Nm": 6.4,
      "rms_over_continuous": 0.66,
-     "peak_over_peak": 0.41
+     "peak_over_peak": 0.44
     },
     "hip": {
-     "rms_Nm": 7.7,
-     "peak_Nm": 16.8,
-     "rms_over_continuous": 0.85,
-     "peak_over_peak": 0.66
+     "rms_Nm": 8.2,
+     "peak_Nm": 21.8,
+     "rms_over_continuous": 0.91,
+     "peak_over_peak": 0.86
     },
     "knee": {
-     "rms_Nm": 7.6,
-     "peak_Nm": 13.4,
-     "rms_over_continuous": 0.84,
-     "peak_over_peak": 0.53
+     "rms_Nm": 7.2,
+     "peak_Nm": 17.0,
+     "rms_over_continuous": 0.8,
+     "peak_over_peak": 0.67
     }
    }
   },

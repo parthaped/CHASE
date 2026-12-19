@@ -28,7 +28,9 @@ for _id, _cfg, _agent in (
         ("Capstan-Terrain-Real", "capstan_env_cfg:CapstanTerrainRealEnvCfg", _REAL), ("Capstan-Terrain-Real-H", "capstan_env_cfg:CapstanTerrainRealHEnvCfg", _REAL),
         ("Capstan-Terrain-Real-H2", "capstan_env_cfg:CapstanTerrainRealH2EnvCfg", _REAL), ("Capstan-Terrain-Real-H3", "capstan_env_cfg:CapstanTerrainRealH3EnvCfg", _REAL),
         ("Capstan-Terrain-Real-Scan", "capstan_env_cfg:CapstanTerrainRealScanEnvCfg", _REAL),
-        ("Capstan-Trot-Real-G", "capstan_env_cfg:CapstanTrotRealGEnvCfg", _REAL), ("Capstan-Terrain-Real-G", "capstan_env_cfg:CapstanTerrainRealGEnvCfg", _REAL)):
+        ("Capstan-Trot-Real-G", "capstan_env_cfg:CapstanTrotRealGEnvCfg", _REAL), ("Capstan-Terrain-Real-G", "capstan_env_cfg:CapstanTerrainRealGEnvCfg", _REAL),
+        ("Capstan-Trot-Real-G2", "capstan_env_cfg:CapstanTrotRealG2EnvCfg", _REAL), ("Capstan-Trot-Real-G3", "capstan_env_cfg:CapstanTrotRealG3EnvCfg", _REAL),
+        ("Capstan-Run-Real", "capstan_env_cfg:CapstanRunRealEnvCfg", _REAL), ("Capstan-Run-Real-Fast", "capstan_env_cfg:CapstanRunRealFastEnvCfg", _REAL)):
     for _suffix, _play in (("-v0", ""), ("-Play-v0", "_PLAY")):
         gym.register(
             id=_id + _suffix,

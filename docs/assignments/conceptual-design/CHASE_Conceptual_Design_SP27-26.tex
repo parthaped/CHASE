@@ -1,0 +1,303 @@
+% CHASE conceptual design report, Rutgers ECE Capstone, team SP27-26.
+% Built on the department's IEEE conference template (Overleaf, "Conceptual design report").
+% Compile: pdflatex, bibtex, pdflatex, pdflatex. Figures: python make_figures.py
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{url}
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+\graphicspath{{figures/}}
+\newcommand{\Nm}{N$\cdot$m}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+\begin{document}
+
+\title{CHASE: A Next-Generation Assistive Robot Dog\\
+{\small \textbf{Conceptual Design Report}}
+}
+
+\author{
+\textbf{Partha Pediredla, Shiv Patel, Ved Patel, Tirth Patel} \\
+Advisor: Prof.\ Zhao Zhang \\
+Team Number: SP27-26
+}
+
+\maketitle
+
+\begin{abstract}
+CHASE is a four-legged robot with an arm that fetches, carries and finds everyday objects for the people it knows. Trained service dogs do this work but cost USD 15,000 to 40,000 and are scarce; consumer robot dogs have no arm; legged robots with arms cost six figures. CHASE targets that gap at about USD 1,700 in parts. Its name lists its five subsystems: Capstan actuation, twelve rope-drive leg joints that the team prints and builds, with hand-rewound hobby motors hidden inside the body; Human identification by face and voice; Articulated manipulation with an open-source SO-101 arm; Semantic memory of each person's requests, object places and corrections; and Edge inference, with speech, vision and request understanding on an NVIDIA Jetson Orin Nano Super. The language layer may only choose from a fixed menu of tested skills, and a separate safety microcontroller owns the limits, the watchdog and the emergency stop. The design is drawn as code and checked in simulation: a walking policy trained by reinforcement learning on a model of the non-ideal rope drive completed 90 test runs without a fall, and the simulated robot fetched a bottle from a table and set it down 9 mm from its target. The arm is built; the legs are not, and one leg will be tested on a bench before the rest are ordered. This report gives the need, the scope, the preliminary design and test plan, and the schedule, work split and cost through the Spring 2027 Capstone Expo.
+\end{abstract}
+
+\begin{IEEEkeywords}
+quadruped robot, assistive robotics, capstan drive, user recognition, retrieval-augmented memory
+\end{IEEEkeywords}
+
+\section{RECOGNIZE THE NEED}
+
+\subsection{The Problem and the People Who Have It}
+Many people need small physical help at home: a phone picked up from another room, medicine brought to the couch, keys found. Studies of older adults find them open to a robot for exactly this kind of work. In group interviews, older adults preferred a robot over a person for chores, for manipulating objects and for managing information, and preferred a person for personal care and leisure \cite{smarr2014}. In interviews in their own homes, they asked for household chores and for transporting and fetching items \cite{ajaykumar2023}.
+
+The help that exists is hard to get. Organizations charge USD 15,000 to 40,000 for a fully trained service dog, health insurance covers none of it, and one nonprofit that can place at most 100 dogs a year receives about 1,400 applications \cite{hawryluk2022}.
+
+The primary users of CHASE are adults aging in place and people with limited reach or mobility, such as wheelchair users or people recovering from surgery, living on flat indoor floors. Secondary users are their caregivers. For these users the robot must take spoken requests without an app or a tablet, know which member of the household is asking, remember what that person told it, and keep face and voice data in the home.
+
+\subsection{Existing Systems}
+Table~\ref{tab:compare} compares the products closest to this need. Consumer robot dogs walk well but cannot pick anything up, and of these only aibo recognizes its owners. Spot with its arm can do the task, but it is priced and built for industrial inspection and is driven from a tablet or by a script. None of them keeps a memory of what each person asked for.
+
+\begin{table}[htbp]
+\caption{Existing Systems and the CHASE Target}
+\label{tab:compare}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}L{2.75cm}cccc@{}}
+\toprule
+ & Go2 \cite{go2} & aibo \cite{aibo} & Spot + arm \cite{spot} & CHASE \\
+\midrule
+Walks on legs & yes & yes & yes & yes \\
+Picks up and carries & no & no & yes & yes \\
+Recognizes the person & no & face & no & face + voice \\
+Remembers per person & no & no & no & yes \\
+Spoken requests, no app & no & partly & no & yes \\
+Price (USD) & 1,600 & 2,900 & six figures & 1,700 in parts \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{What Makes a Student Build Possible}
+Four recent developments bring this within reach of a student team. First, open hardware has shown that printed rope (capstan) drives can replace machined gearboxes on a walking robot \cite{cara}, giving the low-friction, backdrivable joints that dynamic quadrupeds rely on \cite{katz2019} at hobby prices. Second, walking controllers are now trained in simulation in hours and transferred to hardware when the simulation models the real actuator \cite{hwangbo2019,rudin2022}. Third, speech recognition and object detection run on a 25 W embedded computer \cite{radford2023,wang2025}. Fourth, robot memory research has shown that a robot can answer ``where'' and ``when'' questions from its own history by retrieval, without retraining \cite{anwar2025,lewis2020}. No affordable robot yet combines legs, an arm and a memory of the people it serves.
+
+\section{DEFINE THE SCOPE OF THE PROJECT}
+
+\subsection{Goal and Capabilities}
+By the Spring 2027 Capstone Expo the team will demonstrate, live and without a remote control, a quadruped with a five-axis arm that serves enrolled people in one mapped room. Four core capabilities are committed:
+\begin{enumerate}
+\item \textit{Identify the person:} recognize an enrolled person by face and voice, greet them by name and apply their permissions.
+\item \textit{Remember past tasks:} record who asked, for what, where it was found and any correction, and retrieve this before the next request.
+\item \textit{Go from A to B:} walk to a named place on a spoken request.
+\item \textit{Grab at A, bring to B:} find a known object, grasp it, carry it and deliver it.
+\end{enumerate}
+Two stretch capabilities are attempted only after the core passes: taking an object from one enrolled person to another, and opening a lever-handle door. The measures of success are in Table~\ref{tab:targets}.
+
+\subsection{Steps to Completion}
+\begin{enumerate}
+\item Draw the robot and check it in simulation (done).
+\item Build and bench-test one leg. Its measured torque and heat decide whether the other joints are ordered as designed.
+\item Prove speech, perception, identity, memory and the arm on a wheeled test cart while the legs are built.
+\item Build eight joints and the body; stand, then walk on a power tether (Phase 1).
+\item Mount the arm on the walking robot and pass each core capability five times in a row.
+\item If seed money is granted, add the four abduction joints and the battery (Phase 2).
+\end{enumerate}
+
+\subsection{Design Constraints}
+\textit{Budget:} USD 1,000 is in hand (USD 300 department, USD 200 advisor, USD 500 team). Department money can only be spent through the department's order system, so parts from overseas sellers, the motors above all, are paid for by the team.
+\textit{Mass and size:} 20 kg ceiling, and the robot must pass a 0.76 m doorway.
+\textit{Fabrication:} every structural part is printed in PLA on a printer with a 220 mm bed. Larger parts are split and keyed together, never rescaled, so the built robot keeps the simulated dimensions.
+\textit{Privacy:} face and voice data never leave the robot, enrollment is opt-in and ``forget me'' deletes it, following the intent of the Illinois Biometric Information Privacy Act.
+\textit{Safety:} nothing above the safety microcontroller may move a motor directly; contact forces follow the guidance of ISO/TS 15066 \cite{iso15066}.
+\textit{Limits of version 1:} five known household objects at table height, a fixed menu of request types, flat indoor floors. CHASE is not a substitute for a service animal.
+
+\section{PRELIMINARY DESIGN}
+
+\subsection{System Architecture}
+Fig.~\ref{fig:block} shows the system in four layers. Sensors feed an on-robot computer that turns speech into text, decides who is speaking, finds objects, and retrieves that person's memories. The request-understanding block then selects one skill, with its arguments, from a fixed menu of nine tested skills such as go to, find, pick, place and hand over. It cannot write motor commands. The skill executor checks every argument against the map and the list of known objects before anything moves. Below it, a separate microcontroller runs the walking and arm controllers and a safety supervisor that limits speed and torque, stops the robot if the computer's heartbeat is lost for 200 ms, and opens the motor supply when the emergency stop is pressed. An optional home computer may propose plans for harder requests, but it receives no biometric data and its plans pass through the same executor.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.96\textwidth]{fig_block.pdf}
+\caption{System block diagram. Arrows show data flow. Heavy outlines mark the safety path, which works with the on-robot computer switched off.}
+\label{fig:block}
+\end{figure*}
+
+\subsection{Body and Rope-Drive Legs}
+Fig.~\ref{fig:robot} shows the robot as drawn: 1.04 m long, 0.40 m wide and 17.1 kg with the arm. Each leg has a 230 mm thigh and a 270 mm shank, and all four knees point back, a layout chosen for slopes and steps. All twelve motors and their driver boards sit inside the body. Only the thigh, the knee rod and the shank hang below, so the legs stay light and nothing protrudes. The drive placement follows the open CARA design \cite{cara}; the leg geometry, ratios and body are the team's own.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.94\columnwidth]{fig_robot.jpg}
+\caption{CHASE as drawn, with the body shell shown transparent.}
+\label{fig:robot}
+\end{figure}
+
+Each joint is a capstan drive (Fig.~\ref{fig:drive}): a small drum on the motor shaft winds a thin rope around a large printed sector fixed to the joint. There are no gear teeth, so there is no backlash and little friction. The reduction is set on the rope's center line:
+\begin{equation}
+N=\frac{R_s+d/2}{r_m+d/2}=\frac{108.55+0.65}{4.55+0.65}=21.0,
+\label{eq:ratio}
+\end{equation}
+where $R_s$ and $r_m$ are the groove radii of the sector and the motor drum and $d$ is the diameter of the rope, 1.3 mm, all in millimeters. Ignoring the rope's thickness would overstate the ratio as 23.9. The hip and knee use \eqref{eq:ratio}; the abduction joints use 12:1 with two ropes side by side. The motor is a TYI 5008 hobby outrunner that the team rewinds by hand from 335 KV to 90 KV, driven by one MKS XDrive Mini field-oriented-control board per joint on a CAN bus. Designed peak torque is 14.5, 25.4 and 25.4 \Nm{} at abduction, hip and knee. The rope has a Dyneema DM20 core. It is sold as a 1 mm rope, but its maker gives its diameter as 1.3 mm, and that is the value used in \eqref{eq:ratio} and in Fig.~\ref{fig:drive}. It was chosen because DM20 is a low-creep grade: a rope that creeps would lose its tension and the joint its accuracy. A steel spring behind each shank carries part of the standing load.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{fig_drive.pdf}
+\caption{The rope drive. (a) Hip and knee geometry that sets the 21:1 ratio. (b) One corner of the body as drawn, cover off: two motors and two sectors on the hip axis.}
+\label{fig:drive}
+\end{figure}
+
+\subsection{Walking Controller}
+The gait is a neural-network policy trained with proximal policy optimization \cite{schulman2017} in Isaac Lab \cite{mittal2023} on the Rutgers Amarel cluster, with 4,096 simulated robots in parallel \cite{rudin2022}. The policy reads joint angles and speeds, the body's angular rate and the direction of gravity, and a commanded forward, sideways and turning speed; it outputs twelve joint targets. It has no body-speed sensor. Because sim-to-real transfer depends on modeling the actuator \cite{hwangbo2019}, the training model is deliberately not ideal: it includes control latency, drive friction and damping, rope slack and stretch, encoder error, motors weaker than nominal, slippery floors, sensor noise and shoves. The trained policy is then replayed on an independent MuJoCo \cite{todorov2012} model built from the same drawing.
+
+\subsection{Speech, Perception, Identity and Memory}
+\textit{Speech:} a wake word, then Whisper \cite{radford2023} for speech to text. A fixed grammar maps the text to a skill call and refuses what does not fit; a small language model constrained to the same menu is added behind it for freer phrasing.
+\textit{Perception:} an OAK-D Lite camera gives color and stereo depth. An open-vocabulary detector \cite{wang2025} finds the named object, the depth inside its box gives a position in meters, and that position becomes a walk command for the gait and a grasp target for the arm's inverse kinematics.
+\textit{Identity:} face embeddings (ArcFace \cite{deng2019}) and speaker embeddings (ECAPA-TDNN \cite{desplanques2020}) are fused into one decision with a confidence. An unrecognized person is a guest with no access to personal memories.
+\textit{Memory:} every finished task writes a short record (who, what, where, outcome, correction) into a local database with a vector index. Before each request the records relevant to that speaker are retrieved and given to the request-understanding block \cite{lewis2020}. Nothing is retrained, so a correction takes effect on the next request and can be inspected or deleted.
+\textit{Arm:} the SO-101 open-source arm \cite{so101} with six serial-bus servos stands at the front of the back, above the camera, leaving the middle of the back free for a carried load.
+
+Fig.~\ref{fig:flow} gives the flow of one fetch request, including the safe state that any fault leads to.
+
+\subsection{Interfaces and Power}
+There are three supply rails. The 12 V and 5 V rails are always on, so the computer and the safety microcontroller stay up. Only the 24 V motor supply passes through the contactor that the emergency-stop button and the safety microcontroller can open. In Phase 1 the 24 V comes from a bench supply on a tether; the driver boards carry brake resistors because a bench supply cannot absorb the energy the joints return when braking. Phase 2 replaces the tether with a six-cell 5 Ah lithium pack, protected to the intent of IEC 62133. The twelve driver boards sit on two CAN buses (ISO 11898), left legs and right legs, from the safety microcontroller. The arm's six servos share one serial bus. The camera and microphones connect to the Jetson by USB, and the Jetson reaches the microcontroller over a serial link that also carries its heartbeat.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.86\columnwidth]{fig_flow.pdf}
+\caption{Flowchart of a fetch request.}
+\label{fig:flow}
+\end{figure}
+
+\subsection{Solutions Considered}
+\textit{Leg joints:} bought actuators (twelve at about USD 2,700) did not fit the budget. A printed planetary gearbox on an open-source frame was drawn first, at about USD 140 a joint, and dropped because its actuators stood out from the body. The rope drive costs about USD 95 a joint.
+\textit{Knees:} a mirrored layout (front knees back, hind knees forward) was simulated and kept as a fallback.
+\textit{Rope:} a stronger Dyneema SK99 rope was drawn and rejected, because its maker gives no creep figure.
+\textit{Computer:} from published benchmarks, a Raspberry Pi 5 would take 8 to 20 s to word a confirmation with a language model, against the 2 s target. The Jetson is expected to meet the target on its maker's published figures; this is not yet measured and will be once the board arrives.
+\textit{Still open:} whether detection runs on the camera's own chip or on the Jetson, and how soon the language model replaces the grammar.
+
+\subsection{Core and Nice to Have}
+Core: walking on flat floors, the arm, identity, memory, the fixed skill menu, spoken confirmation and the full safety path. Nice to have: the four abduction joints and the battery (Phase 2), the caregiver app, the home planner, floor-level pick-up, and the two stretch capabilities.
+
+\subsection{Testing Strategy and Results So Far}
+Each part is tested at three levels: in simulation, on a bench or cart, and on the robot. Table~\ref{tab:targets} lists the targets and where each stands.
+
+\begin{table}[htbp]
+\caption{Targets and Their Status in December 2026}
+\label{tab:targets}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}L{2.6cm}L{2.3cm}L{3.1cm}@{}}
+\toprule
+Measure & Target & Status \\
+\midrule
+Mass with arm & $\le$ 20 kg & 17.1 kg as drawn \\
+Length $\times$ width & $\le$ 0.90 $\times$ 0.42 m & 1.04 $\times$ 0.40 m; length not met \\
+Knee torque, peak / continuous & 25 / 10 \Nm & 25.4 designed / 9 estimated \\
+Walking speed & 0.5 m/s & 0.6 m/s in simulation \\
+Identity, true / false accept & $>$ 95 \% / $<$ 1 \% & not measured \\
+Grasp success, five objects & $>$ 80 \% & not measured \\
+Request to confirmation & $<$ 2 s & not measured on the Jetson \\
+E-stop opens motor supply & $<$ 50 ms & not built \\
+Each core capability & 5 passes in a row & Expo rehearsal \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textit{Simulation, done.} The walking policy was replayed in MuJoCo over nine commands on ten drive and floor conditions, from ideal to worn. In 90 runs the robot never fell; five runs on a worn or randomized drive missed the speed or turn-rate tolerance the team set. At 0.4 m/s the model draws 151 W and works the knee at 87 \% of its estimated continuous torque. In one continuous 47 s run (Fig.~\ref{fig:sim}) the robot walked to a table, grasped a medicine bottle by friction alone, carried it 2.7 m and set it down upright 9 mm from its target. The model stands with 33.4 kg on its back, and 55 of 56 load checks on the printed parts, pins, bearings and rope meet the margin the team set. The one exception is the hip and knee rope at 3.5 times its load against a target of 5, which is still inside its maker's rated working load.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.94\textwidth]{fig_sim.jpg}
+\caption{Frames from one continuous physics simulation of a fetch request, using the trained gait on the non-ideal drive model.}
+\label{fig:sim}
+\end{figure*}
+
+In a second simulation the body's position and the bottle's location were no longer given to the robot: it had to find the bottle from rendered camera images. It walked to the right spot in 24 of 24 random rooms, but grasped the bottle in only 13, because the camera loses sight of the object at close range. A camera view of the last approach is the next design change to test. With synthetic voices, spoken commands were understood in 60 of 60 clean and 59 of 60 echoing recordings.
+
+\textit{Bench and cart, next.} One leg is clamped to a printed stand to measure peak and continuous torque, friction, rope stretch and motor temperature, and the gait is retrained on the measured figures. On the cart the tests are identity accuracy with enrolled and unknown people, grasp success on five objects, and the time from request to confirmation.
+
+\textit{Hardware so far.} The arm is assembled, calibrated and moving. The camera streams color and depth. No leg part has been printed and no motor has been measured, so every torque, mass and margin above comes from the drawing or the simulation.
+
+\section{PLAN THE PROJECT}
+
+\subsection{What Is Needed}
+\textit{Hardware:} a 220 mm PLA printer, a jig for rewinding motors, a 24 V bench supply and the one-leg test stand, the Jetson Orin Nano Super (expected in December), the OAK-D Lite (owned), a microphone array and speaker, a microcontroller board with two CAN transceivers, and an emergency-stop loop.
+\textit{Software, all open source:} Isaac Lab and MuJoCo for training and checking gaits, ROS~2 on the Jetson, Whisper, an open-vocabulary detector, face and speaker models, and SQLite with a vector index.
+\textit{Facilities:} GPU time on the Rutgers Amarel cluster and the ECE capstone laboratory.
+\textit{Knowledge to gain:} field-oriented motor control over CAN, rope tensioning, sim-to-real transfer, and embedded safety design.
+
+\subsection{Work Distribution}
+Table~\ref{tab:team} gives the five workstreams. Each has two or three owners so that no part of the robot depends on one person, and all four members share the reports, presentations, poster and video.
+
+\begin{table}[htbp]
+\caption{Workstreams and Owners}
+\label{tab:team}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}L{2.5cm}L{1.75cm}L{3.75cm}@{}}
+\toprule
+Workstream & Owners & First deliverable \\
+\midrule
+A. Legs and gait & Partha, Shiv & one leg measured on the bench \\
+B. Arm and hand & Partha, Shiv & camera-guided grasp on the cart \\
+C. Compute, safety, power & Tirth, Partha, Shiv & Jetson running; E-stop loop \\
+D. Perception and identity & Tirth, Ved & two members enrolled and recognized \\
+E. Agent and memory & Partha, Ved & remembered correction applied \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Schedule}
+Fig.~\ref{fig:gantt} is the preliminary Gantt chart. The legs and the test cart run in parallel so that a late leg does not delay speech, identity, memory or the arm. The decision point is late January: the remaining joints are ordered only after the first leg passes its torque and temperature tests.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{fig_gantt.pdf}
+\caption{Preliminary Gantt chart, October 2026 to the Capstone Expo in April 2027.}
+\label{fig:gantt}
+\end{figure*}
+
+\subsection{Cost Estimate}
+Table~\ref{tab:cost} summarizes the cost at December 2026 prices. The two phases together come to USD 1,674.46, of which USD 1,235 is read from shop listings and the rest is the team's estimate. Phase 1 is the tethered robot on eight joints; Phase 2 adds the abduction joints and the battery.
+
+\begin{table}[htbp]
+\caption{Cost Estimate in USD, December 2026 Prices}
+\label{tab:cost}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}L{4.9cm}R{1.3cm}R{1.3cm}@{}}
+\toprule
+Item & Phase 1 & Phase 2 \\
+\midrule
+Motors, rewinding wire, driver boards (8 + 4 joints) & 490.92 & 237.96 \\
+Bearings, pins, rods, springs, screws, rope & 295.62 & 123.33 \\
+Printed structure: 7.2 kg PLA, inserts, silicone feet & 151.63 & -- \\
+Arm: six bus servos, adapter & 130.00 & -- \\
+Safety controller, E-stop, power distribution & 70.00 & -- \\
+Battery, charger, dock contacts & -- & 125.00 \\
+Shipping and sales tax & 50.00 & -- \\
+\midrule
+Total to buy & 1,188.17 & 486.29 \\
+In hand & 1,000.00 & 0.00 \\
+Still to fund & 188.17 & 486.29 \\
+\midrule
+\multicolumn{3}{@{}L{7.9cm}@{}}{Owned or on loan, no cash: Jetson Orin Nano Super 275, OAK-D Lite 149, microphone and speaker 25.} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Phase 1 is USD 188 over the money in hand, and Phase 2 has no funding yet. Orders are placed in stages so that spending never runs ahead of the money: the parts for one leg first, and the other joints only after the bench test. The team will apply for department seed money by the third week of February for both amounts, USD 674 in all, with the bench results of the first leg as evidence. If the application is not granted, the four members cover the USD 188 themselves, about USD 47 each, and the Expo robot is the Phase 1 robot: it walks on eight joints on a tether with the arm, recognition and memory working. The estimate holds no contingency and no spare motor or driver.
+
+\subsection{Roadblocks}
+\textit{The rewound motor falls short.} Knee continuous torque is an estimated 9 \Nm{} against the 10 required, and nobody rates a hand-rewound motor. The bench leg settles it; the fallbacks are a slower gait or a larger motor on the knees at about USD 83 each.
+\textit{Rope and printed grooves.} How the rope beds into a printed groove is unknown until the bench test; the rope is tensioned at both ends of each sector and can be re-tensioned.
+\textit{Legged control takes longer than planned.} The test cart carries the identity, memory and arm demonstration on its own.
+\textit{Length.} The robot is 1.04 m long against a 0.90 m target. It still passes a doorway; the body may be shortened after the bench test.
+\textit{Close-range grasping.} The simulated grasp fails when the camera loses the object; a view of the last approach is planned.
+\textit{Wrong identity.} A false match would expose another person's memories, so the fusion threshold is set for false accepts below 1 \% and unknown people are guests by default.
+
+\section*{Acknowledgment}
+The team thanks Prof.\ Zhao Zhang for his guidance and the Rutgers Office of Advanced Research Computing for time on the Amarel cluster.
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\end{document}

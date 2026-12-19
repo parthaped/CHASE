@@ -1,0 +1,3927 @@
+{
+ "printer": "Flashforge Adventurer 5M, 0.4 mm nozzle",
+ "bed_mm": [
+  220.0,
+  220.0,
+  220.0
+ ],
+ "machine_preset": "Flashforge Adventurer 5M 0.4 Nozzle",
+ "process_preset": "0.20mm Standard @Flashforge AD5M 0.4 Nozzle",
+ "filament_preset": "Flashforge Generic PLA",
+ "between_parts_mm": 10.0,
+ "from_the_bed_edge_mm": [
+  12.0,
+  8.0,
+  3.0
+ ],
+ "from_the_bed_edge_rule": "the largest of these that the part's size allows; 20 mm for the end plates, whose supports stand beside them",
+ "plate_pitch_in_orcaslicer_mm": [
+  264.0,
+  283.2
+ ],
+ "rule": "a part keeps its size and the way up its file gives it; it is only turned in quarter turns about the upright axis",
+ "supports": "tree (auto) is switched on in every project. Parts drawn to print without supports (drums, sliders, retainers, sectors, coupon) carry their own setting 'supports off'. A supported part nearer the bed's edge than 12 mm carries its own setting for tree trunks of one width and no support brim, which otherwise reach past the bed. The thigh and the shank, which lie corner to corner with their ends 4 to 5 mm from the bed's edge, carry tree (auto) with those slim trunks too: when last sliced, tree supports beside their ends ran up to 3 mm past the bed, so these two plates are to be checked in OrcaSlicer's window before printing.",
+ "projects": [
+  {
+   "file": "01_fit_coupon.3mf",
+   "picture": "01_fit_coupon.png",
+   "what": "The fit coupon: print this first, with the filament and settings meant for the robot",
+   "colour": "#2B2E33",
+   "state": "ready to print",
+   "settings_changed_from_the_preset": {
+    "skirt_loops": "0",
+    "brim_type": "no_brim",
+    "enable_support": "1",
+    "support_type": "tree(auto)",
+    "wall_loops": "4",
+    "sparse_infill_density": "40%"
+   },
+   "plates": 1,
+   "parts": 2,
+   "megabytes": 0.03,
+   "plate_list": [
+    {
+     "plate": 1,
+     "name": "fit coupon",
+     "tallest_mm": 7.0,
+     "solid_volume_cm3": 23.8,
+     "parts": [
+      {
+       "part": "coupon sockets",
+       "file": "cad/stl/capstan_dog_knees_back/print_split/fit_coupon_sockets.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        89.0,
+        110.0
+       ],
+       "size_on_bed_mm": [
+        22.1,
+        156.1
+       ],
+       "own_settings": {
+        "enable_support": "0"
+       }
+      },
+      {
+       "part": "coupon key",
+       "file": "cad/stl/capstan_dog_knees_back/print_split/fit_coupon_male.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        127.0,
+        45.0
+       ],
+       "size_on_bed_mm": [
+        30.1,
+        26.1
+       ],
+       "own_settings": {
+        "enable_support": "0"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "file": "02_rope_parts.3mf",
+   "picture": "02_rope_parts.png",
+   "what": "Drums, tensioner sliders and hip sector retainers: 0.12 mm layers, solid",
+   "colour": "#2B2E33",
+   "state": "ready to print",
+   "settings_changed_from_the_preset": {
+    "skirt_loops": "0",
+    "brim_type": "no_brim",
+    "enable_support": "1",
+    "support_type": "tree(auto)",
+    "layer_height": "0.12",
+    "wall_loops": "4",
+    "sparse_infill_density": "100%"
+   },
+   "plates": 2,
+   "parts": 48,
+   "megabytes": 3.62,
+   "plate_list": [
+    {
+     "plate": 1,
+     "name": "front left leg",
+     "tallest_mm": 59.3,
+     "solid_volume_cm3": 26.9,
+     "parts": [
+      {
+       "part": "knee drum",
+       "file": "cad/stl/capstan_dog_knees_back/print/knee_drum_L.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        33.0,
+        99.0
+       ],
+       "size_on_bed_mm": [
+        36.0,
+        36.0
+       ],
+       "own_settings": {
+        "enable_support": "0"
+       }
+      },
+      {
+       "part": "hip drum",
+       "file": "cad/stl/capstan_dog_knees_back/print/hip_drum_L.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        81.0,
+        99.0
+       ],
+       "size_on_bed_mm": [
+        36.1,
+        36.1
+       ],
+       "own_settings": {
+        "enable_support": "0"
+       }
+      },
+      {
+       "part": "abduction drum",
+       "file": "cad/stl/capstan_dog_knees_back/print/abduction_drum_A.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        129.0,
+        99.0
+       ],
+       "size_on_bed_mm": [
+        36.1,
+        36.1
+       ],
+       "own_settings": {
+        "enable_support": "0"
+       }
+      },
+      {
+       "part": "hip sector retainer",
+       "file": "cad/stl/capstan_dog_knees_back/print/hip_sector_retainer_L.stl",
+       "quarter_turns": 1,
+       "centre_on_bed_mm": [
+        167.3,
+        107.7
+       ],
+       "size_on_bed_mm": [
+        32.6,
+        53.5
+       ],
+       "own_settings": {
+        "enable_support": "0"
+       }
+      },
+      {
+       "part": "slider a (1 of 6)",
+       "file": "cad/stl/capstan_dog_knees_back/print/slider_a.stl",
+       "quarter_turns": 1,
+       "centre_on_bed_mm": [
+        199.5,
+        85.5
+       ],
+       "size_on_bed_mm": [
+        11.0,
+        9.1
+       ],
+       "own_settings": {
+        "enable_support": "0"
+       }
+      },
+      {
+       "part": "slider a (2 of 6)",
+       "file": "cad/stl/capstan_dog_knees_back/print/slider_a.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        199.5,
+        107.5
+       ],
+       "size_on_bed_mm": [
+        9.1,
+        11.0
+       ],
+       "own_settings": {
+        "enable_support": "0"
+       }
+      },
+      {
+       "part": "slider a (3 of 6)",
+       "file": "cad/stl/capstan_dog_knees_back/print/slider_a.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        56.5,
+        127.5
+       ],
+       "size_on_bed_mm": [
+        9.1,
+        11.0
+       ],
+       "own_settings": {
+        "enable_support": "0"
+       }
+      },
+      {
+       "part": "slider a (4 of 6)",
+       "file": "cad/stl/capstan_dog_knees_back/print/slider_a.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        104.5,
+        127.5
+       ],
+       "size_on_bed_mm": [
+        9.1,
+        11.0
+       ],
+       "own_settings": {
+        "enable_support": "0"
+       }
+      },
+      {
+       "part": "slider a (5 of 6)",
+       "file": "cad/stl/capstan_dog_knees_back/print/slider_a.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        192.5,
+        130.5
+       ],
+       "size_on_bed_mm": [
+        9.1,
+        11.0
+       ],
+       "own_settings": {
+        "enable_support": "0"
+       }
+      },
+      {
+       "part": "slider a (6 of 6)",
+       "file": "cad/stl/capstan_dog_knees_back/print/slider_a.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        19.5,
+        133.5
+       ],
+       "size_on_bed_mm": [
+        9.1,
+        11.0
+       ],
+       "own_settings": {
+        "enable_support": "0"
+       }
+      },
+      {
+       "part": "slider crossed b (1 of 2)",
+       "file": "cad/stl/capstan_dog_knees_back/print/slider_crossed_b.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        77.5,
+        134.5
+       ],
+       "size_on_bed_mm": [
+        9.1,
+        11.0
+       ],
+       "own_settings": {
+        "enable_support": "0"
+       }
+      },
+      {
+       "part": "slider crossed b (2 of 2)",
+       "file": "cad/stl/capstan_dog_knees_back/print/slider_crossed_b.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        125.5,
+        134.5
+       ],
+       "size_on_bed_mm": [
+        9.1,
+        11.0
+       ],
+       "own_settings": {
+        "enable_support": "0"
+       }
+      }
+     ]
+    },
+    {
+     "plate": 2,
+     "name": "other three legs",
+     "tallest_mm": 59.3,
+     "solid_volume_cm3": 80.8,
+     "parts": [
+      {
+       "part": "knee drum",
+       "file": "cad/stl/capstan_dog_knees_back/print/knee_drum_R.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        30.0,
+        32.0
+       ],
+       "size_on_bed_mm": [
+        36.0,
+        36.0
+       ],
+       "own_settings": {
+        "enable_support": "0"
+       }
+      },
+      {
+       "part": "knee drum",
+       "file": "cad/stl/capstan_dog_knees_back/print/knee_drum_L.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        78.0,
+        32.0
+       ],
+       "size_on_bed_mm": [
+        36.0,
+        36.0
+       ],
+       "own_settings": {
+        "enable_support": "0"
+       }
+      },
+      {
+       "part": "knee drum",
+       "file": "cad/stl/capstan_dog_knees_back/print/knee_drum_R.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        126.0,
+        32.0
+       ],
+       "size_on_bed_mm": [
+        36.0,
+        36.0
+       ],
+       "own_settings": {
+        "enable_support": "0"
+       }
+      },
+      {
+       "part": "hip drum",
+       "file": "cad/stl/capstan_dog_knees_back/print/hip_drum_R.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        174.0,
+        32.0
+       ],
+       "size_on_bed_mm": [
+        36.0,
+        36.0
+       ],
+       "own_settings": {
+        "enable_support": "0"
+       }
+      },
+      {
+       "part": "hip drum",
+       "file": "cad/stl/capstan_dog_knees_back/print/hip_drum_R.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        54.0,
+        73.0
+       ],
+       "size_on_bed_mm": [
+        36.0,
+        36.0
+       ],
+       "own_settings": {
+        "enable_support": "0"
+       }
+      },
+      {
+       "part": "hip drum",
+       "file": "cad/stl/capstan_dog_knees_back/print/hip_drum_L.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        102.0,
+        73.0
+       ],
+       "size_on_bed_mm": [
+        36.1,
+        36.1
+       ],
+       "own_settings": {
+        "enable_support": "0"
+       }
+      },
+      {
+       "part": "abduction drum",
+       "file": "cad/stl/capstan_dog_knees_back/print/abduction_drum_B.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        150.0,
+        73.0
+       ],
+       "size_on_bed_mm": [
+        36.1,
+        36.1
+       ],
+       "own_settings": {
+        "enable_support": "0"
+       }
+      },
+      {
+       "part": "abduction drum",
+       "file": "cad/stl/capstan_dog_knees_back/print/abduction_drum_B.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        189.0,
+        100.0
+       ],
+       "size_on_bed_mm": [
+        36.1,
+        36.1
+       ],
+       "own_settings": {
+        "enable_support": "0"
+       }
+      },
+      {
+       "part": "abduction drum",
+       "file": "cad/stl/capstan_dog_knees_back/print/abduction_drum_A.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        30.0,
+        114.0
+       ],
+       "size_on_bed_mm": [
+        36.1,
+        36.1
+       ],
+       "own_settings": {
+        "enable_support": "0"
+       }
+      },
+      {
+       "part": "hip sector retainer",
+       "file": "cad/stl/capstan_dog_knees_back/print/hip_sector_retainer_L.stl",
+       "quarter_turns": 1,
+       "centre_on_bed_mm": [
+        117.3,
+        118.7
+       ],
+       "size_on_bed_mm": [
+        32.6,
+        53.5
+       ],
+       "own_settings": {
+        "enable_support": "0"
+       }
+      },
+      {
+       "part": "hip sector retainer",
+       "file": "cad/stl/capstan_dog_knees_back/print/hip_sector_retainer_R.stl",
+       "quarter_turns": 3,
+       "centre_on_bed_mm": [
+        160.3,
+        132.7
+       ],
+       "size_on_bed_mm": [
+        32.6,
+        53.5
+       ],
+       "own_settings": {
+        "enable_support": "0"
+       }
+      },
+      {
+       "part": "hip sector retainer",
+       "file": "cad/stl/capstan_dog_knees_back/print/hip_sector_retainer_R.stl",
+       "quarter_turns": 3,
+       "centre_on_bed_mm": [
+        74.3,
+        134.7
+       ],
+       "size_on_bed_mm": [
+        32.6,
+        53.5
+       ],
+       "own_settings": {
+        "enable_support": "0"
+       }
+      },
+      {
+       "part": "slider crossed a (1 of 2)",
+       "file": "cad/stl/capstan_dog_knees_back/print/slider_crossed_a.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        202.5,
+        55.5
+       ],
+       "size_on_bed_mm": [
+        9.1,
+        11.0
+       ],
+       "own_settings": {
+        "enable_support": "0"
+       }
+      },
+      {
+       "part": "slider crossed a (2 of 2)",
+       "file": "cad/stl/capstan_dog_knees_back/print/slider_crossed_a.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        16.5,
+        66.5
+       ],
+       "size_on_bed_mm": [
+        9.1,
+        11.0
+       ],
+       "own_settings": {
+        "enable_support": "0"
+       }
+      },
+      {
+       "part": "slider crossed a (1 of 2)",
+       "file": "cad/stl/capstan_dog_knees_back/print/slider_crossed_a.stl",
+       "quarter_turns": 1,
+       "centre_on_bed_mm": [
+        93.5,
+        107.5
+       ],
+       "size_on_bed_mm": [
+        11.0,
+        9.1
+       ],
+       "own_settings": {
+        "enable_support": "0"
+       }
+      },
+      {
+       "part": "slider crossed a (2 of 2)",
+       "file": "cad/stl/capstan_dog_knees_back/print/slider_crossed_a.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        199.5,
+        134.5
+       ],
+       "size_on_bed_mm": [
+        9.1,
+        11.0
+       ],
+       "own_settings": {
+        "enable_support": "0"
+       }
+      },
+      {
+       "part": "slider a (1 of 6)",
+       "file": "cad/stl/capstan_dog_knees_back/print/slider_a.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        16.5,
+        148.5
+       ],
+       "size_on_bed_mm": [
+        9.1,
+        11.0
+       ],
+       "own_settings": {
+        "enable_support": "0"
+       }
+      },
+      {
+       "part": "slider a (2 of 6)",
+       "file": "cad/stl/capstan_dog_knees_back/print/slider_a.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        40.5,
+        148.5
+       ],
+       "size_on_bed_mm": [
+        9.1,
+        11.0
+       ],
+       "own_settings": {
+        "enable_support": "0"
+       }
+      },
+      {
+       "part": "slider a (3 of 6)",
+       "file": "cad/stl/capstan_dog_knees_back/print/slider_a.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        131.5,
+        153.5
+       ],
+       "size_on_bed_mm": [
+        9.1,
+        11.0
+       ],
+       "own_settings": {
+        "enable_support": "0"
+       }
+      },
+      {
+       "part": "slider a (4 of 6)",
+       "file": "cad/stl/capstan_dog_knees_back/print/slider_a.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        192.5,
+        157.5
+       ],
+       "size_on_bed_mm": [
+        9.1,
+        11.0
+       ],
+       "own_settings": {
+        "enable_support": "0"
+       }
+      },
+      {
+       "part": "slider a (5 of 6)",
+       "file": "cad/stl/capstan_dog_knees_back/print/slider_a.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        106.5,
+        162.5
+       ],
+       "size_on_bed_mm": [
+        9.1,
+        11.0
+       ],
+       "own_settings": {
+        "enable_support": "0"
+       }
+      },
+      {
+       "part": "slider a (6 of 6)",
+       "file": "cad/stl/capstan_dog_knees_back/print/slider_a.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        57.5,
+        168.5
+       ],
+       "size_on_bed_mm": [
+        9.1,
+        11.0
+       ],
+       "own_settings": {
+        "enable_support": "0"
+       }
+      },
+      {
+       "part": "slider b (1 of 6)",
+       "file": "cad/stl/capstan_dog_knees_back/print/slider_b.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        150.5,
+        170.5
+       ],
+       "size_on_bed_mm": [
+        9.1,
+        11.0
+       ],
+       "own_settings": {
+        "enable_support": "0"
+       }
+      },
+      {
+       "part": "slider b (2 of 6)",
+       "file": "cad/stl/capstan_dog_knees_back/print/slider_b.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        16.5,
+        171.5
+       ],
+       "size_on_bed_mm": [
+        9.1,
+        11.0
+       ],
+       "own_settings": {
+        "enable_support": "0"
+       }
+      },
+      {
+       "part": "slider b (3 of 6)",
+       "file": "cad/stl/capstan_dog_knees_back/print/slider_b.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        127.5,
+        176.5
+       ],
+       "size_on_bed_mm": [
+        9.1,
+        11.0
+       ],
+       "own_settings": {
+        "enable_support": "0"
+       }
+      },
+      {
+       "part": "slider b (4 of 6)",
+       "file": "cad/stl/capstan_dog_knees_back/print/slider_b.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        171.5,
+        176.5
+       ],
+       "size_on_bed_mm": [
+        9.1,
+        11.0
+       ],
+       "own_settings": {
+        "enable_support": "0"
+       }
+      },
+      {
+       "part": "slider b (5 of 6)",
+       "file": "cad/stl/capstan_dog_knees_back/print/slider_b.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        78.5,
+        178.5
+       ],
+       "size_on_bed_mm": [
+        9.1,
+        11.0
+       ],
+       "own_settings": {
+        "enable_support": "0"
+       }
+      },
+      {
+       "part": "slider b (6 of 6)",
+       "file": "cad/stl/capstan_dog_knees_back/print/slider_b.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        192.5,
+        180.5
+       ],
+       "size_on_bed_mm": [
+        9.1,
+        11.0
+       ],
+       "own_settings": {
+        "enable_support": "0"
+       }
+      },
+      {
+       "part": "slider b (1 of 6)",
+       "file": "cad/stl/capstan_dog_knees_back/print/slider_b.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        37.5,
+        183.5
+       ],
+       "size_on_bed_mm": [
+        9.1,
+        11.0
+       ],
+       "own_settings": {
+        "enable_support": "0"
+       }
+      },
+      {
+       "part": "slider b (2 of 6)",
+       "file": "cad/stl/capstan_dog_knees_back/print/slider_b.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        99.5,
+        185.5
+       ],
+       "size_on_bed_mm": [
+        9.1,
+        11.0
+       ],
+       "own_settings": {
+        "enable_support": "0"
+       }
+      },
+      {
+       "part": "slider b (3 of 6)",
+       "file": "cad/stl/capstan_dog_knees_back/print/slider_b.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        58.5,
+        193.5
+       ],
+       "size_on_bed_mm": [
+        9.1,
+        11.0
+       ],
+       "own_settings": {
+        "enable_support": "0"
+       }
+      },
+      {
+       "part": "slider b (4 of 6)",
+       "file": "cad/stl/capstan_dog_knees_back/print/slider_b.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        146.5,
+        193.5
+       ],
+       "size_on_bed_mm": [
+        9.1,
+        11.0
+       ],
+       "own_settings": {
+        "enable_support": "0"
+       }
+      },
+      {
+       "part": "slider b (5 of 6)",
+       "file": "cad/stl/capstan_dog_knees_back/print/slider_b.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        16.5,
+        194.5
+       ],
+       "size_on_bed_mm": [
+        9.1,
+        11.0
+       ],
+       "own_settings": {
+        "enable_support": "0"
+       }
+      },
+      {
+       "part": "slider b (6 of 6)",
+       "file": "cad/stl/capstan_dog_knees_back/print/slider_b.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        120.5,
+        199.5
+       ],
+       "size_on_bed_mm": [
+        9.1,
+        11.0
+       ],
+       "own_settings": {
+        "enable_support": "0"
+       }
+      },
+      {
+       "part": "slider crossed b (1 of 2)",
+       "file": "cad/stl/capstan_dog_knees_back/print/slider_crossed_b.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        167.5,
+        199.5
+       ],
+       "size_on_bed_mm": [
+        9.1,
+        11.0
+       ],
+       "own_settings": {
+        "enable_support": "0"
+       }
+      },
+      {
+       "part": "slider crossed b (2 of 2)",
+       "file": "cad/stl/capstan_dog_knees_back/print/slider_crossed_b.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        79.5,
+        201.5
+       ],
+       "size_on_bed_mm": [
+        9.1,
+        11.0
+       ],
+       "own_settings": {
+        "enable_support": "0"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "file": "03_leg_front_left.3mf",
+   "picture": "03_leg_front_left.png",
+   "what": "The front left leg's structure: thigh, shank, sectors, carriage plates and end plates",
+   "colour": "#2B2E33",
+   "state": "ready to print; the inner plate has no motor screw holes yet",
+   "settings_changed_from_the_preset": {
+    "skirt_loops": "0",
+    "brim_type": "no_brim",
+    "enable_support": "1",
+    "support_type": "tree(auto)",
+    "wall_loops": "4",
+    "sparse_infill_density": "40%"
+   },
+   "plates": 7,
+   "parts": 12,
+   "megabytes": 0.76,
+   "plate_list": [
+    {
+     "plate": 1,
+     "name": "front left leg 1 of 7",
+     "tallest_mm": 50.0,
+     "solid_volume_cm3": 150.7,
+     "parts": [
+      {
+       "part": "outer plate, socket half",
+       "file": "cad/stl/capstan_dog_knees_back/print_split/carriage_outer_plate_f_L.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        107.1,
+        107.2
+       ],
+       "size_on_bed_mm": [
+        188.3,
+        188.4
+       ],
+       "own_settings": {}
+      },
+      {
+       "part": "shank, foot end",
+       "file": "cad/stl/capstan_dog_knees_back/print_split/shank_f_L.stl",
+       "quarter_turns": 1,
+       "centre_on_bed_mm": [
+        179.5,
+        179.5
+       ],
+       "size_on_bed_mm": [
+        56.9,
+        56.9
+       ],
+       "own_settings": {}
+      }
+     ]
+    },
+    {
+     "plate": 2,
+     "name": "front left leg 2 of 7",
+     "tallest_mm": 7.0,
+     "solid_volume_cm3": 88.7,
+     "parts": [
+      {
+       "part": "inner plate, socket half",
+       "file": "cad/stl/capstan_dog_knees_back/print_split/carriage_inner_plate_f_L.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        109.8,
+        109.7
+       ],
+       "size_on_bed_mm": [
+        185.5,
+        185.5
+       ],
+       "own_settings": {}
+      }
+     ]
+    },
+    {
+     "plate": 3,
+     "name": "front left leg 3 of 7",
+     "tallest_mm": 112.2,
+     "solid_volume_cm3": 417.6,
+     "parts": [
+      {
+       "part": "thigh",
+       "file": "cad/stl/capstan_dog_knees_back/print/thigh_L.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        109.0,
+        109.9
+       ],
+       "size_on_bed_mm": [
+        212.0,
+        211.8
+       ],
+       "own_settings": {
+        "tree_support_branch_diameter_angle": "0",
+        "tree_support_brim_width": "0",
+        "tree_support_auto_brim": "0",
+        "wall_loops": "5"
+       }
+      },
+      {
+       "part": "abduction sector",
+       "file": "cad/stl/capstan_dog_knees_back/print/abduction_sector_A.stl",
+       "quarter_turns": 2,
+       "centre_on_bed_mm": [
+        55.4,
+        56.4
+       ],
+       "size_on_bed_mm": [
+        86.8,
+        86.8
+       ],
+       "own_settings": {}
+      },
+      {
+       "part": "end plate, short hub",
+       "file": "cad/stl/capstan_dog_knees_back/print_frame/end_plate_short_hub_A.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        160.9,
+        121.0
+       ],
+       "size_on_bed_mm": [
+        77.7,
+        77.9
+       ],
+       "own_settings": {
+        "brim_type": "outer_only",
+        "brim_width": "5"
+       }
+      }
+     ]
+    },
+    {
+     "plate": 4,
+     "name": "front left leg 4 of 7",
+     "tallest_mm": 112.2,
+     "solid_volume_cm3": 284.4,
+     "parts": [
+      {
+       "part": "shank",
+       "file": "cad/stl/capstan_dog_knees_back/print_split/shank_m_L.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        109.9,
+        110.4
+       ],
+       "size_on_bed_mm": [
+        209.8,
+        210.7
+       ],
+       "own_settings": {
+        "tree_support_branch_diameter_angle": "0",
+        "tree_support_brim_width": "0",
+        "tree_support_auto_brim": "0"
+       }
+      },
+      {
+       "part": "outer plate, key half",
+       "file": "cad/stl/capstan_dog_knees_back/print_split/carriage_outer_plate_m_L.stl",
+       "quarter_turns": 3,
+       "centre_on_bed_mm": [
+        72.7,
+        146.3
+       ],
+       "size_on_bed_mm": [
+        117.4,
+        118.6
+       ],
+       "own_settings": {}
+      },
+      {
+       "part": "end plate, long hub",
+       "file": "cad/stl/capstan_dog_knees_back/print_frame/end_plate_long_hub_A.stl",
+       "quarter_turns": 2,
+       "centre_on_bed_mm": [
+        147.9,
+        72.4
+       ],
+       "size_on_bed_mm": [
+        103.8,
+        100.9
+       ],
+       "own_settings": {
+        "brim_type": "outer_only",
+        "brim_width": "5"
+       }
+      }
+     ]
+    },
+    {
+     "plate": 5,
+     "name": "front left leg 5 of 7",
+     "tallest_mm": 28.5,
+     "solid_volume_cm3": 143.5,
+     "parts": [
+      {
+       "part": "knee sector",
+       "file": "cad/stl/capstan_dog_knees_back/print/knee_sector_L.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        110.2,
+        110.3
+       ],
+       "size_on_bed_mm": [
+        198.5,
+        168.6
+       ],
+       "own_settings": {
+        "tree_support_branch_diameter_angle": "0",
+        "tree_support_brim_width": "0",
+        "tree_support_auto_brim": "0"
+       }
+      }
+     ]
+    },
+    {
+     "plate": 6,
+     "name": "front left leg 6 of 7",
+     "tallest_mm": 7.0,
+     "solid_volume_cm3": 51.7,
+     "parts": [
+      {
+       "part": "inner plate, key half",
+       "file": "cad/stl/capstan_dog_knees_back/print_split/carriage_inner_plate_m_L.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        110.4,
+        110.0
+       ],
+       "size_on_bed_mm": [
+        92.8,
+        118.1
+       ],
+       "own_settings": {}
+      }
+     ]
+    },
+    {
+     "plate": 7,
+     "name": "front left leg 7 of 7",
+     "tallest_mm": 26.0,
+     "solid_volume_cm3": 133.1,
+     "parts": [
+      {
+       "part": "hip sector",
+       "file": "cad/stl/capstan_dog_knees_back/print/hip_sector_L.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        109.5,
+        109.6
+       ],
+       "size_on_bed_mm": [
+        195.1,
+        131.3
+       ],
+       "own_settings": {}
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "file": "04_leg_front_right.3mf",
+   "picture": "04_leg_front_right.png",
+   "what": "The front right leg's structure: thigh, shank, sectors, carriage plates and end plates",
+   "colour": "#2B2E33",
+   "state": "ready to print; the inner plate has no motor screw holes yet",
+   "settings_changed_from_the_preset": {
+    "skirt_loops": "0",
+    "brim_type": "no_brim",
+    "enable_support": "1",
+    "support_type": "tree(auto)",
+    "wall_loops": "4",
+    "sparse_infill_density": "40%"
+   },
+   "plates": 7,
+   "parts": 12,
+   "megabytes": 0.76,
+   "plate_list": [
+    {
+     "plate": 1,
+     "name": "front right leg 1 of 7",
+     "tallest_mm": 7.0,
+     "solid_volume_cm3": 83.4,
+     "parts": [
+      {
+       "part": "outer plate, socket half",
+       "file": "cad/stl/capstan_dog_knees_back/print_split/carriage_outer_plate_f_R.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        110.1,
+        110.2
+       ],
+       "size_on_bed_mm": [
+        188.3,
+        188.4
+       ],
+       "own_settings": {}
+      }
+     ]
+    },
+    {
+     "plate": 2,
+     "name": "front right leg 2 of 7",
+     "tallest_mm": 50.0,
+     "solid_volume_cm3": 156.1,
+     "parts": [
+      {
+       "part": "inner plate, socket half",
+       "file": "cad/stl/capstan_dog_knees_back/print_split/carriage_inner_plate_f_R.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        107.8,
+        109.7
+       ],
+       "size_on_bed_mm": [
+        185.5,
+        185.5
+       ],
+       "own_settings": {}
+      },
+      {
+       "part": "shank, foot end",
+       "file": "cad/stl/capstan_dog_knees_back/print_split/shank_f_R.stl",
+       "quarter_turns": 1,
+       "centre_on_bed_mm": [
+        177.5,
+        45.5
+       ],
+       "size_on_bed_mm": [
+        56.9,
+        56.9
+       ],
+       "own_settings": {}
+      }
+     ]
+    },
+    {
+     "plate": 3,
+     "name": "front right leg 3 of 7",
+     "tallest_mm": 112.2,
+     "solid_volume_cm3": 417.6,
+     "parts": [
+      {
+       "part": "thigh",
+       "file": "cad/stl/capstan_dog_knees_back/print/thigh_R.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        110.0,
+        109.9
+       ],
+       "size_on_bed_mm": [
+        212.0,
+        211.7
+       ],
+       "own_settings": {
+        "tree_support_branch_diameter_angle": "0",
+        "tree_support_brim_width": "0",
+        "tree_support_auto_brim": "0",
+        "wall_loops": "5"
+       }
+      },
+      {
+       "part": "abduction sector",
+       "file": "cad/stl/capstan_dog_knees_back/print/abduction_sector_B.stl",
+       "quarter_turns": 2,
+       "centre_on_bed_mm": [
+        153.4,
+        56.4
+       ],
+       "size_on_bed_mm": [
+        86.8,
+        86.8
+       ],
+       "own_settings": {}
+      },
+      {
+       "part": "end plate, short hub",
+       "file": "cad/stl/capstan_dog_knees_back/print_frame/end_plate_short_hub_B.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        59.9,
+        122.0
+       ],
+       "size_on_bed_mm": [
+        77.7,
+        77.9
+       ],
+       "own_settings": {
+        "brim_type": "outer_only",
+        "brim_width": "5"
+       }
+      }
+     ]
+    },
+    {
+     "plate": 4,
+     "name": "front right leg 4 of 7",
+     "tallest_mm": 23.5,
+     "solid_volume_cm3": 167.8,
+     "parts": [
+      {
+       "part": "shank",
+       "file": "cad/stl/capstan_dog_knees_back/print_split/shank_m_R.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        108.0,
+        110.3
+       ],
+       "size_on_bed_mm": [
+        209.9,
+        210.7
+       ],
+       "own_settings": {
+        "tree_support_branch_diameter_angle": "0",
+        "tree_support_brim_width": "0",
+        "tree_support_auto_brim": "0"
+       }
+      },
+      {
+       "part": "outer plate, key half",
+       "file": "cad/stl/capstan_dog_knees_back/print_split/carriage_outer_plate_m_R.stl",
+       "quarter_turns": 1,
+       "centre_on_bed_mm": [
+        148.7,
+        142.3
+       ],
+       "size_on_bed_mm": [
+        117.4,
+        118.7
+       ],
+       "own_settings": {}
+      }
+     ]
+    },
+    {
+     "plate": 5,
+     "name": "front right leg 5 of 7",
+     "tallest_mm": 28.5,
+     "solid_volume_cm3": 143.5,
+     "parts": [
+      {
+       "part": "knee sector",
+       "file": "cad/stl/capstan_dog_knees_back/print/knee_sector_R.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        110.3,
+        110.3
+       ],
+       "size_on_bed_mm": [
+        198.5,
+        168.6
+       ],
+       "own_settings": {
+        "tree_support_branch_diameter_angle": "0",
+        "tree_support_brim_width": "0",
+        "tree_support_auto_brim": "0"
+       }
+      }
+     ]
+    },
+    {
+     "plate": 6,
+     "name": "front right leg 6 of 7",
+     "tallest_mm": 112.2,
+     "solid_volume_cm3": 168.2,
+     "parts": [
+      {
+       "part": "inner plate, key half",
+       "file": "cad/stl/capstan_dog_knees_back/print_split/carriage_inner_plate_m_R.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        58.4,
+        110.0
+       ],
+       "size_on_bed_mm": [
+        92.9,
+        118.1
+       ],
+       "own_settings": {}
+      },
+      {
+       "part": "end plate, long hub",
+       "file": "cad/stl/capstan_dog_knees_back/print_frame/end_plate_long_hub_B.stl",
+       "quarter_turns": 3,
+       "centre_on_bed_mm": [
+        145.4,
+        110.9
+       ],
+       "size_on_bed_mm": [
+        100.9,
+        103.7
+       ],
+       "own_settings": {
+        "brim_type": "outer_only",
+        "brim_width": "5"
+       }
+      }
+     ]
+    },
+    {
+     "plate": 7,
+     "name": "front right leg 7 of 7",
+     "tallest_mm": 26.0,
+     "solid_volume_cm3": 133.1,
+     "parts": [
+      {
+       "part": "hip sector",
+       "file": "cad/stl/capstan_dog_knees_back/print/hip_sector_R.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        109.6,
+        109.7
+       ],
+       "size_on_bed_mm": [
+        195.1,
+        131.3
+       ],
+       "own_settings": {}
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "file": "05_leg_back_left.3mf",
+   "picture": "05_leg_back_left.png",
+   "what": "The back left leg's structure: thigh, shank, sectors, carriage plates and end plates",
+   "colour": "#2B2E33",
+   "state": "ready to print; the inner plate has no motor screw holes yet",
+   "settings_changed_from_the_preset": {
+    "skirt_loops": "0",
+    "brim_type": "no_brim",
+    "enable_support": "1",
+    "support_type": "tree(auto)",
+    "wall_loops": "4",
+    "sparse_infill_density": "40%"
+   },
+   "plates": 7,
+   "parts": 12,
+   "megabytes": 0.76,
+   "plate_list": [
+    {
+     "plate": 1,
+     "name": "back left leg 1 of 7",
+     "tallest_mm": 50.0,
+     "solid_volume_cm3": 150.7,
+     "parts": [
+      {
+       "part": "outer plate, socket half",
+       "file": "cad/stl/capstan_dog_knees_back/print_split/carriage_outer_plate_f_L.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        107.1,
+        107.2
+       ],
+       "size_on_bed_mm": [
+        188.3,
+        188.4
+       ],
+       "own_settings": {}
+      },
+      {
+       "part": "shank, foot end",
+       "file": "cad/stl/capstan_dog_knees_back/print_split/shank_f_L.stl",
+       "quarter_turns": 1,
+       "centre_on_bed_mm": [
+        179.5,
+        179.5
+       ],
+       "size_on_bed_mm": [
+        56.9,
+        56.9
+       ],
+       "own_settings": {}
+      }
+     ]
+    },
+    {
+     "plate": 2,
+     "name": "back left leg 2 of 7",
+     "tallest_mm": 7.0,
+     "solid_volume_cm3": 88.7,
+     "parts": [
+      {
+       "part": "inner plate, socket half",
+       "file": "cad/stl/capstan_dog_knees_back/print_split/carriage_inner_plate_f_L.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        109.8,
+        109.7
+       ],
+       "size_on_bed_mm": [
+        185.5,
+        185.5
+       ],
+       "own_settings": {}
+      }
+     ]
+    },
+    {
+     "plate": 3,
+     "name": "back left leg 3 of 7",
+     "tallest_mm": 112.2,
+     "solid_volume_cm3": 472.8,
+     "parts": [
+      {
+       "part": "thigh",
+       "file": "cad/stl/capstan_dog_knees_back/print/thigh_L.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        109.0,
+        109.9
+       ],
+       "size_on_bed_mm": [
+        212.0,
+        211.8
+       ],
+       "own_settings": {
+        "tree_support_branch_diameter_angle": "0",
+        "tree_support_brim_width": "0",
+        "tree_support_auto_brim": "0",
+        "wall_loops": "5"
+       }
+      },
+      {
+       "part": "abduction sector",
+       "file": "cad/stl/capstan_dog_knees_back/print/abduction_sector_B.stl",
+       "quarter_turns": 1,
+       "centre_on_bed_mm": [
+        55.4,
+        56.4
+       ],
+       "size_on_bed_mm": [
+        86.8,
+        86.8
+       ],
+       "own_settings": {}
+      },
+      {
+       "part": "end plate, long hub",
+       "file": "cad/stl/capstan_dog_knees_back/print_frame/end_plate_long_hub_B.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        147.9,
+        148.4
+       ],
+       "size_on_bed_mm": [
+        103.7,
+        100.9
+       ],
+       "own_settings": {
+        "brim_type": "outer_only",
+        "brim_width": "5"
+       }
+      }
+     ]
+    },
+    {
+     "plate": 4,
+     "name": "back left leg 4 of 7",
+     "tallest_mm": 112.2,
+     "solid_volume_cm3": 229.2,
+     "parts": [
+      {
+       "part": "shank",
+       "file": "cad/stl/capstan_dog_knees_back/print_split/shank_m_L.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        109.9,
+        110.4
+       ],
+       "size_on_bed_mm": [
+        209.8,
+        210.7
+       ],
+       "own_settings": {
+        "tree_support_branch_diameter_angle": "0",
+        "tree_support_brim_width": "0",
+        "tree_support_auto_brim": "0"
+       }
+      },
+      {
+       "part": "outer plate, key half",
+       "file": "cad/stl/capstan_dog_knees_back/print_split/carriage_outer_plate_m_L.stl",
+       "quarter_turns": 3,
+       "centre_on_bed_mm": [
+        72.7,
+        146.3
+       ],
+       "size_on_bed_mm": [
+        117.4,
+        118.6
+       ],
+       "own_settings": {}
+      },
+      {
+       "part": "end plate, short hub",
+       "file": "cad/stl/capstan_dog_knees_back/print_frame/end_plate_short_hub_B.stl",
+       "quarter_turns": 2,
+       "centre_on_bed_mm": [
+        122.9,
+        61.0
+       ],
+       "size_on_bed_mm": [
+        77.7,
+        77.9
+       ],
+       "own_settings": {
+        "brim_type": "outer_only",
+        "brim_width": "5"
+       }
+      }
+     ]
+    },
+    {
+     "plate": 5,
+     "name": "back left leg 5 of 7",
+     "tallest_mm": 28.5,
+     "solid_volume_cm3": 143.5,
+     "parts": [
+      {
+       "part": "knee sector",
+       "file": "cad/stl/capstan_dog_knees_back/print/knee_sector_L.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        110.2,
+        110.3
+       ],
+       "size_on_bed_mm": [
+        198.5,
+        168.6
+       ],
+       "own_settings": {
+        "tree_support_branch_diameter_angle": "0",
+        "tree_support_brim_width": "0",
+        "tree_support_auto_brim": "0"
+       }
+      }
+     ]
+    },
+    {
+     "plate": 6,
+     "name": "back left leg 6 of 7",
+     "tallest_mm": 7.0,
+     "solid_volume_cm3": 51.7,
+     "parts": [
+      {
+       "part": "inner plate, key half",
+       "file": "cad/stl/capstan_dog_knees_back/print_split/carriage_inner_plate_m_L.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        110.4,
+        110.0
+       ],
+       "size_on_bed_mm": [
+        92.8,
+        118.1
+       ],
+       "own_settings": {}
+      }
+     ]
+    },
+    {
+     "plate": 7,
+     "name": "back left leg 7 of 7",
+     "tallest_mm": 26.0,
+     "solid_volume_cm3": 133.1,
+     "parts": [
+      {
+       "part": "hip sector",
+       "file": "cad/stl/capstan_dog_knees_back/print/hip_sector_L.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        109.5,
+        109.6
+       ],
+       "size_on_bed_mm": [
+        195.1,
+        131.3
+       ],
+       "own_settings": {}
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "file": "06_leg_back_right.3mf",
+   "picture": "06_leg_back_right.png",
+   "what": "The back right leg's structure: thigh, shank, sectors, carriage plates and end plates",
+   "colour": "#2B2E33",
+   "state": "ready to print; the inner plate has no motor screw holes yet",
+   "settings_changed_from_the_preset": {
+    "skirt_loops": "0",
+    "brim_type": "no_brim",
+    "enable_support": "1",
+    "support_type": "tree(auto)",
+    "wall_loops": "4",
+    "sparse_infill_density": "40%"
+   },
+   "plates": 7,
+   "parts": 12,
+   "megabytes": 0.76,
+   "plate_list": [
+    {
+     "plate": 1,
+     "name": "back right leg 1 of 7",
+     "tallest_mm": 7.0,
+     "solid_volume_cm3": 83.4,
+     "parts": [
+      {
+       "part": "outer plate, socket half",
+       "file": "cad/stl/capstan_dog_knees_back/print_split/carriage_outer_plate_f_R.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        110.1,
+        110.2
+       ],
+       "size_on_bed_mm": [
+        188.3,
+        188.4
+       ],
+       "own_settings": {}
+      }
+     ]
+    },
+    {
+     "plate": 2,
+     "name": "back right leg 2 of 7",
+     "tallest_mm": 50.0,
+     "solid_volume_cm3": 156.1,
+     "parts": [
+      {
+       "part": "inner plate, socket half",
+       "file": "cad/stl/capstan_dog_knees_back/print_split/carriage_inner_plate_f_R.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        107.8,
+        109.7
+       ],
+       "size_on_bed_mm": [
+        185.5,
+        185.5
+       ],
+       "own_settings": {}
+      },
+      {
+       "part": "shank, foot end",
+       "file": "cad/stl/capstan_dog_knees_back/print_split/shank_f_R.stl",
+       "quarter_turns": 1,
+       "centre_on_bed_mm": [
+        177.5,
+        45.5
+       ],
+       "size_on_bed_mm": [
+        56.9,
+        56.9
+       ],
+       "own_settings": {}
+      }
+     ]
+    },
+    {
+     "plate": 3,
+     "name": "back right leg 3 of 7",
+     "tallest_mm": 112.2,
+     "solid_volume_cm3": 472.8,
+     "parts": [
+      {
+       "part": "thigh",
+       "file": "cad/stl/capstan_dog_knees_back/print/thigh_R.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        110.0,
+        108.9
+       ],
+       "size_on_bed_mm": [
+        212.0,
+        211.7
+       ],
+       "own_settings": {
+        "tree_support_branch_diameter_angle": "0",
+        "tree_support_brim_width": "0",
+        "tree_support_auto_brim": "0",
+        "wall_loops": "5"
+       }
+      },
+      {
+       "part": "abduction sector",
+       "file": "cad/stl/capstan_dog_knees_back/print/abduction_sector_A.stl",
+       "quarter_turns": 3,
+       "centre_on_bed_mm": [
+        153.4,
+        55.4
+       ],
+       "size_on_bed_mm": [
+        86.8,
+        86.8
+       ],
+       "own_settings": {}
+      },
+      {
+       "part": "end plate, long hub",
+       "file": "cad/stl/capstan_dog_knees_back/print_frame/end_plate_long_hub_A.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        72.9,
+        149.4
+       ],
+       "size_on_bed_mm": [
+        103.8,
+        100.9
+       ],
+       "own_settings": {
+        "brim_type": "outer_only",
+        "brim_width": "5"
+       }
+      }
+     ]
+    },
+    {
+     "plate": 4,
+     "name": "back right leg 4 of 7",
+     "tallest_mm": 112.2,
+     "solid_volume_cm3": 229.2,
+     "parts": [
+      {
+       "part": "shank",
+       "file": "cad/stl/capstan_dog_knees_back/print_split/shank_m_R.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        108.0,
+        110.3
+       ],
+       "size_on_bed_mm": [
+        209.9,
+        210.7
+       ],
+       "own_settings": {
+        "tree_support_branch_diameter_angle": "0",
+        "tree_support_brim_width": "0",
+        "tree_support_auto_brim": "0"
+       }
+      },
+      {
+       "part": "outer plate, key half",
+       "file": "cad/stl/capstan_dog_knees_back/print_split/carriage_outer_plate_m_R.stl",
+       "quarter_turns": 1,
+       "centre_on_bed_mm": [
+        148.7,
+        142.3
+       ],
+       "size_on_bed_mm": [
+        117.4,
+        118.7
+       ],
+       "own_settings": {}
+      },
+      {
+       "part": "end plate, short hub",
+       "file": "cad/stl/capstan_dog_knees_back/print_frame/end_plate_short_hub_A.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        58.9,
+        61.0
+       ],
+       "size_on_bed_mm": [
+        77.7,
+        77.9
+       ],
+       "own_settings": {
+        "brim_type": "outer_only",
+        "brim_width": "5"
+       }
+      }
+     ]
+    },
+    {
+     "plate": 5,
+     "name": "back right leg 5 of 7",
+     "tallest_mm": 28.5,
+     "solid_volume_cm3": 143.5,
+     "parts": [
+      {
+       "part": "knee sector",
+       "file": "cad/stl/capstan_dog_knees_back/print/knee_sector_R.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        110.3,
+        110.3
+       ],
+       "size_on_bed_mm": [
+        198.5,
+        168.6
+       ],
+       "own_settings": {
+        "tree_support_branch_diameter_angle": "0",
+        "tree_support_brim_width": "0",
+        "tree_support_auto_brim": "0"
+       }
+      }
+     ]
+    },
+    {
+     "plate": 6,
+     "name": "back right leg 6 of 7",
+     "tallest_mm": 7.0,
+     "solid_volume_cm3": 51.7,
+     "parts": [
+      {
+       "part": "inner plate, key half",
+       "file": "cad/stl/capstan_dog_knees_back/print_split/carriage_inner_plate_m_R.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        110.4,
+        110.0
+       ],
+       "size_on_bed_mm": [
+        92.9,
+        118.1
+       ],
+       "own_settings": {}
+      }
+     ]
+    },
+    {
+     "plate": 7,
+     "name": "back right leg 7 of 7",
+     "tallest_mm": 26.0,
+     "solid_volume_cm3": 133.1,
+     "parts": [
+      {
+       "part": "hip sector",
+       "file": "cad/stl/capstan_dog_knees_back/print/hip_sector_R.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        109.6,
+        109.7
+       ],
+       "size_on_bed_mm": [
+        195.1,
+        131.3
+       ],
+       "own_settings": {}
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "file": "07_leg_skins_and_lids.3mf",
+   "picture": "07_leg_skins_and_lids.png",
+   "what": "The four carriages' lids and outer skins",
+   "colour": "#E3C28F",
+   "state": "ready to print",
+   "settings_changed_from_the_preset": {
+    "skirt_loops": "0",
+    "brim_type": "no_brim",
+    "enable_support": "1",
+    "support_type": "tree(auto)",
+    "wall_loops": "3",
+    "sparse_infill_density": "15%"
+   },
+   "plates": 18,
+   "parts": 32,
+   "megabytes": 0.37,
+   "plate_list": [
+    {
+     "plate": 1,
+     "name": "front left leg 1 of 5",
+     "tallest_mm": 28.2,
+     "solid_volume_cm3": 26.8,
+     "parts": [
+      {
+       "part": "lid, key half",
+       "file": "cad/stl/capstan_dog_knees_back/print_split/carriage_lid_m_L.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        74.0,
+        105.0
+       ],
+       "size_on_bed_mm": [
+        122.1,
+        162.1
+       ],
+       "own_settings": {}
+      },
+      {
+       "part": "skin 4",
+       "file": "cad/stl/capstan_dog_knees_back/print_frame/outer_skin_4_L.stl",
+       "quarter_turns": 3,
+       "centre_on_bed_mm": [
+        173.8,
+        162.8
+       ],
+       "size_on_bed_mm": [
+        67.6,
+        67.7
+       ],
+       "own_settings": {}
+      },
+      {
+       "part": "skin 5",
+       "file": "cad/stl/capstan_dog_knees_back/print_frame/outer_skin_5_L.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        175.2,
+        55.2
+       ],
+       "size_on_bed_mm": [
+        62.3,
+        62.4
+       ],
+       "own_settings": {}
+      }
+     ]
+    },
+    {
+     "plate": 2,
+     "name": "front left leg 2 of 5",
+     "tallest_mm": 28.2,
+     "solid_volume_cm3": 25.3,
+     "parts": [
+      {
+       "part": "lid, socket half",
+       "file": "cad/stl/capstan_dog_knees_back/print_split/carriage_lid_f_L.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        73.0,
+        103.0
+       ],
+       "size_on_bed_mm": [
+        122.1,
+        154.1
+       ],
+       "own_settings": {}
+      },
+      {
+       "part": "skin 3",
+       "file": "cad/stl/capstan_dog_knees_back/print_frame/outer_skin_3_L.stl",
+       "quarter_turns": 1,
+       "centre_on_bed_mm": [
+        173.8,
+        159.8
+       ],
+       "size_on_bed_mm": [
+        67.7,
+        67.6
+       ],
+       "own_settings": {}
+      }
+     ]
+    },
+    {
+     "plate": 3,
+     "name": "front left leg 3 of 5",
+     "tallest_mm": 2.0,
+     "solid_volume_cm3": 29.5,
+     "parts": [
+      {
+       "part": "skin 1, socket half",
+       "file": "cad/stl/capstan_dog_knees_back/print_split/carriage_outer_skin_f_L.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        110.4,
+        109.7
+       ],
+       "size_on_bed_mm": [
+        184.7,
+        185.4
+       ],
+       "own_settings": {}
+      }
+     ]
+    },
+    {
+     "plate": 4,
+     "name": "front left leg 4 of 5",
+     "tallest_mm": 2.0,
+     "solid_volume_cm3": 15.2,
+     "parts": [
+      {
+       "part": "skin 2",
+       "file": "cad/stl/capstan_dog_knees_back/print_frame/outer_skin_2_L.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        109.6,
+        109.6
+       ],
+       "size_on_bed_mm": [
+        131.2,
+        131.2
+       ],
+       "own_settings": {}
+      }
+     ]
+    },
+    {
+     "plate": 5,
+     "name": "front left leg 5 of 5",
+     "tallest_mm": 2.0,
+     "solid_volume_cm3": 14.5,
+     "parts": [
+      {
+       "part": "skin 1, key half",
+       "file": "cad/stl/capstan_dog_knees_back/print_split/carriage_outer_skin_m_L.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        109.7,
+        110.5
+       ],
+       "size_on_bed_mm": [
+        139.4,
+        139.0
+       ],
+       "own_settings": {}
+      }
+     ]
+    },
+    {
+     "plate": 6,
+     "name": "front right leg 1 of 4",
+     "tallest_mm": 28.2,
+     "solid_volume_cm3": 26.8,
+     "parts": [
+      {
+       "part": "lid, key half",
+       "file": "cad/stl/capstan_dog_knees_back/print_split/carriage_lid_m_R.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        73.0,
+        103.0
+       ],
+       "size_on_bed_mm": [
+        122.1,
+        162.1
+       ],
+       "own_settings": {}
+      },
+      {
+       "part": "skin 4",
+       "file": "cad/stl/capstan_dog_knees_back/print_frame/outer_skin_4_R.stl",
+       "quarter_turns": 2,
+       "centre_on_bed_mm": [
+        173.8,
+        163.8
+       ],
+       "size_on_bed_mm": [
+        67.7,
+        67.6
+       ],
+       "own_settings": {}
+      },
+      {
+       "part": "skin 5",
+       "file": "cad/stl/capstan_dog_knees_back/print_frame/outer_skin_5_R.stl",
+       "quarter_turns": 1,
+       "centre_on_bed_mm": [
+        174.2,
+        53.2
+       ],
+       "size_on_bed_mm": [
+        62.4,
+        62.4
+       ],
+       "own_settings": {}
+      }
+     ]
+    },
+    {
+     "plate": 7,
+     "name": "front right leg 2 of 4",
+     "tallest_mm": 28.2,
+     "solid_volume_cm3": 25.3,
+     "parts": [
+      {
+       "part": "lid, socket half",
+       "file": "cad/stl/capstan_dog_knees_back/print_split/carriage_lid_f_R.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        74.0,
+        105.0
+       ],
+       "size_on_bed_mm": [
+        122.1,
+        154.1
+       ],
+       "own_settings": {}
+      },
+      {
+       "part": "skin 3",
+       "file": "cad/stl/capstan_dog_knees_back/print_frame/outer_skin_3_R.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        173.8,
+        158.8
+       ],
+       "size_on_bed_mm": [
+        67.6,
+        67.7
+       ],
+       "own_settings": {}
+      }
+     ]
+    },
+    {
+     "plate": 8,
+     "name": "front right leg 3 of 4",
+     "tallest_mm": 2.0,
+     "solid_volume_cm3": 29.5,
+     "parts": [
+      {
+       "part": "skin 1, socket half",
+       "file": "cad/stl/capstan_dog_knees_back/print_split/carriage_outer_skin_f_R.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        110.3,
+        109.7
+       ],
+       "size_on_bed_mm": [
+        184.7,
+        185.4
+       ],
+       "own_settings": {}
+      }
+     ]
+    },
+    {
+     "plate": 9,
+     "name": "front right leg 4 of 4",
+     "tallest_mm": 2.0,
+     "solid_volume_cm3": 29.7,
+     "parts": [
+      {
+       "part": "skin 2",
+       "file": "cad/stl/capstan_dog_knees_back/print_frame/outer_skin_2_R.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        77.6,
+        90.6
+       ],
+       "size_on_bed_mm": [
+        131.2,
+        131.2
+       ],
+       "own_settings": {}
+      },
+      {
+       "part": "skin 1, key half",
+       "file": "cad/stl/capstan_dog_knees_back/print_split/carriage_outer_skin_m_R.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        137.7,
+        125.5
+       ],
+       "size_on_bed_mm": [
+        139.5,
+        139.0
+       ],
+       "own_settings": {}
+      }
+     ]
+    },
+    {
+     "plate": 10,
+     "name": "back left leg 1 of 5",
+     "tallest_mm": 28.2,
+     "solid_volume_cm3": 26.8,
+     "parts": [
+      {
+       "part": "lid, key half",
+       "file": "cad/stl/capstan_dog_knees_back/print_split/carriage_lid_m_L.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        74.0,
+        105.0
+       ],
+       "size_on_bed_mm": [
+        122.1,
+        162.1
+       ],
+       "own_settings": {}
+      },
+      {
+       "part": "skin 4",
+       "file": "cad/stl/capstan_dog_knees_back/print_frame/outer_skin_4_L.stl",
+       "quarter_turns": 3,
+       "centre_on_bed_mm": [
+        173.8,
+        162.8
+       ],
+       "size_on_bed_mm": [
+        67.6,
+        67.7
+       ],
+       "own_settings": {}
+      },
+      {
+       "part": "skin 5",
+       "file": "cad/stl/capstan_dog_knees_back/print_frame/outer_skin_5_L.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        175.2,
+        55.2
+       ],
+       "size_on_bed_mm": [
+        62.3,
+        62.4
+       ],
+       "own_settings": {}
+      }
+     ]
+    },
+    {
+     "plate": 11,
+     "name": "back left leg 2 of 5",
+     "tallest_mm": 28.2,
+     "solid_volume_cm3": 25.3,
+     "parts": [
+      {
+       "part": "lid, socket half",
+       "file": "cad/stl/capstan_dog_knees_back/print_split/carriage_lid_f_L.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        73.0,
+        103.0
+       ],
+       "size_on_bed_mm": [
+        122.1,
+        154.1
+       ],
+       "own_settings": {}
+      },
+      {
+       "part": "skin 3",
+       "file": "cad/stl/capstan_dog_knees_back/print_frame/outer_skin_3_L.stl",
+       "quarter_turns": 1,
+       "centre_on_bed_mm": [
+        173.8,
+        159.8
+       ],
+       "size_on_bed_mm": [
+        67.7,
+        67.6
+       ],
+       "own_settings": {}
+      }
+     ]
+    },
+    {
+     "plate": 12,
+     "name": "back left leg 3 of 5",
+     "tallest_mm": 2.0,
+     "solid_volume_cm3": 29.5,
+     "parts": [
+      {
+       "part": "skin 1, socket half",
+       "file": "cad/stl/capstan_dog_knees_back/print_split/carriage_outer_skin_f_L.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        110.4,
+        109.7
+       ],
+       "size_on_bed_mm": [
+        184.7,
+        185.4
+       ],
+       "own_settings": {}
+      }
+     ]
+    },
+    {
+     "plate": 13,
+     "name": "back left leg 4 of 5",
+     "tallest_mm": 2.0,
+     "solid_volume_cm3": 15.2,
+     "parts": [
+      {
+       "part": "skin 2",
+       "file": "cad/stl/capstan_dog_knees_back/print_frame/outer_skin_2_L.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        109.6,
+        109.6
+       ],
+       "size_on_bed_mm": [
+        131.2,
+        131.2
+       ],
+       "own_settings": {}
+      }
+     ]
+    },
+    {
+     "plate": 14,
+     "name": "back left leg 5 of 5",
+     "tallest_mm": 2.0,
+     "solid_volume_cm3": 14.5,
+     "parts": [
+      {
+       "part": "skin 1, key half",
+       "file": "cad/stl/capstan_dog_knees_back/print_split/carriage_outer_skin_m_L.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        109.7,
+        110.5
+       ],
+       "size_on_bed_mm": [
+        139.4,
+        139.0
+       ],
+       "own_settings": {}
+      }
+     ]
+    },
+    {
+     "plate": 15,
+     "name": "back right leg 1 of 4",
+     "tallest_mm": 28.2,
+     "solid_volume_cm3": 26.8,
+     "parts": [
+      {
+       "part": "lid, key half",
+       "file": "cad/stl/capstan_dog_knees_back/print_split/carriage_lid_m_R.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        73.0,
+        103.0
+       ],
+       "size_on_bed_mm": [
+        122.1,
+        162.1
+       ],
+       "own_settings": {}
+      },
+      {
+       "part": "skin 4",
+       "file": "cad/stl/capstan_dog_knees_back/print_frame/outer_skin_4_R.stl",
+       "quarter_turns": 2,
+       "centre_on_bed_mm": [
+        173.8,
+        163.8
+       ],
+       "size_on_bed_mm": [
+        67.7,
+        67.6
+       ],
+       "own_settings": {}
+      },
+      {
+       "part": "skin 5",
+       "file": "cad/stl/capstan_dog_knees_back/print_frame/outer_skin_5_R.stl",
+       "quarter_turns": 1,
+       "centre_on_bed_mm": [
+        174.2,
+        53.2
+       ],
+       "size_on_bed_mm": [
+        62.4,
+        62.4
+       ],
+       "own_settings": {}
+      }
+     ]
+    },
+    {
+     "plate": 16,
+     "name": "back right leg 2 of 4",
+     "tallest_mm": 28.2,
+     "solid_volume_cm3": 25.3,
+     "parts": [
+      {
+       "part": "lid, socket half",
+       "file": "cad/stl/capstan_dog_knees_back/print_split/carriage_lid_f_R.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        74.0,
+        105.0
+       ],
+       "size_on_bed_mm": [
+        122.1,
+        154.1
+       ],
+       "own_settings": {}
+      },
+      {
+       "part": "skin 3",
+       "file": "cad/stl/capstan_dog_knees_back/print_frame/outer_skin_3_R.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        173.8,
+        158.8
+       ],
+       "size_on_bed_mm": [
+        67.6,
+        67.7
+       ],
+       "own_settings": {}
+      }
+     ]
+    },
+    {
+     "plate": 17,
+     "name": "back right leg 3 of 4",
+     "tallest_mm": 2.0,
+     "solid_volume_cm3": 29.5,
+     "parts": [
+      {
+       "part": "skin 1, socket half",
+       "file": "cad/stl/capstan_dog_knees_back/print_split/carriage_outer_skin_f_R.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        110.3,
+        109.7
+       ],
+       "size_on_bed_mm": [
+        184.7,
+        185.4
+       ],
+       "own_settings": {}
+      }
+     ]
+    },
+    {
+     "plate": 18,
+     "name": "back right leg 4 of 4",
+     "tallest_mm": 2.0,
+     "solid_volume_cm3": 29.7,
+     "parts": [
+      {
+       "part": "skin 2",
+       "file": "cad/stl/capstan_dog_knees_back/print_frame/outer_skin_2_R.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        77.6,
+        90.6
+       ],
+       "size_on_bed_mm": [
+        131.2,
+        131.2
+       ],
+       "own_settings": {}
+      },
+      {
+       "part": "skin 1, key half",
+       "file": "cad/stl/capstan_dog_knees_back/print_split/carriage_outer_skin_m_R.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        137.7,
+        125.5
+       ],
+       "size_on_bed_mm": [
+        139.5,
+        139.0
+       ],
+       "own_settings": {}
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "file": "08_body_structure.3mf",
+   "picture": "08_body_structure.png",
+   "what": "The body's frame: core walls and braces, spine, nose and rump plates, deck, arm plinth, visor, tail",
+   "colour": "#2B2E33",
+   "state": "for planning: the body's screws are not designed, so these parts have no screw holes",
+   "settings_changed_from_the_preset": {
+    "skirt_loops": "0",
+    "brim_type": "no_brim",
+    "enable_support": "1",
+    "support_type": "tree(auto)",
+    "wall_loops": "4",
+    "sparse_infill_density": "40%"
+   },
+   "plates": 12,
+   "parts": 18,
+   "megabytes": 0.23,
+   "plate_list": [
+    {
+     "plate": 1,
+     "name": "body frame 1 of 12",
+     "tallest_mm": 32.0,
+     "solid_volume_cm3": 139.1,
+     "parts": [
+      {
+       "part": "nose plate",
+       "file": "cad/stl/capstan_dog_knees_back/print_as_drawn/nose_plate.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        110.4,
+        110.4
+       ],
+       "size_on_bed_mm": [
+        196.9,
+        196.9
+       ],
+       "own_settings": {
+        "tree_support_branch_diameter_angle": "0",
+        "tree_support_brim_width": "0",
+        "tree_support_auto_brim": "0"
+       }
+      },
+      {
+       "part": "tail",
+       "file": "cad/stl/capstan_dog_knees_back/print_as_drawn/tail.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        39.5,
+        39.4
+       ],
+       "size_on_bed_mm": [
+        47.0,
+        46.8
+       ],
+       "own_settings": {}
+      },
+      {
+       "part": "visor",
+       "file": "cad/stl/capstan_dog_knees_back/print_as_drawn/visor.stl",
+       "quarter_turns": 1,
+       "centre_on_bed_mm": [
+        64.1,
+        64.1
+       ],
+       "size_on_bed_mm": [
+        96.1,
+        96.1
+       ],
+       "own_settings": {}
+      }
+     ]
+    },
+    {
+     "plate": 2,
+     "name": "body frame 2 of 12",
+     "tallest_mm": 7.0,
+     "solid_volume_cm3": 117.1,
+     "parts": [
+      {
+       "part": "rump plate",
+       "file": "cad/stl/capstan_dog_knees_back/print_as_drawn/rump_plate.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        110.4,
+        110.4
+       ],
+       "size_on_bed_mm": [
+        196.9,
+        196.9
+       ],
+       "own_settings": {
+        "tree_support_branch_diameter_angle": "0",
+        "tree_support_brim_width": "0",
+        "tree_support_auto_brim": "0"
+       }
+      }
+     ]
+    },
+    {
+     "plate": 3,
+     "name": "body frame 3 of 12",
+     "tallest_mm": 163.5,
+     "solid_volume_cm3": 325.6,
+     "parts": [
+      {
+       "part": "deck",
+       "file": "cad/stl/capstan_dog_knees_back/print_as_drawn/deck.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        79.0,
+        79.0
+       ],
+       "size_on_bed_mm": [
+        120.1,
+        120.1
+       ],
+       "own_settings": {}
+      },
+      {
+       "part": "spine front, key half",
+       "file": "cad/stl/capstan_dog_knees_back/print_split/spine_front_m.stl",
+       "quarter_turns": 1,
+       "centre_on_bed_mm": [
+        178.0,
+        68.0
+       ],
+       "size_on_bed_mm": [
+        44.1,
+        98.1
+       ],
+       "own_settings": {
+        "brim_type": "outer_only",
+        "brim_width": "5"
+       }
+      },
+      {
+       "part": "spine front, socket half",
+       "file": "cad/stl/capstan_dog_knees_back/print_split/spine_front_f.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        68.0,
+        178.0
+       ],
+       "size_on_bed_mm": [
+        98.1,
+        44.1
+       ],
+       "own_settings": {
+        "brim_type": "outer_only",
+        "brim_width": "5"
+       }
+      }
+     ]
+    },
+    {
+     "plate": 4,
+     "name": "body frame 4 of 12",
+     "tallest_mm": 163.5,
+     "solid_volume_cm3": 321.4,
+     "parts": [
+      {
+       "part": "core wall, socket half (1 of 2)",
+       "file": "cad/stl/capstan_dog_knees_back/print_split/core_wall_f.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        67.5,
+        92.0
+       ],
+       "size_on_bed_mm": [
+        111.1,
+        152.1
+       ],
+       "own_settings": {}
+      },
+      {
+       "part": "spine rear, key half",
+       "file": "cad/stl/capstan_dog_knees_back/print_split/spine_rear_m.stl",
+       "quarter_turns": 1,
+       "centre_on_bed_mm": [
+        162.0,
+        65.0
+       ],
+       "size_on_bed_mm": [
+        44.1,
+        98.1
+       ],
+       "own_settings": {
+        "brim_type": "outer_only",
+        "brim_width": "5"
+       }
+      },
+      {
+       "part": "spine rear, socket half",
+       "file": "cad/stl/capstan_dog_knees_back/print_split/spine_rear_f.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        158.0,
+        182.0
+       ],
+       "size_on_bed_mm": [
+        98.1,
+        44.1
+       ],
+       "own_settings": {
+        "brim_type": "outer_only",
+        "brim_width": "5"
+       }
+      }
+     ]
+    },
+    {
+     "plate": 5,
+     "name": "body frame 5 of 12",
+     "tallest_mm": 7.0,
+     "solid_volume_cm3": 67.8,
+     "parts": [
+      {
+       "part": "core wall, socket half (2 of 2)",
+       "file": "cad/stl/capstan_dog_knees_back/print_split/core_wall_f.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        109.5,
+        110.0
+       ],
+       "size_on_bed_mm": [
+        111.1,
+        152.1
+       ],
+       "own_settings": {}
+      }
+     ]
+    },
+    {
+     "plate": 6,
+     "name": "body frame 6 of 12",
+     "tallest_mm": 7.0,
+     "solid_volume_cm3": 67.2,
+     "parts": [
+      {
+       "part": "core brace, socket half (1 of 2)",
+       "file": "cad/stl/capstan_dog_knees_back/print_split/core_brace_f.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        109.5,
+        110.0
+       ],
+       "size_on_bed_mm": [
+        111.1,
+        152.1
+       ],
+       "own_settings": {}
+      }
+     ]
+    },
+    {
+     "plate": 7,
+     "name": "body frame 7 of 12",
+     "tallest_mm": 7.0,
+     "solid_volume_cm3": 67.2,
+     "parts": [
+      {
+       "part": "core brace, socket half (2 of 2)",
+       "file": "cad/stl/capstan_dog_knees_back/print_split/core_brace_f.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        109.5,
+        110.0
+       ],
+       "size_on_bed_mm": [
+        111.1,
+        152.1
+       ],
+       "own_settings": {}
+      }
+     ]
+    },
+    {
+     "plate": 8,
+     "name": "body frame 8 of 12",
+     "tallest_mm": 7.0,
+     "solid_volume_cm3": 51.8,
+     "parts": [
+      {
+       "part": "core wall, key half (1 of 2)",
+       "file": "cad/stl/capstan_dog_knees_back/print_split/core_wall_m.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        109.5,
+        109.7
+       ],
+       "size_on_bed_mm": [
+        111.1,
+        111.4
+       ],
+       "own_settings": {}
+      }
+     ]
+    },
+    {
+     "plate": 9,
+     "name": "body frame 9 of 12",
+     "tallest_mm": 7.0,
+     "solid_volume_cm3": 51.8,
+     "parts": [
+      {
+       "part": "core wall, key half (2 of 2)",
+       "file": "cad/stl/capstan_dog_knees_back/print_split/core_wall_m.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        109.5,
+        109.7
+       ],
+       "size_on_bed_mm": [
+        111.1,
+        111.4
+       ],
+       "own_settings": {}
+      }
+     ]
+    },
+    {
+     "plate": 10,
+     "name": "body frame 10 of 12",
+     "tallest_mm": 7.0,
+     "solid_volume_cm3": 51.3,
+     "parts": [
+      {
+       "part": "core brace, key half (1 of 2)",
+       "file": "cad/stl/capstan_dog_knees_back/print_split/core_brace_m.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        109.5,
+        109.7
+       ],
+       "size_on_bed_mm": [
+        111.1,
+        111.4
+       ],
+       "own_settings": {}
+      }
+     ]
+    },
+    {
+     "plate": 11,
+     "name": "body frame 11 of 12",
+     "tallest_mm": 7.0,
+     "solid_volume_cm3": 51.3,
+     "parts": [
+      {
+       "part": "core brace, key half (2 of 2)",
+       "file": "cad/stl/capstan_dog_knees_back/print_split/core_brace_m.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        109.5,
+        109.7
+       ],
+       "size_on_bed_mm": [
+        111.1,
+        111.4
+       ],
+       "own_settings": {}
+      }
+     ]
+    },
+    {
+     "plate": 12,
+     "name": "body frame 12 of 12",
+     "tallest_mm": 24.0,
+     "solid_volume_cm3": 77.6,
+     "parts": [
+      {
+       "part": "arm plinth",
+       "file": "cad/stl/capstan_dog_knees_back/print_as_drawn/arm_plinth.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        110.0,
+        110.1
+       ],
+       "size_on_bed_mm": [
+        84.1,
+        86.3
+       ],
+       "own_settings": {}
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "file": "09_body_shells.3mf",
+   "picture": "09_body_shells.png",
+   "what": "The body's shells: back shells, core skin, head, rump, battery tray",
+   "colour": "#E3C28F",
+   "state": "for planning: the body's screws are not designed, so these parts have no screw holes",
+   "settings_changed_from_the_preset": {
+    "skirt_loops": "0",
+    "brim_type": "no_brim",
+    "enable_support": "1",
+    "support_type": "tree(auto)",
+    "wall_loops": "3",
+    "sparse_infill_density": "15%"
+   },
+   "plates": 11,
+   "parts": 11,
+   "megabytes": 0.25,
+   "plate_list": [
+    {
+     "plate": 1,
+     "name": "body shells 1 of 11",
+     "tallest_mm": 32.0,
+     "solid_volume_cm3": 47.0,
+     "parts": [
+      {
+       "part": "back front, key half",
+       "file": "cad/stl/capstan_dog_knees_back/print_split/back_front_m.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        110.0,
+        109.8
+       ],
+       "size_on_bed_mm": [
+        148.1,
+        163.6
+       ],
+       "own_settings": {}
+      }
+     ]
+    },
+    {
+     "plate": 2,
+     "name": "body shells 2 of 11",
+     "tallest_mm": 32.0,
+     "solid_volume_cm3": 47.0,
+     "parts": [
+      {
+       "part": "back rear, key half",
+       "file": "cad/stl/capstan_dog_knees_back/print_split/back_rear_m.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        110.0,
+        109.8
+       ],
+       "size_on_bed_mm": [
+        148.1,
+        163.6
+       ],
+       "own_settings": {}
+      }
+     ]
+    },
+    {
+     "plate": 3,
+     "name": "body shells 3 of 11",
+     "tallest_mm": 31.9,
+     "solid_volume_cm3": 44.9,
+     "parts": [
+      {
+       "part": "back rear, socket half",
+       "file": "cad/stl/capstan_dog_knees_back/print_split/back_rear_f.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        110.0,
+        109.8
+       ],
+       "size_on_bed_mm": [
+        148.1,
+        155.6
+       ],
+       "own_settings": {}
+      }
+     ]
+    },
+    {
+     "plate": 4,
+     "name": "body shells 4 of 11",
+     "tallest_mm": 111.0,
+     "solid_volume_cm3": 48.6,
+     "parts": [
+      {
+       "part": "core skin, quarter mm",
+       "file": "cad/stl/capstan_dog_knees_back/print_split/core_skin_mm.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        109.5,
+        110.4
+       ],
+       "size_on_bed_mm": [
+        151.1,
+        116.8
+       ],
+       "own_settings": {}
+      }
+     ]
+    },
+    {
+     "plate": 5,
+     "name": "body shells 5 of 11",
+     "tallest_mm": 31.9,
+     "solid_volume_cm3": 31.4,
+     "parts": [
+      {
+       "part": "back front, socket half",
+       "file": "cad/stl/capstan_dog_knees_back/print_split/back_front_f.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        110.0,
+        109.8
+       ],
+       "size_on_bed_mm": [
+        148.1,
+        155.6
+       ],
+       "own_settings": {}
+      }
+     ]
+    },
+    {
+     "plate": 6,
+     "name": "body shells 6 of 11",
+     "tallest_mm": 111.0,
+     "solid_volume_cm3": 47.3,
+     "parts": [
+      {
+       "part": "core skin, quarter fm",
+       "file": "cad/stl/capstan_dog_knees_back/print_split/core_skin_fm.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        109.5,
+        110.4
+       ],
+       "size_on_bed_mm": [
+        143.1,
+        116.8
+       ],
+       "own_settings": {}
+      }
+     ]
+    },
+    {
+     "plate": 7,
+     "name": "body shells 7 of 11",
+     "tallest_mm": 111.0,
+     "solid_volume_cm3": 45.5,
+     "parts": [
+      {
+       "part": "core skin, quarter mf",
+       "file": "cad/stl/capstan_dog_knees_back/print_split/core_skin_mf.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        109.5,
+        110.4
+       ],
+       "size_on_bed_mm": [
+        151.1,
+        108.8
+       ],
+       "own_settings": {}
+      }
+     ]
+    },
+    {
+     "plate": 8,
+     "name": "body shells 8 of 11",
+     "tallest_mm": 50.0,
+     "solid_volume_cm3": 81.7,
+     "parts": [
+      {
+       "part": "battery tray",
+       "file": "cad/stl/capstan_dog_knees_back/print_as_drawn/battery_tray.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        110.2,
+        110.2
+       ],
+       "size_on_bed_mm": [
+        192.4,
+        192.4
+       ],
+       "own_settings": {}
+      }
+     ]
+    },
+    {
+     "plate": 9,
+     "name": "body shells 9 of 11",
+     "tallest_mm": 111.0,
+     "solid_volume_cm3": 44.2,
+     "parts": [
+      {
+       "part": "core skin, quarter ff",
+       "file": "cad/stl/capstan_dog_knees_back/print_split/core_skin_ff.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        109.5,
+        110.4
+       ],
+       "size_on_bed_mm": [
+        143.1,
+        108.8
+       ],
+       "own_settings": {}
+      }
+     ]
+    },
+    {
+     "plate": 10,
+     "name": "body shells 10 of 11",
+     "tallest_mm": 94.0,
+     "solid_volume_cm3": 70.8,
+     "parts": [
+      {
+       "part": "head",
+       "file": "cad/stl/capstan_dog_knees_back/print_as_drawn/head.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        110.0,
+        109.8
+       ],
+       "size_on_bed_mm": [
+        120.0,
+        113.6
+       ],
+       "own_settings": {}
+      }
+     ]
+    },
+    {
+     "plate": 11,
+     "name": "body shells 11 of 11",
+     "tallest_mm": 26.0,
+     "solid_volume_cm3": 23.0,
+     "parts": [
+      {
+       "part": "rump",
+       "file": "cad/stl/capstan_dog_knees_back/print_as_drawn/rump.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        110.0,
+        110.0
+       ],
+       "size_on_bed_mm": [
+        76.1,
+        92.1
+       ],
+       "own_settings": {}
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "file": "10_red_parts.3mf",
+   "picture": "10_red_parts.png",
+   "what": "The red parts: collar and the twelve board covers",
+   "colour": "#C8102E",
+   "state": "for planning: the covers wait on a driver board in the hand and have no fixings yet",
+   "settings_changed_from_the_preset": {
+    "skirt_loops": "0",
+    "brim_type": "no_brim",
+    "enable_support": "1",
+    "support_type": "tree(auto)",
+    "wall_loops": "3",
+    "sparse_infill_density": "15%"
+   },
+   "plates": 4,
+   "parts": 13,
+   "megabytes": 0.02,
+   "plate_list": [
+    {
+     "plate": 1,
+     "name": "red parts 1 of 4",
+     "tallest_mm": 30.0,
+     "solid_volume_cm3": 91.2,
+     "parts": [
+      {
+       "part": "hip board cover, front left",
+       "file": "cad/stl/capstan_dog_knees_back/print_as_drawn/cover_hip_front_left.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        72.5,
+        70.0
+       ],
+       "size_on_bed_mm": [
+        63.1,
+        68.1
+       ],
+       "own_settings": {}
+      },
+      {
+       "part": "knee board cover, front left",
+       "file": "cad/stl/capstan_dog_knees_back/print_as_drawn/cover_knee_front_left.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        147.5,
+        70.0
+       ],
+       "size_on_bed_mm": [
+        63.1,
+        68.1
+       ],
+       "own_settings": {}
+      },
+      {
+       "part": "hip board cover, front right",
+       "file": "cad/stl/capstan_dog_knees_back/print_as_drawn/cover_hip_front_right.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        72.5,
+        150.0
+       ],
+       "size_on_bed_mm": [
+        63.1,
+        68.1
+       ],
+       "own_settings": {}
+      },
+      {
+       "part": "knee board cover, front right",
+       "file": "cad/stl/capstan_dog_knees_back/print_as_drawn/cover_knee_front_right.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        147.5,
+        150.0
+       ],
+       "size_on_bed_mm": [
+        63.1,
+        68.1
+       ],
+       "own_settings": {}
+      }
+     ]
+    },
+    {
+     "plate": 2,
+     "name": "red parts 2 of 4",
+     "tallest_mm": 30.0,
+     "solid_volume_cm3": 91.2,
+     "parts": [
+      {
+       "part": "abd board cover, back left",
+       "file": "cad/stl/capstan_dog_knees_back/print_as_drawn/cover_abd_back_left.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        72.5,
+        70.0
+       ],
+       "size_on_bed_mm": [
+        63.1,
+        68.1
+       ],
+       "own_settings": {}
+      },
+      {
+       "part": "hip board cover, back left",
+       "file": "cad/stl/capstan_dog_knees_back/print_as_drawn/cover_hip_back_left.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        147.5,
+        70.0
+       ],
+       "size_on_bed_mm": [
+        63.1,
+        68.1
+       ],
+       "own_settings": {}
+      },
+      {
+       "part": "knee board cover, back left",
+       "file": "cad/stl/capstan_dog_knees_back/print_as_drawn/cover_knee_back_left.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        72.5,
+        150.0
+       ],
+       "size_on_bed_mm": [
+        63.1,
+        68.1
+       ],
+       "own_settings": {}
+      },
+      {
+       "part": "abd board cover, back right",
+       "file": "cad/stl/capstan_dog_knees_back/print_as_drawn/cover_abd_back_right.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        147.5,
+        150.0
+       ],
+       "size_on_bed_mm": [
+        63.1,
+        68.1
+       ],
+       "own_settings": {}
+      }
+     ]
+    },
+    {
+     "plate": 3,
+     "name": "red parts 3 of 4",
+     "tallest_mm": 30.0,
+     "solid_volume_cm3": 91.2,
+     "parts": [
+      {
+       "part": "hip board cover, back right",
+       "file": "cad/stl/capstan_dog_knees_back/print_as_drawn/cover_hip_back_right.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        72.5,
+        70.0
+       ],
+       "size_on_bed_mm": [
+        63.1,
+        68.1
+       ],
+       "own_settings": {}
+      },
+      {
+       "part": "knee board cover, back right",
+       "file": "cad/stl/capstan_dog_knees_back/print_as_drawn/cover_knee_back_right.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        147.5,
+        70.0
+       ],
+       "size_on_bed_mm": [
+        63.1,
+        68.1
+       ],
+       "own_settings": {}
+      },
+      {
+       "part": "abd board cover, front left",
+       "file": "cad/stl/capstan_dog_knees_back/print_as_drawn/cover_abd_front_left.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        72.5,
+        150.0
+       ],
+       "size_on_bed_mm": [
+        63.1,
+        68.1
+       ],
+       "own_settings": {}
+      },
+      {
+       "part": "abd board cover, front right",
+       "file": "cad/stl/capstan_dog_knees_back/print_as_drawn/cover_abd_front_right.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        147.5,
+        150.0
+       ],
+       "size_on_bed_mm": [
+        63.1,
+        68.1
+       ],
+       "own_settings": {}
+      }
+     ]
+    },
+    {
+     "plate": 4,
+     "name": "red parts 4 of 4",
+     "tallest_mm": 10.0,
+     "solid_volume_cm3": 12.1,
+     "parts": [
+      {
+       "part": "collar",
+       "file": "cad/stl/capstan_dog_knees_back/print_as_drawn/collar.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        109.9,
+        110.0
+       ],
+       "size_on_bed_mm": [
+        99.7,
+        126.1
+       ],
+       "own_settings": {}
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "file": "11_arm_so101.3mf",
+   "picture": "11_arm_so101.png",
+   "what": "The SO-101 arm's eleven parts on one plate, each lying as its maker's file has it",
+   "colour": "#2B2E33",
+   "state": "ready to print in one go (the maker's files and settings: 0.2 mm layers, 15 percent infill, supports)",
+   "settings_changed_from_the_preset": {
+    "skirt_loops": "0",
+    "brim_type": "no_brim",
+    "enable_support": "1",
+    "support_type": "tree(auto)",
+    "wall_loops": "2",
+    "sparse_infill_density": "15%"
+   },
+   "plates": 1,
+   "parts": 11,
+   "megabytes": 1.06,
+   "plate_list": [
+    {
+     "plate": 1,
+     "name": "SO-101 arm",
+     "between_parts_mm": 6.0,
+     "from_the_bed_edge_mm": 8.0,
+     "found_on_try": 344,
+     "tallest_mm": 105.4,
+     "solid_volume_cm3": 571.3,
+     "parts": [
+      {
+       "part": "shoulder",
+       "file": "sim/chase/assets/so101_print/Rotation_Pitch_SO101.stl",
+       "quarter_turns": 3,
+       "centre_on_bed_mm": [
+        50.2,
+        38.9
+       ],
+       "size_on_bed_mm": [
+        84.3,
+        59.9
+       ],
+       "own_settings": {
+        "tree_support_branch_diameter_angle": "0",
+        "tree_support_brim_width": "0",
+        "tree_support_auto_brim": "0"
+       }
+      },
+      {
+       "part": "base",
+       "file": "sim/chase/assets/so101_print/Base_SO101.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        141.5,
+        45.0
+       ],
+       "size_on_bed_mm": [
+        111.0,
+        72.1
+       ],
+       "own_settings": {
+        "tree_support_branch_diameter_angle": "0",
+        "tree_support_brim_width": "0",
+        "tree_support_auto_brim": "0"
+       }
+      },
+      {
+       "part": "forearm",
+       "file": "sim/chase/assets/so101_print/Under_arm_SO101.stl",
+       "quarter_turns": 3,
+       "centre_on_bed_mm": [
+        199.0,
+        109.4
+       ],
+       "size_on_bed_mm": [
+        24.1,
+        130.7
+       ],
+       "own_settings": {
+        "tree_support_branch_diameter_angle": "0",
+        "tree_support_brim_width": "0",
+        "tree_support_auto_brim": "0"
+       }
+      },
+      {
+       "part": "gripper body",
+       "file": "sim/chase/assets/so101_print/Wrist_Roll_Follower_SO101.stl",
+       "quarter_turns": 2,
+       "centre_on_bed_mm": [
+        40.7,
+        103.0
+       ],
+       "size_on_bed_mm": [
+        65.3,
+        52.1
+       ],
+       "own_settings": {
+        "tree_support_branch_diameter_angle": "0",
+        "tree_support_brim_width": "0",
+        "tree_support_auto_brim": "0"
+       }
+      },
+      {
+       "part": "upper arm",
+       "file": "sim/chase/assets/so101_print/Upper_arm_SO101.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        79.1,
+        149.3
+       ],
+       "size_on_bed_mm": [
+        142.2,
+        24.6
+       ],
+       "own_settings": {
+        "tree_support_branch_diameter_angle": "0",
+        "tree_support_brim_width": "0",
+        "tree_support_auto_brim": "0"
+       }
+      },
+      {
+       "part": "moving jaw",
+       "file": "sim/chase/assets/so101_print/Moving_Jaw_SO101.stl",
+       "quarter_turns": 2,
+       "centre_on_bed_mm": [
+        168.2,
+        131.0
+       ],
+       "size_on_bed_mm": [
+        22.4,
+        92.1
+       ],
+       "own_settings": {
+        "tree_support_branch_diameter_angle": "0",
+        "tree_support_brim_width": "0",
+        "tree_support_auto_brim": "0"
+       }
+      },
+      {
+       "part": "controller board plate",
+       "file": "sim/chase/assets/so101_print/WaveShare_Mounting_Plate_SO101.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        33.5,
+        190.0
+       ],
+       "size_on_bed_mm": [
+        51.1,
+        42.1
+       ],
+       "own_settings": {
+        "tree_support_branch_diameter_angle": "0",
+        "tree_support_brim_width": "0",
+        "tree_support_auto_brim": "0"
+       }
+      },
+      {
+       "part": "base motor holder",
+       "file": "sim/chase/assets/so101_print/Base_motor_holder_SO101.stl",
+       "quarter_turns": 1,
+       "centre_on_bed_mm": [
+        96.8,
+        100.9
+       ],
+       "size_on_bed_mm": [
+        31.5,
+        47.7
+       ],
+       "own_settings": {
+        "tree_support_branch_diameter_angle": "0",
+        "tree_support_brim_width": "0",
+        "tree_support_auto_brim": "0"
+       }
+      },
+      {
+       "part": "wrist",
+       "file": "sim/chase/assets/so101_print/Wrist_Roll_Pitch_SO101.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        98.2,
+        186.9
+       ],
+       "size_on_bed_mm": [
+        62.4,
+        35.7
+       ],
+       "own_settings": {
+        "tree_support_branch_diameter_angle": "0",
+        "tree_support_brim_width": "0",
+        "tree_support_auto_brim": "0"
+       }
+      },
+      {
+       "part": "motor holder, shoulder",
+       "file": "sim/chase/assets/so101_print/Motor_holder_SO101_Base.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        134.1,
+        108.1
+       ],
+       "size_on_bed_mm": [
+        28.1,
+        38.2
+       ],
+       "own_settings": {
+        "tree_support_branch_diameter_angle": "0",
+        "tree_support_brim_width": "0",
+        "tree_support_auto_brim": "0"
+       }
+      },
+      {
+       "part": "motor holder, wrist",
+       "file": "sim/chase/assets/so101_print/Motor_holder_SO101_Wrist.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        151.1,
+        191.5
+       ],
+       "size_on_bed_mm": [
+        28.1,
+        37.0
+       ],
+       "own_settings": {
+        "tree_support_branch_diameter_angle": "0",
+        "tree_support_brim_width": "0",
+        "tree_support_auto_brim": "0"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "file": "12_test_stand.3mf",
+   "picture": "12_test_stand.png",
+   "what": "The bench test stand for one leg: three brackets that screw to a board",
+   "colour": "#E3C28F",
+   "state": "ready to print; the abduction motor's bolt circle in the wall bracket is not drawn yet",
+   "settings_changed_from_the_preset": {
+    "skirt_loops": "0",
+    "brim_type": "no_brim",
+    "enable_support": "1",
+    "support_type": "tree(auto)",
+    "wall_loops": "4",
+    "sparse_infill_density": "40%"
+   },
+   "plates": 3,
+   "parts": 3,
+   "megabytes": 0.07,
+   "plate_list": [
+    {
+     "plate": 1,
+     "name": "test stand 1 of 3",
+     "tallest_mm": 52.0,
+     "solid_volume_cm3": 186.5,
+     "parts": [
+      {
+       "part": "stand, wall bracket",
+       "file": "cad/stl/capstan_dog_knees_back/test_stand/stand_wall.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        109.5,
+        110.0
+       ],
+       "size_on_bed_mm": [
+        169.1,
+        182.1
+       ],
+       "own_settings": {
+        "enable_support": "0"
+       }
+      }
+     ]
+    },
+    {
+     "plate": 2,
+     "name": "test stand 2 of 3",
+     "tallest_mm": 52.0,
+     "solid_volume_cm3": 185.5,
+     "parts": [
+      {
+       "part": "stand, brace bracket",
+       "file": "cad/stl/capstan_dog_knees_back/test_stand/stand_brace.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        109.5,
+        110.0
+       ],
+       "size_on_bed_mm": [
+        169.1,
+        182.1
+       ],
+       "own_settings": {
+        "enable_support": "0"
+       }
+      }
+     ]
+    },
+    {
+     "plate": 3,
+     "name": "test stand 3 of 3",
+     "tallest_mm": 52.0,
+     "solid_volume_cm3": 164.3,
+     "parts": [
+      {
+       "part": "stand, nose bracket",
+       "file": "cad/stl/capstan_dog_knees_back/test_stand/stand_nose.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        110.0,
+        110.0
+       ],
+       "size_on_bed_mm": [
+        182.1,
+        118.1
+       ],
+       "own_settings": {
+        "enable_support": "0"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "file": "13_thigh_two_piece.3mf",
+   "picture": "13_thigh_two_piece.png",
+   "what": "The thigh as three prints: the thigh, the hub that pushes in and latches, and the cheek at the knee",
+   "colour": "#2B2E33",
+   "state": "ready to print; print plate 1 first (a hub, a cheek and the two test pieces) and try both fits. A robot needs four hubs, and two thighs and two cheeks of each hand",
+   "settings_changed_from_the_preset": {
+    "skirt_loops": "0",
+    "brim_type": "no_brim",
+    "enable_support": "1",
+    "support_type": "tree(auto)",
+    "wall_loops": "4",
+    "sparse_infill_density": "40%"
+   },
+   "plates": 3,
+   "parts": 7,
+   "megabytes": 0.5,
+   "plate_list": [
+    {
+     "plate": 1,
+     "name": "hub, cheek and the two fit pieces, print first",
+     "tallest_mm": 31.1,
+     "solid_volume_cm3": 142.0,
+     "parts": [
+      {
+       "part": "thigh hub",
+       "file": "cad/stl/capstan_dog_knees_back/print_thigh_hub/thigh_hub.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        31.2,
+        110.1
+       ],
+       "size_on_bed_mm": [
+        34.5,
+        112.3
+       ],
+       "own_settings": {
+        "brim_type": "outer_only",
+        "brim_width": "5",
+        "enable_support": "0",
+        "wall_loops": "5"
+       }
+      },
+      {
+       "part": "thigh cheek",
+       "file": "cad/stl/capstan_dog_knees_back/print_thigh_hub/thigh_cheek_L.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        90.9,
+        94.9
+       ],
+       "size_on_bed_mm": [
+        55.9,
+        81.8
+       ],
+       "own_settings": {
+        "enable_support": "0",
+        "wall_loops": "5"
+       }
+      },
+      {
+       "part": "hub fit ring",
+       "file": "cad/stl/capstan_dog_knees_back/print_thigh_hub/thigh_hub_fit_ring.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        141.9,
+        80.0
+       ],
+       "size_on_bed_mm": [
+        51.9,
+        52.1
+       ],
+       "own_settings": {
+        "enable_support": "0",
+        "wall_loops": "5"
+       }
+      },
+      {
+       "part": "cheek fit post",
+       "file": "cad/stl/capstan_dog_knees_back/print_thigh_hub/thigh_cheek_fit_post.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        193.1,
+        76.0
+       ],
+       "size_on_bed_mm": [
+        26.1,
+        44.1
+       ],
+       "own_settings": {
+        "enable_support": "0",
+        "wall_loops": "5"
+       }
+      }
+     ]
+    },
+    {
+     "plate": 2,
+     "name": "thigh, left legs",
+     "tallest_mm": 61.0,
+     "solid_volume_cm3": 201.6,
+     "parts": [
+      {
+       "part": "thigh",
+       "file": "cad/stl/capstan_dog_knees_back/print_thigh_hub/thigh_body_L.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        109.9,
+        110.0
+       ],
+       "size_on_bed_mm": [
+        211.8,
+        212.0
+       ],
+       "own_settings": {
+        "support_type": "normal(auto)",
+        "wall_loops": "5"
+       }
+      }
+     ]
+    },
+    {
+     "plate": 3,
+     "name": "thigh and cheek, right legs",
+     "tallest_mm": 61.0,
+     "solid_volume_cm3": 228.9,
+     "parts": [
+      {
+       "part": "thigh",
+       "file": "cad/stl/capstan_dog_knees_back/print_thigh_hub/thigh_body_R.stl",
+       "quarter_turns": 0,
+       "centre_on_bed_mm": [
+        109.9,
+        110.0
+       ],
+       "size_on_bed_mm": [
+        211.8,
+        212.0
+       ],
+       "own_settings": {
+        "support_type": "normal(auto)",
+        "wall_loops": "5"
+       }
+      },
+      {
+       "part": "thigh cheek",
+       "file": "cad/stl/capstan_dog_knees_back/print_thigh_hub/thigh_cheek_R.stl",
+       "quarter_turns": 3,
+       "centre_on_bed_mm": [
+        128.9,
+        40.9
+       ],
+       "size_on_bed_mm": [
+        81.8,
+        55.9
+       ],
+       "own_settings": {
+        "enable_support": "0",
+        "wall_loops": "5"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "out_of_line": [],
+ "plates_in_all": 83
+}

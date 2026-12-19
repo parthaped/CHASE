@@ -528,6 +528,65 @@ class CapstanTrotRealGEnvCfg(CapstanFlatEnvCfg):
 
 
 @configclass
+class CapstanTrotRealG2EnvCfg(CapstanTrotRealGEnvCfg):
+    """g2, for a run that continues kbr_trotg_1. That walk keeps the clock (1.7 steps a second, 250 mm strides, no
+    command missed in 90 runs on the twin) but lifts its feet 39 to 92 mm, draws 184 W at 0.4 m/s where kbr_trote2_1r
+    draws 144, runs its rear knees at 1.0 of estimated continuous and holds a motor at its limit 9 % of the time.
+    Here the feet are asked for `lift` and every watt costs `per_watt`, as in the E tasks, in place of the heat
+    index; the body's height is free in a band."""
+    lift: float = 0.05
+    per_watt: float = 0.004
+
+    def __post_init__(self):
+        super().__post_init__()
+        _gait(self, lift=self.lift, heat=0.0, scan=False)
+        _efficient(self, self.per_watt)
+
+
+@configclass
+class CapstanTrotRealG3EnvCfg(CapstanTrotRealG2EnvCfg):
+    """g3: g2 at half the price a watt and 60 mm of lift, in case g2 buys its watts back by shuffling."""
+    lift: float = 0.06
+    per_watt: float = 0.002
+
+
+@configclass
+class CapstanRunRealEnvCfg(CapstanTrotRealGEnvCfg):
+    """r1: a run, blind like every task here (nothing measures the ground). The clock walk's task with a faster clock
+    and faster commands, for a run that continues kbr_trotg2_1.
+      speeds     0.3 to `top` m/s forward, less sideways and turning than the walk. The joints turn at 10.8 rad/s
+                 with no load and their torque falls in a line to nothing there, so the top is what training finds,
+                 not what is asked: at 1 m/s on a 2.4 Hz clock a swinging leg needs about 5 rad/s.
+      clock      `hz` stride cycles a second. At 1.8 a foot would travel 0.33 m under the body at 1 m/s and swing
+                 back at 6 to 7 rad/s; at 2.4 it travels 0.21 m.
+      rhythm     each diagonal pair is asked into the air for the `swing` share of the cycle. With half the cycle
+                 there is no time with all four feet down; more than half asks for a moment with none down.
+      lift       60 mm: the swing lasts 0.2 s
+      heat       the walk's price. A run works the knees over their continuous torque, so it is for short stretches;
+                 the twin's figures say for how long."""
+    hz: float = 2.4
+    swing: tuple = (0.0, 0.5)
+    top: float = 1.2
+
+    def __post_init__(self):
+        super().__post_init__()
+        _gait(self, lift=0.06, heat=-0.03, scan=False)
+        self.observations.policy.gait_clock.params = {"hz": self.hz}
+        self.rewards.gait_follow.params.update(hz=self.hz, swing=self.swing)
+        c = self.commands.base_velocity.ranges
+        c.lin_vel_x, c.lin_vel_y, c.ang_vel_z = (0.3, self.top), (-0.1, 0.1), (-0.5, 0.5)
+
+
+@configclass
+class CapstanRunRealFastEnvCfg(CapstanRunRealEnvCfg):
+    """r2: asked for more than the drive is expected to give, to find where it stops: 3 cycles a second, each pair
+    in the air for 0.55 of the cycle (a flying trot), up to 1.6 m/s."""
+    hz: float = 3.0
+    swing: tuple = (0.0, 0.55)
+    top: float = 1.6
+
+
+@configclass
 class CapstanTerrainRealGEnvCfg(CapstanTerrainRealHEnvCfg):
     """t4: the terrain task walked to the clock, feet lifted 120 mm over the ground under them (a blind robot needs
     about 1.3 times a step's height: ANYmal lifted 225 mm for a 168 mm step), half the patches stairs, and a ladder
@@ -840,6 +899,36 @@ class CapstanTrotRealGEnvCfg_PLAY(CapstanTrotRealGEnvCfg):
     def __post_init__(self):
         super().__post_init__()
         _play(self)
+
+
+@configclass
+class CapstanTrotRealG2EnvCfg_PLAY(CapstanTrotRealG2EnvCfg):
+    def __post_init__(self):
+        super().__post_init__()
+        _play(self)
+
+
+@configclass
+class CapstanTrotRealG3EnvCfg_PLAY(CapstanTrotRealG3EnvCfg):
+    def __post_init__(self):
+        super().__post_init__()
+        _play(self)
+
+
+@configclass
+class CapstanRunRealEnvCfg_PLAY(CapstanRunRealEnvCfg):
+    def __post_init__(self):
+        super().__post_init__()
+        _play(self)
+        self.commands.base_velocity.ranges.lin_vel_x = (1.0, 1.0)
+
+
+@configclass
+class CapstanRunRealFastEnvCfg_PLAY(CapstanRunRealFastEnvCfg):
+    def __post_init__(self):
+        super().__post_init__()
+        _play(self)
+        self.commands.base_velocity.ranges.lin_vel_x = (1.0, 1.0)
 
 
 @configclass

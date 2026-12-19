@@ -109,6 +109,9 @@ def _fitted(base, dog):
     tall = (top - 0.005 - skin["step_mm"] / 1000.0) / 2
     CM._col(base, "col_core", CM.BOX, (half_core, skin["half_width_mm"] / 1000.0, tall), (0.0, 0.0, top - 0.005 - tall))
     CM._col(base, "col_deck", CM.BOX, (0.060, 0.060, 0.0025), (0.0, 0.0, top - 0.0025))
+    seat = {k[:-3]: v / 1000.0 for k, v in lay["arm_seat"].items()}   # the plinth the arm stands on, at the front of the back (m)
+    CM._col(base, "col_arm_seat", CM.BOX, ((seat["to"] - seat["from"]) / 2, seat["half"], (seat["top"] - seat["stands_on"]) / 2),
+            ((seat["to"] + seat["from"]) / 2, 0.0, (seat["top"] + seat["stands_on"]) / 2))
     for name, s in (("front", 1), ("rear", -1)):
         mid, half = s * (half_core + end) / 2, (end - half_core) / 2
         CM._col(base, f"col_bay_{name}", CM.BOX, (half, lay["back"]["half"] / 1000.0, (bay["z1"] + 0.016 * 1000 - bay["z0"]) / 2000.0),
@@ -119,7 +122,7 @@ def _fitted(base, dog):
                             ("spine", (end - 0.03, bay["half"] / 1000.0, (bay["z1"] - bay["z0"]) / 2000.0 - 0.004), (0.0, 0.0, (bay["z1"] + bay["z0"]) / 2000.0))):
         g = base.add_geom(name="hull_" + name, type=CM.BOX, size=list(size), pos=list(pos), rgba=[0.5, 0.5, 0.5, 0.3], contype=CM.C_HULL, conaffinity=CM.C_HULL, group=3, mass=0)
         g.solref, g.solimp = CM.GROUND_SOLREF, CM.GROUND_SOLIMP
-    return top
+    return seat["x"], seat["top"]
 
 
 def build_spec(arm=True, pads=True, spring=True):
@@ -147,7 +150,7 @@ def build_spec(arm=True, pads=True, spring=True):
         b = links[leg]["base"]
         lumps.append((b["mass_kg"] * CM.MARGIN, b["com_m"], np.asarray(b["inertia_kgm2"]) * CM.MARGIN))
     CM._set_inertial(base, *CM._combine(lumps))
-    deck_top = _fitted(base, dog)
+    arm_at = _fitted(base, dog)                              # the middle of the arm's base ahead of the body's middle, and the height of its seat
 
     col, hip, knee, foot, crank, rod = (np.array(lay[k]) / 1000.0 for k in ("collar", "hip_from_collar", "knee_from_hip", "foot_from_knee", "crank_from_thigh", "rod_from_crank"))
     for leg in LEGS:
@@ -248,7 +251,7 @@ def build_spec(arm=True, pads=True, spring=True):
         for act in arm_spec.actuators:
             if act.name == "gripper":
                 act.forcerange = [-CM.GRIP_TORQUE, CM.GRIP_TORQUE]
-        frame = base.add_frame(pos=[-CM.ARM_BASE_CENTRE_X, 0.0, deck_top - CM.ARM_BASE_BOTTOM])
+        frame = base.add_frame(pos=[arm_at[0] - CM.ARM_BASE_CENTRE_X, 0.0, arm_at[1] - CM.ARM_BASE_BOTTOM])
         spec.attach(arm_spec, prefix=CM.ARM_PREFIX, frame=frame)
     return spec
 

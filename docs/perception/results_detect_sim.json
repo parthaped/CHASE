@@ -1,0 +1,703 @@
+{
+ "what": "perception/detect_test.py: detectors on rendered views of the fetch scene's bottle (40 mm across, 90 mm tall) from the simulated OAK-D Lite",
+ "computer": "Intel64 Family 6 Model 141 Stepping 1, GenuineIntel, CPU only (PyTorch)",
+ "date": "2026-12-12",
+ "results": [
+  {
+   "detector": "open",
+   "image": "1024x768",
+   "way": "whole",
+   "ms_per_frame": 120,
+   "by_distance": {
+    "0.5": {
+     "views": 3,
+     "found": 3,
+     "false_boxes": 0,
+     "bottle_height_px": 115
+    },
+    "0.75": {
+     "views": 3,
+     "found": 3,
+     "false_boxes": 0,
+     "bottle_height_px": 84
+    },
+    "1.0": {
+     "views": 3,
+     "found": 3,
+     "false_boxes": 0,
+     "bottle_height_px": 65
+    },
+    "1.5": {
+     "views": 3,
+     "found": 3,
+     "false_boxes": 0,
+     "bottle_height_px": 44
+    },
+    "2.0": {
+     "views": 3,
+     "found": 3,
+     "false_boxes": 0,
+     "bottle_height_px": 34
+    },
+    "2.5": {
+     "views": 3,
+     "found": 3,
+     "false_boxes": 0,
+     "bottle_height_px": 27
+    },
+    "3.0": {
+     "views": 3,
+     "found": 1,
+     "false_boxes": 0,
+     "bottle_height_px": 23
+    },
+    "3.5": {
+     "views": 3,
+     "found": 0,
+     "false_boxes": 0,
+     "bottle_height_px": 19
+    }
+   },
+   "found_in_every_view_out_to_m": 2.5,
+   "false_boxes": 0
+  },
+  {
+   "detector": "open",
+   "image": "1024x768",
+   "way": "tiles",
+   "ms_per_frame": 688,
+   "by_distance": {
+    "0.5": {
+     "views": 3,
+     "found": 3,
+     "false_boxes": 0,
+     "bottle_height_px": 115
+    },
+    "0.75": {
+     "views": 3,
+     "found": 3,
+     "false_boxes": 0,
+     "bottle_height_px": 84
+    },
+    "1.0": {
+     "views": 3,
+     "found": 3,
+     "false_boxes": 0,
+     "bottle_height_px": 65
+    },
+    "1.5": {
+     "views": 3,
+     "found": 3,
+     "false_boxes": 0,
+     "bottle_height_px": 44
+    },
+    "2.0": {
+     "views": 3,
+     "found": 3,
+     "false_boxes": 0,
+     "bottle_height_px": 34
+    },
+    "2.5": {
+     "views": 3,
+     "found": 3,
+     "false_boxes": 0,
+     "bottle_height_px": 27
+    },
+    "3.0": {
+     "views": 3,
+     "found": 3,
+     "false_boxes": 0,
+     "bottle_height_px": 23
+    },
+    "3.5": {
+     "views": 3,
+     "found": 3,
+     "false_boxes": 0,
+     "bottle_height_px": 19
+    }
+   },
+   "found_in_every_view_out_to_m": 3.5,
+   "false_boxes": 0
+  },
+  {
+   "detector": "open",
+   "image": "1024x768",
+   "way": "crop",
+   "ms_per_frame": 144,
+   "by_distance": {
+    "0.5": {
+     "views": 3,
+     "found": 3,
+     "false_boxes": 0,
+     "bottle_height_px": 115
+    },
+    "0.75": {
+     "views": 3,
+     "found": 3,
+     "false_boxes": 0,
+     "bottle_height_px": 84
+    },
+    "1.0": {
+     "views": 3,
+     "found": 3,
+     "false_boxes": 0,
+     "bottle_height_px": 65
+    },
+    "1.5": {
+     "views": 3,
+     "found": 3,
+     "false_boxes": 0,
+     "bottle_height_px": 44
+    },
+    "2.0": {
+     "views": 3,
+     "found": 3,
+     "false_boxes": 0,
+     "bottle_height_px": 34
+    },
+    "2.5": {
+     "views": 3,
+     "found": 3,
+     "false_boxes": 0,
+     "bottle_height_px": 27
+    },
+    "3.0": {
+     "views": 3,
+     "found": 3,
+     "false_boxes": 0,
+     "bottle_height_px": 23
+    },
+    "3.5": {
+     "views": 3,
+     "found": 3,
+     "false_boxes": 0,
+     "bottle_height_px": 19
+    }
+   },
+   "found_in_every_view_out_to_m": 3.5,
+   "false_boxes": 0
+  },
+  {
+   "detector": "coco",
+   "image": "1024x768",
+   "way": "whole",
+   "ms_per_frame": 40,
+   "by_distance": {
+    "0.5": {
+     "views": 3,
+     "found": 3,
+     "false_boxes": 0,
+     "bottle_height_px": 115
+    },
+    "0.75": {
+     "views": 3,
+     "found": 0,
+     "false_boxes": 0,
+     "bottle_height_px": 84
+    },
+    "1.0": {
+     "views": 3,
+     "found": 0,
+     "false_boxes": 0,
+     "bottle_height_px": 65
+    },
+    "1.5": {
+     "views": 3,
+     "found": 0,
+     "false_boxes": 0,
+     "bottle_height_px": 44
+    },
+    "2.0": {
+     "views": 3,
+     "found": 0,
+     "false_boxes": 0,
+     "bottle_height_px": 34
+    },
+    "2.5": {
+     "views": 3,
+     "found": 0,
+     "false_boxes": 0,
+     "bottle_height_px": 27
+    },
+    "3.0": {
+     "views": 3,
+     "found": 0,
+     "false_boxes": 0,
+     "bottle_height_px": 23
+    },
+    "3.5": {
+     "views": 3,
+     "found": 0,
+     "false_boxes": 0,
+     "bottle_height_px": 19
+    }
+   },
+   "found_in_every_view_out_to_m": 0.5,
+   "false_boxes": 0
+  },
+  {
+   "detector": "coco",
+   "image": "1024x768",
+   "way": "tiles",
+   "ms_per_frame": 224,
+   "by_distance": {
+    "0.5": {
+     "views": 3,
+     "found": 3,
+     "false_boxes": 0,
+     "bottle_height_px": 115
+    },
+    "0.75": {
+     "views": 3,
+     "found": 3,
+     "false_boxes": 0,
+     "bottle_height_px": 84
+    },
+    "1.0": {
+     "views": 3,
+     "found": 1,
+     "false_boxes": 0,
+     "bottle_height_px": 65
+    },
+    "1.5": {
+     "views": 3,
+     "found": 0,
+     "false_boxes": 0,
+     "bottle_height_px": 44
+    },
+    "2.0": {
+     "views": 3,
+     "found": 0,
+     "false_boxes": 0,
+     "bottle_height_px": 34
+    },
+    "2.5": {
+     "views": 3,
+     "found": 0,
+     "false_boxes": 0,
+     "bottle_height_px": 27
+    },
+    "3.0": {
+     "views": 3,
+     "found": 0,
+     "false_boxes": 0,
+     "bottle_height_px": 23
+    },
+    "3.5": {
+     "views": 3,
+     "found": 0,
+     "false_boxes": 0,
+     "bottle_height_px": 19
+    }
+   },
+   "found_in_every_view_out_to_m": 0.75,
+   "false_boxes": 0
+  },
+  {
+   "detector": "coco",
+   "image": "1024x768",
+   "way": "crop",
+   "ms_per_frame": 49,
+   "by_distance": {
+    "0.5": {
+     "views": 3,
+     "found": 3,
+     "false_boxes": 0,
+     "bottle_height_px": 115
+    },
+    "0.75": {
+     "views": 3,
+     "found": 3,
+     "false_boxes": 0,
+     "bottle_height_px": 84
+    },
+    "1.0": {
+     "views": 3,
+     "found": 2,
+     "false_boxes": 0,
+     "bottle_height_px": 65
+    },
+    "1.5": {
+     "views": 3,
+     "found": 0,
+     "false_boxes": 0,
+     "bottle_height_px": 44
+    },
+    "2.0": {
+     "views": 3,
+     "found": 1,
+     "false_boxes": 0,
+     "bottle_height_px": 34
+    },
+    "2.5": {
+     "views": 3,
+     "found": 0,
+     "false_boxes": 0,
+     "bottle_height_px": 27
+    },
+    "3.0": {
+     "views": 3,
+     "found": 0,
+     "false_boxes": 0,
+     "bottle_height_px": 23
+    },
+    "3.5": {
+     "views": 3,
+     "found": 0,
+     "false_boxes": 0,
+     "bottle_height_px": 19
+    }
+   },
+   "found_in_every_view_out_to_m": 0.75,
+   "false_boxes": 0
+  },
+  {
+   "detector": "open",
+   "image": "2048x1536",
+   "way": "whole",
+   "ms_per_frame": 137,
+   "by_distance": {
+    "0.5": {
+     "views": 3,
+     "found": 3,
+     "false_boxes": 0,
+     "bottle_height_px": 231
+    },
+    "0.75": {
+     "views": 3,
+     "found": 3,
+     "false_boxes": 0,
+     "bottle_height_px": 168
+    },
+    "1.0": {
+     "views": 3,
+     "found": 3,
+     "false_boxes": 0,
+     "bottle_height_px": 130
+    },
+    "1.5": {
+     "views": 3,
+     "found": 3,
+     "false_boxes": 0,
+     "bottle_height_px": 89
+    },
+    "2.0": {
+     "views": 3,
+     "found": 2,
+     "false_boxes": 0,
+     "bottle_height_px": 67
+    },
+    "2.5": {
+     "views": 3,
+     "found": 3,
+     "false_boxes": 0,
+     "bottle_height_px": 53
+    },
+    "3.0": {
+     "views": 3,
+     "found": 2,
+     "false_boxes": 0,
+     "bottle_height_px": 45
+    },
+    "3.5": {
+     "views": 3,
+     "found": 0,
+     "false_boxes": 0,
+     "bottle_height_px": 39
+    }
+   },
+   "found_in_every_view_out_to_m": 1.5,
+   "false_boxes": 0
+  },
+  {
+   "detector": "open",
+   "image": "2048x1536",
+   "way": "tiles",
+   "ms_per_frame": 2023,
+   "by_distance": {
+    "0.5": {
+     "views": 3,
+     "found": 3,
+     "false_boxes": 0,
+     "bottle_height_px": 231
+    },
+    "0.75": {
+     "views": 3,
+     "found": 3,
+     "false_boxes": 0,
+     "bottle_height_px": 168
+    },
+    "1.0": {
+     "views": 3,
+     "found": 3,
+     "false_boxes": 0,
+     "bottle_height_px": 130
+    },
+    "1.5": {
+     "views": 3,
+     "found": 3,
+     "false_boxes": 0,
+     "bottle_height_px": 89
+    },
+    "2.0": {
+     "views": 3,
+     "found": 3,
+     "false_boxes": 0,
+     "bottle_height_px": 67
+    },
+    "2.5": {
+     "views": 3,
+     "found": 3,
+     "false_boxes": 0,
+     "bottle_height_px": 53
+    },
+    "3.0": {
+     "views": 3,
+     "found": 3,
+     "false_boxes": 0,
+     "bottle_height_px": 45
+    },
+    "3.5": {
+     "views": 3,
+     "found": 3,
+     "false_boxes": 0,
+     "bottle_height_px": 39
+    }
+   },
+   "found_in_every_view_out_to_m": 3.5,
+   "false_boxes": 0
+  },
+  {
+   "detector": "open",
+   "image": "2048x1536",
+   "way": "crop",
+   "ms_per_frame": 167,
+   "by_distance": {
+    "0.5": {
+     "views": 3,
+     "found": 3,
+     "false_boxes": 0,
+     "bottle_height_px": 231
+    },
+    "0.75": {
+     "views": 3,
+     "found": 3,
+     "false_boxes": 0,
+     "bottle_height_px": 168
+    },
+    "1.0": {
+     "views": 3,
+     "found": 2,
+     "false_boxes": 0,
+     "bottle_height_px": 130
+    },
+    "1.5": {
+     "views": 3,
+     "found": 3,
+     "false_boxes": 0,
+     "bottle_height_px": 89
+    },
+    "2.0": {
+     "views": 3,
+     "found": 2,
+     "false_boxes": 0,
+     "bottle_height_px": 67
+    },
+    "2.5": {
+     "views": 3,
+     "found": 2,
+     "false_boxes": 0,
+     "bottle_height_px": 53
+    },
+    "3.0": {
+     "views": 3,
+     "found": 3,
+     "false_boxes": 0,
+     "bottle_height_px": 45
+    },
+    "3.5": {
+     "views": 3,
+     "found": 3,
+     "false_boxes": 0,
+     "bottle_height_px": 39
+    }
+   },
+   "found_in_every_view_out_to_m": 0.75,
+   "false_boxes": 0
+  },
+  {
+   "detector": "coco",
+   "image": "2048x1536",
+   "way": "whole",
+   "ms_per_frame": 60,
+   "by_distance": {
+    "0.5": {
+     "views": 3,
+     "found": 3,
+     "false_boxes": 0,
+     "bottle_height_px": 231
+    },
+    "0.75": {
+     "views": 3,
+     "found": 0,
+     "false_boxes": 0,
+     "bottle_height_px": 168
+    },
+    "1.0": {
+     "views": 3,
+     "found": 0,
+     "false_boxes": 0,
+     "bottle_height_px": 130
+    },
+    "1.5": {
+     "views": 3,
+     "found": 0,
+     "false_boxes": 0,
+     "bottle_height_px": 89
+    },
+    "2.0": {
+     "views": 3,
+     "found": 0,
+     "false_boxes": 0,
+     "bottle_height_px": 67
+    },
+    "2.5": {
+     "views": 3,
+     "found": 0,
+     "false_boxes": 0,
+     "bottle_height_px": 53
+    },
+    "3.0": {
+     "views": 3,
+     "found": 0,
+     "false_boxes": 0,
+     "bottle_height_px": 45
+    },
+    "3.5": {
+     "views": 3,
+     "found": 0,
+     "false_boxes": 0,
+     "bottle_height_px": 39
+    }
+   },
+   "found_in_every_view_out_to_m": 0.5,
+   "false_boxes": 0
+  },
+  {
+   "detector": "coco",
+   "image": "2048x1536",
+   "way": "tiles",
+   "ms_per_frame": 665,
+   "by_distance": {
+    "0.5": {
+     "views": 3,
+     "found": 3,
+     "false_boxes": 0,
+     "bottle_height_px": 231
+    },
+    "0.75": {
+     "views": 3,
+     "found": 2,
+     "false_boxes": 0,
+     "bottle_height_px": 168
+    },
+    "1.0": {
+     "views": 3,
+     "found": 3,
+     "false_boxes": 0,
+     "bottle_height_px": 130
+    },
+    "1.5": {
+     "views": 3,
+     "found": 1,
+     "false_boxes": 0,
+     "bottle_height_px": 89
+    },
+    "2.0": {
+     "views": 3,
+     "found": 0,
+     "false_boxes": 0,
+     "bottle_height_px": 67
+    },
+    "2.5": {
+     "views": 3,
+     "found": 0,
+     "false_boxes": 0,
+     "bottle_height_px": 53
+    },
+    "3.0": {
+     "views": 3,
+     "found": 0,
+     "false_boxes": 0,
+     "bottle_height_px": 45
+    },
+    "3.5": {
+     "views": 3,
+     "found": 0,
+     "false_boxes": 0,
+     "bottle_height_px": 39
+    }
+   },
+   "found_in_every_view_out_to_m": 0.5,
+   "false_boxes": 0
+  },
+  {
+   "detector": "coco",
+   "image": "2048x1536",
+   "way": "crop",
+   "ms_per_frame": 46,
+   "by_distance": {
+    "0.5": {
+     "views": 3,
+     "found": 2,
+     "false_boxes": 0,
+     "bottle_height_px": 231
+    },
+    "0.75": {
+     "views": 3,
+     "found": 1,
+     "false_boxes": 0,
+     "bottle_height_px": 168
+    },
+    "1.0": {
+     "views": 3,
+     "found": 3,
+     "false_boxes": 0,
+     "bottle_height_px": 130
+    },
+    "1.5": {
+     "views": 3,
+     "found": 0,
+     "false_boxes": 0,
+     "bottle_height_px": 89
+    },
+    "2.0": {
+     "views": 3,
+     "found": 0,
+     "false_boxes": 0,
+     "bottle_height_px": 67
+    },
+    "2.5": {
+     "views": 3,
+     "found": 0,
+     "false_boxes": 0,
+     "bottle_height_px": 53
+    },
+    "3.0": {
+     "views": 3,
+     "found": 0,
+     "false_boxes": 0,
+     "bottle_height_px": 45
+    },
+    "3.5": {
+     "views": 3,
+     "found": 0,
+     "false_boxes": 0,
+     "bottle_height_px": 39
+    }
+   },
+   "found_in_every_view_out_to_m": null,
+   "false_boxes": 0
+  }
+ ]
+}

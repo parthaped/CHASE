@@ -2,7 +2,7 @@
  "what": "numbers the training actuator needs that a plain tree cannot hold; written by make_capstan_mjcf.py from cad/stl/capstan_dog_knees_back/summary.json",
  "asset": "capstan_dog_knees_back",
  "knees": "back",
- "mass_kg": 17.061,
+ "mass_kg": 17.233,
  "stand_height_m": 0.441,
  "walk_height_m": 0.413,
  "walk_pose_rad": [

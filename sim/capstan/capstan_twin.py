@@ -26,7 +26,7 @@ import capstan_model as KM  # noqa: E402
 CM = KM.CM
 OUT = os.path.join(KM.ROOT, "docs", "chase-dog")
 KP, KD = 150.0, 5.0
-ARM_STOW = np.array([0.0, -1.60, 1.55, 0.60, 0.0, 0.0])
+ARM_STOW = np.array([0.0, -0.664, 0.985, 1.466, 0.0, 0.0])      # folded upright over its seat at the front of the back: 4 mm clear of the body, not past the nose, nothing behind the seat
 W, H = 1280, 860
 BG = [1.0, 1.0, 1.0]
 T_CONT_MOTOR, EFF = 7.5 / 8.0, dict(capstan=0.95, chase=0.90)

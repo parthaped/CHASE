@@ -1,0 +1,72 @@
+{
+ "robot": "capstan dog, fifth draft (21:1 hip and knee), knees all back",
+ "policy": "kbr_terraing_2_policy.pt",
+ "note": "the yard and staircase of sim/capstan/capstan_yard.py on the MuJoCo twin with a non-ideal drive and world; the policy is blind; rigid ground; every drive figure is an estimate; nothing built or measured",
+ "world": {
+  "floor_friction": 0.7,
+  "air": true,
+  "body_mass_scale": 1.0,
+  "latency_ms": 10.0,
+  "dry_friction_Nm": [
+   0.125,
+   0.225,
+   0.225
+  ],
+  "viscous_Nm_s_rad": [
+   0.075,
+   0.15,
+   0.15
+  ],
+  "slack_rad": [
+   0.0075,
+   0.005,
+   0.005
+  ],
+  "zero_error_rad_abs": [
+   0.01,
+   0.01,
+   0.01
+  ],
+  "rope_stiffness_Nm_rad": [
+   3350,
+   5500,
+   5500
+  ],
+  "motor_strength": [
+   0.95,
+   0.95,
+   0.95
+  ],
+  "ripple": 0.03,
+  "no_load_speed_scale": 0.925,
+  "kp_scale": 1.0,
+  "kd_scale": 1.0,
+  "sensor_noise": true,
+  "friction_model": "stick"
+ },
+ "walk": {
+  "route": "ramp",
+  "porch_step_mm": 170,
+  "garden_step_mm": 100,
+  "finished": true,
+  "ended": "finished",
+  "where": "on the porch",
+  "waypoints": "4 of 4",
+  "walked_m": 19.43,
+  "of_m": 19.99,
+  "climbed_to_m": 0.98,
+  "time_s": 57.1,
+  "speed_m_s": 0.34,
+  "largest_tilt_deg": 14.7,
+  "share_of_time_a_motor_is_at_its_limit": 0.2852,
+  "share_of_time_something_other_than_a_foot_touches_the_ground": 0.0,
+  "rms_over_continuous": {
+   "abduction": 0.51,
+   "hip": 0.92,
+   "knee": 1.05
+  },
+  "drawn_from_the_bus_W": 262.5,
+  "cost_of_transport": 4.61
+ },
+ "video": "yard_terraing2_ramp.mp4"
+}

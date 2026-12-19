@@ -237,6 +237,16 @@ def main():
     row("spine box beam, printed", "shear from twist, one foot of a diagonal pair loaded", torque / (2 * enclosed * t) / FILL, PLA_SHEAR, NEED_PEAK,
         f"{torque / 1000:.1f} N.m about the spine", "MPa",
         f"twists {math.degrees(torque * lever * 2 * (b + h - 2 * t) / (4 * enclosed ** 2 * G_PLA * t * FILL)):.2f} deg; the box has to be closed for this: open on top it twists by tens of degrees")
+    # ---- the arm's seat at the front of the back: a printed tub, open underneath, standing on the front beam. The arm's own weight and
+    # servo torque are small beside a knock on the outstretched hand, so that is the case taken.
+    seat = dog["layout"].get("arm_seat")
+    if seat:
+        knock, out = 50.0, 400.0                                        # N on the hand, mm from the seat with the arm stretched level
+        bx, by, tw_ = seat["to_mm"] - seat["from_mm"], 2 * seat["half_mm"], 6.0
+        i_seat = min((by * bx ** 3 - (by - 2 * tw_) * (bx - 2 * tw_) ** 3) / 12.0, (bx * by ** 3 - (bx - 2 * tw_) * (by - 2 * tw_) ** 3) / 12.0)
+        row("arm seat at the front of the back, printed tub", "bending at its foot, a knock on the outstretched hand", knock * out * (max(bx, by) / 2) / i_seat / FILL, PLA_PEAK, NEED_PEAK,
+            f"{knock:.0f} N on the hand {out:.0f} mm out", "MPa",
+            f"its screws to the beam and the arm's own four screws are not drawn; on a 60 mm pattern this knock asks about {knock * out / 60.0 / 2:.0f} N of each of two")
     # ---- what the twin says about the motors themselves
     motors = []
     cont = tw["expected_continuous_torque_Nm"]

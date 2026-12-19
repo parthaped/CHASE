@@ -1,0 +1,1476 @@
+{
+ "what": "perception/sim_trials.py: the simulated dog walking to a bottle from its camera's images",
+ "note": "An earlier batch, kept for comparison: the colour image at twice the working size, and run before the table-corner check was added to sim_fetch.find_edge. Its one room that did not arrive (seed 16, the bottle near a corner of the table, approached from the diagonal) was run again after the check: see seed_16_after_the_corner_check. The batch in results_sim_model_typical.json is the final code.",
+ "seed_16_after_the_corner_check": {
+  "outcome": "stood",
+  "arrived": true,
+  "picked": false,
+  "along_m": 0.0239,
+  "across_m": -0.0045,
+  "heading_deg": 1.36,
+  "touched": [],
+  "time_s": 19.36,
+  "estimate_error_floor_mm": 37.8
+ },
+ "detector": "model",
+ "detector_how": "pretrained open-vocabulary YOLOE-26s on the rendered colour image at 2 x the working size; whole image and tiles until the object is seen (0.3 s late, 5 frames a second), then one 640 pixel tile where it is believed to be",
+ "world": "typical",
+ "arrived_means": {
+  "along_m": 0.05,
+  "across_m": 0.05,
+  "heading_deg": 10.0
+ },
+ "date": "2026-12-12",
+ "request": "bring me my medicine",
+ "summary": {
+  "runs": 24,
+  "arrived": 23,
+  "arrived_share": 0.958,
+  "outcomes": {
+   "stood": 24
+  },
+  "stood": 24,
+  "picked": 6,
+  "touched_something": 1,
+  "of_those_that_stood": {
+   "along_m": {
+    "median": 0.0134,
+    "p90": 0.0396,
+    "worst": 0.4687
+   },
+   "across_m": {
+    "median": 0.015,
+    "p90": 0.0418,
+    "worst": 0.6576
+   },
+   "heading_deg": {
+    "median": 1.52,
+    "p90": 2.623,
+    "worst": 76.42
+   },
+   "estimate_error_floor_mm": {
+    "median": 27.45,
+    "p90": 62.64,
+    "worst": 78.1
+   },
+   "time_s": {
+    "median": 16.08,
+    "p90": 19.518,
+    "worst": 20.9
+   },
+   "object_from_pan_axis_m": {
+    "median": 0.3115,
+    "p90": 0.3361,
+    "worst": 0.345
+   }
+  },
+  "camera": {
+   "frames": 2458,
+   "detections": 916,
+   "wrong_detections": 0,
+   "frames_searched_in_tiles": 657,
+   "detector_passes": 9678,
+   "object_left_view_at_m": {
+    "median": 0.3735,
+    "p90": 0.508,
+    "worst": 0.566
+   }
+  }
+ },
+ "runs": [
+  {
+   "request": "bring me my medicine",
+   "layout": {
+    "table": [
+     1.9307362242206674,
+     0.8727550329792645
+    ],
+    "bottle": [
+     1.8026336847997355,
+     0.7807010108647542
+    ],
+    "start": [
+     1.558457127138287,
+     -1.0330501065636892
+    ],
+    "yaw_deg": 118.0
+   },
+   "command": {
+    "action": "fetch",
+    "thing": "bottle",
+    "why": ""
+   },
+   "seen_after_s": 13.82,
+   "outcome": "stood",
+   "time_s": 18.04,
+   "settled_by_mm": [
+    -1.5,
+    -1.1,
+    -10.1
+   ],
+   "along_m": -0.0078,
+   "across_m": -0.0019,
+   "heading_deg": -0.54,
+   "object_from_pan_axis_m": 0.345,
+   "tilt_max_deg": 3.9,
+   "touched": [],
+   "estimate_error_mm": [
+    -3.5,
+    -3.7,
+    54.4
+   ],
+   "estimate_error_floor_mm": 5.1,
+   "arrived": true,
+   "camera": {
+    "frames": 108,
+    "detections": 22,
+    "edges": 22,
+    "wrong": 0,
+    "lost_at_m": 0.367,
+    "tiled_frames": 63,
+    "detector_passes": 852
+   },
+   "share_of_time_a_motor_is_at_its_limit": 0.0027,
+   "lift_mm": -0.0,
+   "picked": false,
+   "seed": 1,
+   "wall_s": 614.6
+  },
+  {
+   "request": "bring me my medicine",
+   "layout": {
+    "table": [
+     1.2801915490482227,
+     0.5141701288777678
+    ],
+    "bottle": [
+     1.3933128156621637,
+     0.3878467665631717
+    ],
+    "start": [
+     2.294507244356387,
+     -1.7501526674200032
+    ],
+    "yaw_deg": -112.4
+   },
+   "command": {
+    "action": "fetch",
+    "thing": "bottle",
+    "why": ""
+   },
+   "seen_after_s": 9.82,
+   "outcome": "stood",
+   "time_s": 15.62,
+   "settled_by_mm": [
+    -2.0,
+    3.2,
+    -10.1
+   ],
+   "along_m": -0.0051,
+   "across_m": -0.0176,
+   "heading_deg": -1.16,
+   "object_from_pan_axis_m": 0.308,
+   "tilt_max_deg": 4.22,
+   "touched": [],
+   "estimate_error_mm": [
+    -2.5,
+    -15.0,
+    26.1
+   ],
+   "estimate_error_floor_mm": 15.2,
+   "arrived": true,
+   "camera": {
+    "frames": 104,
+    "detections": 30,
+    "edges": 30,
+    "wrong": 0,
+    "lost_at_m": 0.449,
+    "tiled_frames": 43,
+    "detector_passes": 608
+   },
+   "share_of_time_a_motor_is_at_its_limit": 0.0065,
+   "lift_mm": 0.0,
+   "picked": false,
+   "seed": 2,
+   "wall_s": 439.2
+  },
+  {
+   "request": "bring me my medicine",
+   "layout": {
+    "table": [
+     0.8226878345734233,
+     0.48024577862785484
+    ],
+    "bottle": [
+     0.9311466420477261,
+     0.37353226007042956
+    ],
+    "start": [
+     0.7611264509810048,
+     -1.0765531564000488
+    ],
+    "yaw_deg": -7.5
+   },
+   "command": {
+    "action": "fetch",
+    "thing": "bottle",
+    "why": ""
+   },
+   "seen_after_s": 4.62,
+   "outcome": "stood",
+   "time_s": 7.92,
+   "settled_by_mm": [
+    -2.3,
+    3.2,
+    -9.2
+   ],
+   "along_m": -0.0028,
+   "across_m": -0.0191,
+   "heading_deg": 2.13,
+   "object_from_pan_axis_m": 0.326,
+   "tilt_max_deg": 3.64,
+   "touched": [],
+   "estimate_error_mm": [
+    0.5,
+    -8.1,
+    44.2
+   ],
+   "estimate_error_floor_mm": 8.1,
+   "arrived": true,
+   "camera": {
+    "frames": 53,
+    "detections": 21,
+    "edges": 20,
+    "wrong": 0,
+    "lost_at_m": 0.347,
+    "tiled_frames": 17,
+    "detector_passes": 245
+   },
+   "share_of_time_a_motor_is_at_its_limit": 0.003,
+   "lift_mm": 79.8,
+   "picked": true,
+   "seed": 3,
+   "wall_s": 165.2
+  },
+  {
+   "request": "bring me my medicine",
+   "layout": {
+    "table": [
+     3.051945874488156,
+     0.6312301540478988
+    ],
+    "bottle": [
+     3.2233936085429296,
+     0.504463595003723
+    ],
+    "start": [
+     2.724457253285956,
+     -1.7740538372455061
+    ],
+    "yaw_deg": 108.7
+   },
+   "command": {
+    "action": "fetch",
+    "thing": "bottle",
+    "why": ""
+   },
+   "seen_after_s": 13.82,
+   "outcome": "stood",
+   "time_s": 19.26,
+   "settled_by_mm": [
+    0.5,
+    -1.5,
+    -11.5
+   ],
+   "along_m": -0.013,
+   "across_m": 0.003,
+   "heading_deg": 0.52,
+   "object_from_pan_axis_m": 0.315,
+   "tilt_max_deg": 4.35,
+   "touched": [],
+   "estimate_error_mm": [
+    -10.7,
+    -8.7,
+    44.2
+   ],
+   "estimate_error_floor_mm": 13.8,
+   "arrived": true,
+   "camera": {
+    "frames": 120,
+    "detections": 36,
+    "edges": 35,
+    "wrong": 0,
+    "lost_at_m": 0.406,
+    "tiled_frames": 63,
+    "detector_passes": 863
+   },
+   "share_of_time_a_motor_is_at_its_limit": 0.0049,
+   "lift_mm": 79.5,
+   "picked": true,
+   "seed": 4,
+   "wall_s": 627.9
+  },
+  {
+   "request": "bring me my medicine",
+   "layout": {
+    "table": [
+     2.6930076017379885,
+     0.7943674343550715
+    ],
+    "bottle": [
+     2.6985248037131595,
+     0.6757994895585973
+    ],
+    "start": [
+     2.4171867684867623,
+     -0.6871488730610131
+    ],
+    "yaw_deg": -32.9
+   },
+   "command": {
+    "action": "fetch",
+    "thing": "bottle",
+    "why": ""
+   },
+   "seen_after_s": 5.62,
+   "outcome": "stood",
+   "time_s": 8.88,
+   "settled_by_mm": [
+    0.0,
+    2.1,
+    -10.0
+   ],
+   "along_m": -0.015,
+   "across_m": -0.0103,
+   "heading_deg": 0.64,
+   "object_from_pan_axis_m": 0.326,
+   "tilt_max_deg": 4.24,
+   "touched": [],
+   "estimate_error_mm": [
+    -6.0,
+    -0.1,
+    45.4
+   ],
+   "estimate_error_floor_mm": 6.0,
+   "arrived": true,
+   "camera": {
+    "frames": 57,
+    "detections": 18,
+    "edges": 18,
+    "wrong": 0,
+    "lost_at_m": 0.378,
+    "tiled_frames": 22,
+    "detector_passes": 308
+   },
+   "share_of_time_a_motor_is_at_its_limit": 0.0027,
+   "lift_mm": 80.9,
+   "picked": true,
+   "seed": 5,
+   "wall_s": 266.4
+  },
+  {
+   "request": "bring me my medicine",
+   "layout": {
+    "table": [
+     1.9992273138270522,
+     0.5387989783973361
+    ],
+    "bottle": [
+     1.9520915201533884,
+     0.42377884902085144
+    ],
+    "start": [
+     2.636097509275841,
+     -2.4752779376687393
+    ],
+    "yaw_deg": 62.8
+   },
+   "command": {
+    "action": "fetch",
+    "thing": "bottle",
+    "why": ""
+   },
+   "seen_after_s": 2.22,
+   "outcome": "stood",
+   "time_s": 8.72,
+   "settled_by_mm": [
+    -3.0,
+    8.1,
+    -10.7
+   ],
+   "along_m": -0.023,
+   "across_m": -0.0077,
+   "heading_deg": -2.49,
+   "object_from_pan_axis_m": 0.337,
+   "tilt_max_deg": 4.11,
+   "touched": [],
+   "estimate_error_mm": [
+    -16.5,
+    -11.0,
+    33.4
+   ],
+   "estimate_error_floor_mm": 19.8,
+   "arrived": true,
+   "camera": {
+    "frames": 73,
+    "detections": 49,
+    "edges": 49,
+    "wrong": 0,
+    "lost_at_m": 0.341,
+    "tiled_frames": 5,
+    "detector_passes": 121
+   },
+   "share_of_time_a_motor_is_at_its_limit": 0.0175,
+   "lift_mm": 79.7,
+   "picked": true,
+   "seed": 6,
+   "wall_s": 138.4
+  },
+  {
+   "request": "bring me my medicine",
+   "layout": {
+    "table": [
+     2.2252482131721343,
+     0.8434675905332665
+    ],
+    "bottle": [
+     2.324495061660404,
+     0.7224758781328902
+    ],
+    "start": [
+     3.4228958483553598,
+     -0.7164956674655714
+    ],
+    "yaw_deg": -178.1
+   },
+   "command": {
+    "action": "fetch",
+    "thing": "bottle",
+    "why": ""
+   },
+   "seen_after_s": 13.32,
+   "outcome": "stood",
+   "time_s": 19.28,
+   "settled_by_mm": [
+    -1.2,
+    3.7,
+    -9.9
+   ],
+   "along_m": 0.0473,
+   "across_m": -0.0418,
+   "heading_deg": -2.68,
+   "object_from_pan_axis_m": 0.267,
+   "tilt_max_deg": 4.34,
+   "touched": [],
+   "estimate_error_mm": [
+    58.4,
+    -38.5,
+    37.6
+   ],
+   "estimate_error_floor_mm": 69.9,
+   "arrived": true,
+   "camera": {
+    "frames": 124,
+    "detections": 32,
+    "edges": 32,
+    "wrong": 0,
+    "lost_at_m": 0.421,
+    "tiled_frames": 59,
+    "detector_passes": 820
+   },
+   "share_of_time_a_motor_is_at_its_limit": 0.0033,
+   "lift_mm": -28.0,
+   "picked": false,
+   "seed": 7,
+   "wall_s": 335.6
+  },
+  {
+   "request": "bring me my medicine",
+   "layout": {
+    "table": [
+     1.4501279191744578,
+     0.893002263835859
+    ],
+    "bottle": [
+     1.3848638210292439,
+     0.7945442212686602
+    ],
+    "start": [
+     0.8598047463338758,
+     -1.934224031889588
+    ],
+    "yaw_deg": -22.4
+   },
+   "command": {
+    "action": "fetch",
+    "thing": "bottle",
+    "why": ""
+   },
+   "seen_after_s": 4.92,
+   "outcome": "stood",
+   "time_s": 11.26,
+   "settled_by_mm": [
+    -8.4,
+    6.0,
+    -13.6
+   ],
+   "along_m": -0.0142,
+   "across_m": -0.0083,
+   "heading_deg": 1.78,
+   "object_from_pan_axis_m": 0.345,
+   "tilt_max_deg": 3.72,
+   "touched": [],
+   "estimate_error_mm": [
+    -18.4,
+    8.5,
+    48.0
+   ],
+   "estimate_error_floor_mm": 20.2,
+   "arrived": true,
+   "camera": {
+    "frames": 85,
+    "detections": 44,
+    "edges": 44,
+    "wrong": 0,
+    "lost_at_m": 0.34,
+    "tiled_frames": 18,
+    "detector_passes": 289
+   },
+   "share_of_time_a_motor_is_at_its_limit": 0.0082,
+   "lift_mm": -0.0,
+   "picked": false,
+   "seed": 8,
+   "wall_s": 155.7
+  },
+  {
+   "request": "bring me my medicine",
+   "layout": {
+    "table": [
+     2.86264793032222,
+     0.5077494649981554
+    ],
+    "bottle": [
+     2.8997812643407825,
+     0.40885082831496256
+    ],
+    "start": [
+     2.752745518543301,
+     -0.9282883711845746
+    ],
+    "yaw_deg": -5.4
+   },
+   "command": {
+    "action": "fetch",
+    "thing": "bottle",
+    "why": ""
+   },
+   "seen_after_s": 4.62,
+   "outcome": "stood",
+   "time_s": 7.66,
+   "settled_by_mm": [
+    -3.6,
+    7.6,
+    -8.8
+   ],
+   "along_m": -0.0032,
+   "across_m": -0.0224,
+   "heading_deg": 0.95,
+   "object_from_pan_axis_m": 0.334,
+   "tilt_max_deg": 3.85,
+   "touched": [],
+   "estimate_error_mm": [
+    2.7,
+    -12.5,
+    42.2
+   ],
+   "estimate_error_floor_mm": 12.8,
+   "arrived": true,
+   "camera": {
+    "frames": 50,
+    "detections": 19,
+    "edges": 19,
+    "wrong": 0,
+    "lost_at_m": 0.369,
+    "tiled_frames": 17,
+    "detector_passes": 242
+   },
+   "share_of_time_a_motor_is_at_its_limit": 0.0017,
+   "lift_mm": -3.2,
+   "picked": false,
+   "seed": 9,
+   "wall_s": 111.4
+  },
+  {
+   "request": "bring me my medicine",
+   "layout": {
+    "table": [
+     3.085604445035336,
+     0.46422499554353075
+    ],
+    "bottle": [
+     3.2038446037341672,
+     0.34019628046681155
+    ],
+    "start": [
+     1.9148312772644835,
+     -1.4076653357771296
+    ],
+    "yaw_deg": 68.1
+   },
+   "command": {
+    "action": "fetch",
+    "thing": "bottle",
+    "why": ""
+   },
+   "seen_after_s": 14.62,
+   "outcome": "stood",
+   "time_s": 20.9,
+   "settled_by_mm": [
+    -7.6,
+    5.9,
+    -9.5
+   ],
+   "along_m": 0.0049,
+   "across_m": 0.0196,
+   "heading_deg": 2.89,
+   "object_from_pan_axis_m": 0.303,
+   "tilt_max_deg": 4.9,
+   "touched": [],
+   "estimate_error_mm": [
+    3.2,
+    34.1,
+    56.3
+   ],
+   "estimate_error_floor_mm": 34.3,
+   "arrived": true,
+   "camera": {
+    "frames": 194,
+    "detections": 48,
+    "edges": 47,
+    "wrong": 0,
+    "lost_at_m": 0.466,
+    "tiled_frames": 4,
+    "detector_passes": 106
+   },
+   "share_of_time_a_motor_is_at_its_limit": 0.0027,
+   "lift_mm": -0.0,
+   "picked": false,
+   "seed": 10,
+   "wall_s": 125.1
+  },
+  {
+   "request": "bring me my medicine",
+   "layout": {
+    "table": [
+     0.934282527199919,
+     0.6246028243420632
+    ],
+    "bottle": [
+     0.9708219359443278,
+     0.49575038467694094
+    ],
+    "start": [
+     2.025376880395852,
+     -0.6422243551769904
+    ],
+    "yaw_deg": -154.6
+   },
+   "command": {
+    "action": "fetch",
+    "thing": "bottle",
+    "why": ""
+   },
+   "seen_after_s": 12.82,
+   "outcome": "stood",
+   "time_s": 19.0,
+   "settled_by_mm": [
+    -5.6,
+    3.9,
+    -9.9
+   ],
+   "along_m": 0.0233,
+   "across_m": -0.0417,
+   "heading_deg": -1.63,
+   "object_from_pan_axis_m": 0.281,
+   "tilt_max_deg": 4.27,
+   "touched": [],
+   "estimate_error_mm": [
+    28.7,
+    -35.6,
+    32.0
+   ],
+   "estimate_error_floor_mm": 45.7,
+   "arrived": true,
+   "camera": {
+    "frames": 125,
+    "detections": 44,
+    "edges": 44,
+    "wrong": 0,
+    "lost_at_m": 0.442,
+    "tiled_frames": 55,
+    "detector_passes": 773
+   },
+   "share_of_time_a_motor_is_at_its_limit": 0.0017,
+   "lift_mm": 0.0,
+   "picked": false,
+   "seed": 11,
+   "wall_s": 380.2
+  },
+  {
+   "request": "bring me my medicine",
+   "layout": {
+    "table": [
+     1.25214359108196,
+     0.8707141185726835
+    ],
+    "bottle": [
+     1.1402989295162742,
+     0.7478857749894078
+    ],
+    "start": [
+     0.281667647096853,
+     -0.9412156824322683
+    ],
+    "yaw_deg": 61.4
+   },
+   "command": {
+    "action": "fetch",
+    "thing": "bottle",
+    "why": ""
+   },
+   "seen_after_s": 1.62,
+   "outcome": "stood",
+   "time_s": 6.88,
+   "settled_by_mm": [
+    -2.0,
+    4.6,
+    -9.3
+   ],
+   "along_m": 0.0286,
+   "across_m": 0.0077,
+   "heading_deg": 1.41,
+   "object_from_pan_axis_m": 0.278,
+   "tilt_max_deg": 5.36,
+   "touched": [],
+   "estimate_error_mm": [
+    35.3,
+    25.2,
+    45.7
+   ],
+   "estimate_error_floor_mm": 43.3,
+   "arrived": true,
+   "camera": {
+    "frames": 57,
+    "detections": 33,
+    "edges": 33,
+    "wrong": 0,
+    "lost_at_m": 0.347,
+    "tiled_frames": 2,
+    "detector_passes": 68
+   },
+   "share_of_time_a_motor_is_at_its_limit": 0.0079,
+   "lift_mm": 0.0,
+   "picked": false,
+   "seed": 12,
+   "wall_s": 101.4
+  },
+  {
+   "request": "bring me my medicine",
+   "layout": {
+    "table": [
+     2.848473726243125,
+     0.8204163832126324
+    ],
+    "bottle": [
+     2.960442149805488,
+     0.7008742376692915
+    ],
+    "start": [
+     1.1721937564050608,
+     -0.8136904692760848
+    ],
+    "yaw_deg": 147.7
+   },
+   "command": {
+    "action": "fetch",
+    "thing": "bottle",
+    "why": ""
+   },
+   "seen_after_s": 10.82,
+   "outcome": "stood",
+   "time_s": 18.8,
+   "settled_by_mm": [
+    0.1,
+    2.1,
+    -9.8
+   ],
+   "along_m": 0.0017,
+   "across_m": 0.0049,
+   "heading_deg": 1.96,
+   "object_from_pan_axis_m": 0.308,
+   "tilt_max_deg": 4.88,
+   "touched": [],
+   "estimate_error_mm": [
+    15.1,
+    22.5,
+    39.4
+   ],
+   "estimate_error_floor_mm": 27.1,
+   "arrived": true,
+   "camera": {
+    "frames": 130,
+    "detections": 60,
+    "edges": 58,
+    "wrong": 0,
+    "lost_at_m": 0.526,
+    "tiled_frames": 48,
+    "detector_passes": 694
+   },
+   "share_of_time_a_motor_is_at_its_limit": 0.0065,
+   "lift_mm": 82.2,
+   "picked": true,
+   "seed": 13,
+   "wall_s": 447.3
+  },
+  {
+   "request": "bring me my medicine",
+   "layout": {
+    "table": [
+     2.76055662911169,
+     0.5485206667588411
+    ],
+    "bottle": [
+     2.8335427791212298,
+     0.4529254182249449
+    ],
+    "start": [
+     3.035062747634383,
+     -1.928804123230064
+    ],
+    "yaw_deg": 94.4
+   },
+   "command": {
+    "action": "fetch",
+    "thing": "bottle",
+    "why": ""
+   },
+   "seen_after_s": 1.62,
+   "outcome": "stood",
+   "time_s": 7.06,
+   "settled_by_mm": [
+    -2.9,
+    4.2,
+    -9.3
+   ],
+   "along_m": 0.0006,
+   "across_m": -0.0159,
+   "heading_deg": -2.2,
+   "object_from_pan_axis_m": 0.334,
+   "tilt_max_deg": 5.24,
+   "touched": [],
+   "estimate_error_mm": [
+    4.3,
+    -5.7,
+    43.7
+   ],
+   "estimate_error_floor_mm": 7.1,
+   "arrived": true,
+   "camera": {
+    "frames": 59,
+    "detections": 36,
+    "edges": 36,
+    "wrong": 0,
+    "lost_at_m": 0.343,
+    "tiled_frames": 2,
+    "detector_passes": 71
+   },
+   "share_of_time_a_motor_is_at_its_limit": 0.02,
+   "lift_mm": 74.2,
+   "picked": true,
+   "seed": 14,
+   "wall_s": 104.1
+  },
+  {
+   "request": "bring me my medicine",
+   "layout": {
+    "table": [
+     2.401132756709396,
+     0.7986994112348316
+    ],
+    "bottle": [
+     2.3451191895148247,
+     0.6704929382624484
+    ],
+    "start": [
+     1.0299505795200152,
+     -1.1818088998437322
+    ],
+    "yaw_deg": 78.8
+   },
+   "command": {
+    "action": "fetch",
+    "thing": "bottle",
+    "why": ""
+   },
+   "seen_after_s": 14.22,
+   "outcome": "stood",
+   "time_s": 20.62,
+   "settled_by_mm": [
+    -7.4,
+    6.8,
+    -9.0
+   ],
+   "along_m": 0.0337,
+   "across_m": 0.0151,
+   "heading_deg": 2.25,
+   "object_from_pan_axis_m": 0.269,
+   "tilt_max_deg": 4.87,
+   "touched": [],
+   "estimate_error_mm": [
+    32.1,
+    28.7,
+    51.0
+   ],
+   "estimate_error_floor_mm": 43.1,
+   "arrived": true,
+   "camera": {
+    "frames": 192,
+    "detections": 49,
+    "edges": 48,
+    "wrong": 0,
+    "lost_at_m": 0.421,
+    "tiled_frames": 4,
+    "detector_passes": 105
+   },
+   "share_of_time_a_motor_is_at_its_limit": 0.0044,
+   "lift_mm": -27.8,
+   "picked": false,
+   "seed": 15,
+   "wall_s": 180.8
+  },
+  {
+   "request": "bring me my medicine",
+   "layout": {
+    "table": [
+     2.073983781086349,
+     0.5869092800196021
+    ],
+    "bottle": [
+     1.927850358252498,
+     0.4708324620370419
+    ],
+    "start": [
+     0.1811430721748748,
+     -1.1110695505559636
+    ],
+    "yaw_deg": 134.9
+   },
+   "command": {
+    "action": "fetch",
+    "thing": "bottle",
+    "why": ""
+   },
+   "seen_after_s": 11.42,
+   "outcome": "stood",
+   "time_s": 19.2,
+   "settled_by_mm": [
+    -11.3,
+    7.6,
+    -11.6
+   ],
+   "along_m": 0.4687,
+   "across_m": 0.6576,
+   "heading_deg": -76.42,
+   "object_from_pan_axis_m": 0.3,
+   "tilt_max_deg": 4.26,
+   "touched": [
+    "table_a_top"
+   ],
+   "estimate_error_mm": [
+    61.3,
+    -48.4,
+    46.7
+   ],
+   "estimate_error_floor_mm": 78.1,
+   "arrived": false,
+   "camera": {
+    "frames": 128,
+    "detections": 48,
+    "edges": 46,
+    "wrong": 0,
+    "lost_at_m": 0.566,
+    "tiled_frames": 55,
+    "detector_passes": 777
+   },
+   "share_of_time_a_motor_is_at_its_limit": 0.0051,
+   "lift_mm": -1.5,
+   "picked": false,
+   "seed": 16,
+   "wall_s": 570.4
+  },
+  {
+   "request": "bring me my medicine",
+   "layout": {
+    "table": [
+     2.797194461274544,
+     0.43853520014300884
+    ],
+    "bottle": [
+     2.8179824983261934,
+     0.32325839780957966
+    ],
+    "start": [
+     2.4883023400170767,
+     -1.309185356202387
+    ],
+    "yaw_deg": -25.9
+   },
+   "command": {
+    "action": "fetch",
+    "thing": "bottle",
+    "why": ""
+   },
+   "seen_after_s": 5.22,
+   "outcome": "stood",
+   "time_s": 9.1,
+   "settled_by_mm": [
+    -3.6,
+    2.9,
+    -9.4
+   ],
+   "along_m": -0.0138,
+   "across_m": 0.0066,
+   "heading_deg": 1.04,
+   "object_from_pan_axis_m": 0.328,
+   "tilt_max_deg": 3.89,
+   "touched": [],
+   "estimate_error_mm": [
+    -11.9,
+    -0.5,
+    46.7
+   ],
+   "estimate_error_floor_mm": 11.9,
+   "arrived": true,
+   "camera": {
+    "frames": 61,
+    "detections": 23,
+    "edges": 23,
+    "wrong": 0,
+    "lost_at_m": 0.359,
+    "tiled_frames": 20,
+    "detector_passes": 289
+   },
+   "share_of_time_a_motor_is_at_its_limit": 0.0041,
+   "lift_mm": -24.1,
+   "picked": false,
+   "seed": 17,
+   "wall_s": 194.7
+  },
+  {
+   "request": "bring me my medicine",
+   "layout": {
+    "table": [
+     1.6381949999656893,
+     0.7445780736085188
+    ],
+    "bottle": [
+     1.5592913980586505,
+     0.6178870703284435
+    ],
+    "start": [
+     1.8875953014060243,
+     -2.312390187577509
+    ],
+    "yaw_deg": 52.0
+   },
+   "command": {
+    "action": "fetch",
+    "thing": "bottle",
+    "why": ""
+   },
+   "seen_after_s": 2.42,
+   "outcome": "stood",
+   "time_s": 9.04,
+   "settled_by_mm": [
+    0.2,
+    2.0,
+    -10.2
+   ],
+   "along_m": -0.0178,
+   "across_m": -0.0078,
+   "heading_deg": -1.41,
+   "object_from_pan_axis_m": 0.321,
+   "tilt_max_deg": 4.08,
+   "touched": [],
+   "estimate_error_mm": [
+    -12.3,
+    -28.6,
+    35.6
+   ],
+   "estimate_error_floor_mm": 31.2,
+   "arrived": true,
+   "camera": {
+    "frames": 75,
+    "detections": 49,
+    "edges": 49,
+    "wrong": 0,
+    "lost_at_m": 0.356,
+    "tiled_frames": 6,
+    "detector_passes": 134
+   },
+   "share_of_time_a_motor_is_at_its_limit": 0.0111,
+   "lift_mm": 0.0,
+   "picked": false,
+   "seed": 18,
+   "wall_s": 138.0
+  },
+  {
+   "request": "bring me my medicine",
+   "layout": {
+    "table": [
+     1.6929848688960782,
+     0.8592281396491871
+    ],
+    "bottle": [
+     1.6115780645394597,
+     0.7316300838140881
+    ],
+    "start": [
+     2.2909589298773776,
+     -0.9653517510075877
+    ],
+    "yaw_deg": 101.1
+   },
+   "command": {
+    "action": "fetch",
+    "thing": "bottle",
+    "why": ""
+   },
+   "seen_after_s": 1.62,
+   "outcome": "stood",
+   "time_s": 6.08,
+   "settled_by_mm": [
+    -2.5,
+    4.1,
+    -9.8
+   ],
+   "along_m": 0.0008,
+   "across_m": -0.0148,
+   "heading_deg": -2.18,
+   "object_from_pan_axis_m": 0.302,
+   "tilt_max_deg": 3.98,
+   "touched": [],
+   "estimate_error_mm": [
+    8.3,
+    -18.3,
+    24.3
+   ],
+   "estimate_error_floor_mm": 20.1,
+   "arrived": true,
+   "camera": {
+    "frames": 49,
+    "detections": 30,
+    "edges": 30,
+    "wrong": 0,
+    "lost_at_m": 0.345,
+    "tiled_frames": 2,
+    "detector_passes": 62
+   },
+   "share_of_time_a_motor_is_at_its_limit": 0.0071,
+   "lift_mm": 0.0,
+   "picked": false,
+   "seed": 19,
+   "wall_s": 100.2
+  },
+  {
+   "request": "bring me my medicine",
+   "layout": {
+    "table": [
+     1.3281975028384143,
+     0.6036306903916182
+    ],
+    "bottle": [
+     1.1920165921659334,
+     0.4945350244603755
+    ],
+    "start": [
+     -0.16478804893528776,
+     -0.9688329492028953
+    ],
+    "yaw_deg": -144.4
+   },
+   "command": {
+    "action": "fetch",
+    "thing": "bottle",
+    "why": ""
+   },
+   "seen_after_s": 8.62,
+   "outcome": "stood",
+   "time_s": 16.54,
+   "settled_by_mm": [
+    -4.4,
+    2.3,
+    -8.2
+   ],
+   "along_m": 0.0421,
+   "across_m": 0.0447,
+   "heading_deg": 0.41,
+   "object_from_pan_axis_m": 0.282,
+   "tilt_max_deg": 4.59,
+   "touched": [],
+   "estimate_error_mm": [
+    57.3,
+    42.2,
+    40.8
+   ],
+   "estimate_error_floor_mm": 71.2,
+   "arrived": true,
+   "camera": {
+    "frames": 119,
+    "detections": 50,
+    "edges": 50,
+    "wrong": 0,
+    "lost_at_m": 0.533,
+    "tiled_frames": 37,
+    "detector_passes": 551
+   },
+   "share_of_time_a_motor_is_at_its_limit": 0.0046,
+   "lift_mm": -28.0,
+   "picked": false,
+   "seed": 20,
+   "wall_s": 537.4
+  },
+  {
+   "request": "bring me my medicine",
+   "layout": {
+    "table": [
+     2.6309057309254245,
+     0.6832158662640324
+    ],
+    "bottle": [
+     2.7064341594724577,
+     0.5567797811809208
+    ],
+    "start": [
+     1.4419345154379823,
+     -1.0182082881744894
+    ],
+    "yaw_deg": 165.0
+   },
+   "command": {
+    "action": "fetch",
+    "thing": "bottle",
+    "why": ""
+   },
+   "seen_after_s": 10.62,
+   "outcome": "stood",
+   "time_s": 17.16,
+   "settled_by_mm": [
+    -2.1,
+    -1.1,
+    -10.4
+   ],
+   "along_m": 0.0035,
+   "across_m": 0.0279,
+   "heading_deg": 1.15,
+   "object_from_pan_axis_m": 0.301,
+   "tilt_max_deg": 4.73,
+   "touched": [],
+   "estimate_error_mm": [
+    11.3,
+    26.6,
+    42.5
+   ],
+   "estimate_error_floor_mm": 28.8,
+   "arrived": true,
+   "camera": {
+    "frames": 115,
+    "detections": 48,
+    "edges": 47,
+    "wrong": 0,
+    "lost_at_m": 0.387,
+    "tiled_frames": 47,
+    "detector_passes": 666
+   },
+   "share_of_time_a_motor_is_at_its_limit": 0.0046,
+   "lift_mm": -24.1,
+   "picked": false,
+   "seed": 21,
+   "wall_s": 546.3
+  },
+  {
+   "request": "bring me my medicine",
+   "layout": {
+    "table": [
+     1.552501980123398,
+     0.4596124586562956
+    ],
+    "bottle": [
+     1.4043829944974584,
+     0.35574012616033235
+    ],
+    "start": [
+     2.969286598794257,
+     -1.0157951638615061
+    ],
+    "yaw_deg": 126.6
+   },
+   "command": {
+    "action": "fetch",
+    "thing": "bottle",
+    "why": ""
+   },
+   "seen_after_s": 2.12,
+   "outcome": "stood",
+   "time_s": 9.24,
+   "settled_by_mm": [
+    2.0,
+    3.6,
+    -9.7
+   ],
+   "along_m": 0.0087,
+   "across_m": -0.0121,
+   "heading_deg": -2.05,
+   "object_from_pan_axis_m": 0.317,
+   "tilt_max_deg": 4.18,
+   "touched": [],
+   "estimate_error_mm": [
+    22.2,
+    -26.0,
+    30.6
+   ],
+   "estimate_error_floor_mm": 34.2,
+   "arrived": true,
+   "camera": {
+    "frames": 81,
+    "detections": 58,
+    "edges": 58,
+    "wrong": 0,
+    "lost_at_m": 0.382,
+    "tiled_frames": 2,
+    "detector_passes": 94
+   },
+   "share_of_time_a_motor_is_at_its_limit": 0.0078,
+   "lift_mm": 0.0,
+   "picked": false,
+   "seed": 22,
+   "wall_s": 204.5
+  },
+  {
+   "request": "bring me my medicine",
+   "layout": {
+    "table": [
+     2.4042260097091472,
+     0.7028020214830268
+    ],
+    "bottle": [
+     2.2705379304634965,
+     0.5773503434882801
+    ],
+    "start": [
+     1.4941725336417728,
+     -0.8706780996130614
+    ],
+    "yaw_deg": 78.0
+   },
+   "command": {
+    "action": "fetch",
+    "thing": "bottle",
+    "why": ""
+   },
+   "seen_after_s": 14.62,
+   "outcome": "stood",
+   "time_s": 19.62,
+   "settled_by_mm": [
+    0.9,
+    -0.7,
+    -10.0
+   ],
+   "along_m": 0.0165,
+   "across_m": 0.0053,
+   "heading_deg": 0.45,
+   "object_from_pan_axis_m": 0.287,
+   "tilt_max_deg": 4.95,
+   "touched": [],
+   "estimate_error_mm": [
+    27.5,
+    3.8,
+    36.5
+   ],
+   "estimate_error_floor_mm": 27.8,
+   "arrived": true,
+   "camera": {
+    "frames": 183,
+    "detections": 36,
+    "edges": 35,
+    "wrong": 0,
+    "lost_at_m": 0.355,
+    "tiled_frames": 4,
+    "detector_passes": 92
+   },
+   "share_of_time_a_motor_is_at_its_limit": 0.0019,
+   "lift_mm": 0.1,
+   "picked": false,
+   "seed": 23,
+   "wall_s": 161.3
+  },
+  {
+   "request": "bring me my medicine",
+   "layout": {
+    "table": [
+     1.45869897534022,
+     0.5728475236015291
+    ],
+    "bottle": [
+     1.485604590298009,
+     0.46310351429233504
+    ],
+    "start": [
+     1.7597033106575188,
+     -1.7793682251219434
+    ],
+    "yaw_deg": 134.7
+   },
+   "command": {
+    "action": "fetch",
+    "thing": "bottle",
+    "why": ""
+   },
+   "seen_after_s": 13.62,
+   "outcome": "stood",
+   "time_s": 18.8,
+   "settled_by_mm": [
+    0.1,
+    -1.0,
+    -10.5
+   ],
+   "along_m": -0.0083,
+   "across_m": -0.0277,
+   "heading_deg": 0.32,
+   "object_from_pan_axis_m": 0.329,
+   "tilt_max_deg": 3.99,
+   "touched": [],
+   "estimate_error_mm": [
+    -5.0,
+    -39.4,
+    40.0
+   ],
+   "estimate_error_floor_mm": 39.7,
+   "arrived": true,
+   "camera": {
+    "frames": 116,
+    "detections": 33,
+    "edges": 33,
+    "wrong": 0,
+    "lost_at_m": 0.335,
+    "tiled_frames": 62,
+    "detector_passes": 848
+   },
+   "share_of_time_a_motor_is_at_its_limit": 0.0049,
+   "lift_mm": -3.8,
+   "picked": false,
+   "seed": 24,
+   "wall_s": 344.0
+  }
+ ]
+}

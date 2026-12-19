@@ -28,12 +28,12 @@
    "strength_over_load": 14.2,
    "why": "drawn for a few hours on 2026-12-03 and undone: SK99 is not a low-creep grade, and its maker gives no creep figure"
   },
-  "rope_to_buy_m": 8.8,
+  "rope_to_buy_m": 8.5,
   "motor_drum_groove_mm": 9.1,
   "groove_pitch_mm": {
    "collar": 1.9,
-   "hip": 2.3,
-   "knee": 2.3
+   "hip": 1.9,
+   "knee": 1.9
   },
   "ropes_side_by_side": {
    "collar": 2,
@@ -50,9 +50,9 @@
    "centre_distance_mm": 73.6,
    "peak_Nm": 14.5,
    "no_load_speed_rad_s": 18.8,
-   "motor_drum_length_mm": 26.6,
+   "motor_drum_length_mm": 25.2,
    "sector_travel_deg": 60.0,
-   "mass_as_drawn_g": 509
+   "mass_as_drawn_g": 516
   },
   "hip": {
    "ratio": 21.0,
@@ -60,9 +60,9 @@
    "centre_distance_mm": 120.4,
    "peak_Nm": 25.4,
    "no_load_speed_rad_s": 10.8,
-   "motor_drum_length_mm": 25.6,
+   "motor_drum_length_mm": 22.4,
    "sector_travel_deg": 105.0,
-   "mass_as_drawn_g": 490
+   "mass_as_drawn_g": 500
   },
   "knee": {
    "ratio": 21.0,
@@ -70,9 +70,9 @@
    "centre_distance_mm": 120.4,
    "peak_Nm": 25.4,
    "no_load_speed_rad_s": 10.8,
-   "motor_drum_length_mm": 26.0,
+   "motor_drum_length_mm": 22.7,
    "sector_travel_deg": 108.0,
-   "mass_as_drawn_g": 688
+   "mass_as_drawn_g": 698
   }
  },
  "layout": {
@@ -164,6 +164,14 @@
    251.0
   ],
   "deck_top_mm": 108.0,
+  "arm_seat": {
+   "x_mm": 390.0,
+   "top_mm": 128.0,
+   "from_mm": 348.0,
+   "to_mm": 434.2,
+   "half_mm": 42.0,
+   "stands_on_mm": 104.0
+  },
   "bay": {
    "half": 22.0,
    "z0": 6.0,
@@ -289,77 +297,77 @@
     ]
    },
    "scapula": {
-    "mass_kg": 1.3285,
+    "mass_kg": 1.3354,
     "com_m": [
-     -0.01646,
-     -0.01351,
-     0.02554
+     -0.01729,
+     -0.01332,
+     0.02552
     ],
     "inertia_kgm2": [
      [
-      0.003855,
-      0.0005732,
-      -0.0003246
+      0.0038759,
+      0.0006146,
+      -0.0003309
      ],
      [
-      0.0005732,
-      0.0187779,
-      -0.0001868
+      0.0006146,
+      0.0189643,
+      -0.0001802
      ],
      [
-      -0.0003246,
-      -0.0001868,
-      0.0197625
+      -0.0003309,
+      -0.0001802,
+      0.0199564
      ]
     ]
    },
    "thigh": {
-    "mass_kg": 0.3978,
+    "mass_kg": 0.4075,
     "com_m": [
-     0.00414,
+     0.00448,
      -0.00434,
-     -0.0591
+     -0.05673
     ],
     "inertia_kgm2": [
      [
-      0.0045691,
+      0.0046745,
       -2.28e-05,
-      -0.0002926
+      -0.0002819
      ],
      [
       -2.28e-05,
-      0.0049068,
-      -0.0002571
+      0.0050666,
+      -0.0002572
      ],
      [
-      -0.0002926,
-      -0.0002571,
-      0.0006161
+      -0.0002819,
+      -0.0002572,
+      0.0006719
      ]
     ]
    },
    "crank": {
-    "mass_kg": 0.1862,
+    "mass_kg": 0.196,
     "com_m": [
-     -0.01294,
-     0.001,
-     0.0266
+     -0.0131,
+     0.00095,
+     0.0272
     ],
     "inertia_kgm2": [
      [
-      0.0003982,
+      0.0004106,
       -2.4e-06,
-      -4.97e-05
+      -7.28e-05
      ],
      [
       -2.4e-06,
-      0.0008124,
-      1.31e-05
+      0.0008801,
+      1.33e-05
      ],
      [
-      -4.97e-05,
-      1.31e-05,
-      0.0004376
+      -7.28e-05,
+      1.33e-05,
+      0.0004944
      ]
     ]
    },
@@ -441,77 +449,77 @@
     ]
    },
    "scapula": {
-    "mass_kg": 1.3285,
+    "mass_kg": 1.3354,
     "com_m": [
-     -0.01646,
-     0.01351,
-     0.02554
+     -0.01729,
+     0.01332,
+     0.02552
     ],
     "inertia_kgm2": [
      [
-      0.003855,
-      -0.0005732,
-      -0.0003246
+      0.0038759,
+      -0.0006146,
+      -0.0003309
      ],
      [
-      -0.0005732,
-      0.0187779,
-      0.0001868
+      -0.0006146,
+      0.0189643,
+      0.0001802
      ],
      [
-      -0.0003246,
-      0.0001868,
-      0.0197625
+      -0.0003309,
+      0.0001802,
+      0.0199564
      ]
     ]
    },
    "thigh": {
-    "mass_kg": 0.3978,
+    "mass_kg": 0.4075,
     "com_m": [
-     0.00414,
+     0.00448,
      0.00434,
-     -0.0591
+     -0.05673
     ],
     "inertia_kgm2": [
      [
-      0.0045691,
+      0.0046745,
       2.28e-05,
-      -0.0002926
+      -0.0002819
      ],
      [
       2.28e-05,
-      0.0049068,
-      0.0002571
+      0.0050666,
+      0.0002572
      ],
      [
-      -0.0002926,
-      0.0002571,
-      0.0006161
+      -0.0002819,
+      0.0002572,
+      0.0006719
      ]
     ]
    },
    "crank": {
-    "mass_kg": 0.1862,
+    "mass_kg": 0.196,
     "com_m": [
-     -0.01294,
-     -0.001,
-     0.0266
+     -0.0131,
+     -0.00095,
+     0.0272
     ],
     "inertia_kgm2": [
      [
-      0.0003982,
+      0.0004106,
       2.4e-06,
-      -4.97e-05
+      -7.28e-05
      ],
      [
       2.4e-06,
-      0.0008124,
-      -1.31e-05
+      0.0008801,
+      -1.33e-05
      ],
      [
-      -4.97e-05,
-      -1.31e-05,
-      0.0004376
+      -7.28e-05,
+      -1.33e-05,
+      0.0004944
      ]
     ]
    },
@@ -593,77 +601,77 @@
     ]
    },
    "scapula": {
-    "mass_kg": 1.3285,
+    "mass_kg": 1.3354,
     "com_m": [
-     0.01646,
-     -0.01351,
-     0.02554
+     0.01729,
+     -0.01332,
+     0.02552
     ],
     "inertia_kgm2": [
      [
-      0.003855,
-      -0.0005748,
-      0.0003246
+      0.0038759,
+      -0.0006161,
+      0.0003309
      ],
      [
-      -0.0005748,
-      0.0187779,
-      -0.0001868
+      -0.0006161,
+      0.0189643,
+      -0.0001802
      ],
      [
-      0.0003246,
-      -0.0001868,
-      0.0197625
+      0.0003309,
+      -0.0001802,
+      0.0199564
      ]
     ]
    },
    "thigh": {
-    "mass_kg": 0.3978,
+    "mass_kg": 0.4075,
     "com_m": [
-     0.00414,
+     0.00448,
      -0.00434,
-     -0.0591
+     -0.05673
     ],
     "inertia_kgm2": [
      [
-      0.0045691,
+      0.0046745,
       -2.28e-05,
-      -0.0002926
+      -0.0002819
      ],
      [
       -2.28e-05,
-      0.0049068,
-      -0.0002571
+      0.0050666,
+      -0.0002572
      ],
      [
-      -0.0002926,
-      -0.0002571,
-      0.0006161
+      -0.0002819,
+      -0.0002572,
+      0.0006719
      ]
     ]
    },
    "crank": {
-    "mass_kg": 0.1862,
+    "mass_kg": 0.196,
     "com_m": [
-     -0.01294,
-     0.001,
-     0.0266
+     -0.0131,
+     0.00095,
+     0.0272
     ],
     "inertia_kgm2": [
      [
-      0.0003982,
+      0.0004106,
       -2.4e-06,
-      -4.97e-05
+      -7.28e-05
      ],
      [
       -2.4e-06,
-      0.0008124,
-      1.31e-05
+      0.0008801,
+      1.33e-05
      ],
      [
-      -4.97e-05,
-      1.31e-05,
-      0.0004376
+      -7.28e-05,
+      1.33e-05,
+      0.0004944
      ]
     ]
    },
@@ -745,77 +753,77 @@
     ]
    },
    "scapula": {
-    "mass_kg": 1.3285,
+    "mass_kg": 1.3354,
     "com_m": [
-     0.01646,
-     0.01351,
-     0.02554
+     0.01729,
+     0.01332,
+     0.02552
     ],
     "inertia_kgm2": [
      [
-      0.003855,
-      0.0005748,
-      0.0003246
+      0.0038759,
+      0.0006161,
+      0.0003309
      ],
      [
-      0.0005748,
-      0.0187779,
-      0.0001868
+      0.0006161,
+      0.0189643,
+      0.0001802
      ],
      [
-      0.0003246,
-      0.0001868,
-      0.0197625
+      0.0003309,
+      0.0001802,
+      0.0199564
      ]
     ]
    },
    "thigh": {
-    "mass_kg": 0.3978,
+    "mass_kg": 0.4075,
     "com_m": [
-     0.00414,
+     0.00448,
      0.00434,
-     -0.0591
+     -0.05673
     ],
     "inertia_kgm2": [
      [
-      0.0045691,
+      0.0046745,
       2.28e-05,
-      -0.0002926
+      -0.0002819
      ],
      [
       2.28e-05,
-      0.0049068,
-      0.0002571
+      0.0050666,
+      0.0002572
      ],
      [
-      -0.0002926,
-      0.0002571,
-      0.0006161
+      -0.0002819,
+      0.0002572,
+      0.0006719
      ]
     ]
    },
    "crank": {
-    "mass_kg": 0.1862,
+    "mass_kg": 0.196,
     "com_m": [
-     -0.01294,
-     -0.001,
-     0.0266
+     -0.0131,
+     -0.00095,
+     0.0272
     ],
     "inertia_kgm2": [
      [
-      0.0003982,
+      0.0004106,
       2.4e-06,
-      -4.97e-05
+      -7.28e-05
      ],
      [
       2.4e-06,
-      0.0008124,
-      -1.31e-05
+      0.0008801,
+      -1.33e-05
      ],
      [
-      -4.97e-05,
-      -1.31e-05,
-      0.0004376
+      -7.28e-05,
+      -1.33e-05,
+      0.0004944
      ]
     ]
    },
@@ -872,27 +880,27 @@
   }
  },
  "body": {
-  "mass_kg": 4.1942,
+  "mass_kg": 4.2447,
   "com_m": [
-   0.04835,
+   0.05245,
    0.0,
-   0.04338
+   0.0443
   ],
   "inertia_kgm2": [
    [
-    0.016695,
+    0.0170426,
     -0.0,
-    -0.0032373
+    -0.0045766
    ],
    [
     -0.0,
-    0.1575946,
+    0.1638583,
     -0.0
    ],
    [
-    -0.0032373,
+    -0.0045766,
     -0.0,
-    0.1552472
+    0.1612483
    ]
   ]
  },
@@ -1105,14 +1113,14 @@
    "part": "abd_sector",
    "kind": "sector",
    "joint": "collar",
-   "mass_g": 67.6
+   "mass_g": 74.5
   },
   {
    "link": "scapula",
    "part": "abd_rope",
    "kind": "rope",
    "joint": "collar",
-   "mass_g": 0.8
+   "mass_g": 0.9
   },
   {
    "link": "thigh",
@@ -1126,7 +1134,7 @@
    "part": "thigh_sector",
    "kind": "sector",
    "joint": "hip",
-   "mass_g": 123.2
+   "mass_g": 132.9
   },
   {
    "link": "thigh",
@@ -1154,7 +1162,7 @@
    "part": "knee_sector",
    "kind": "sector",
    "joint": "knee",
-   "mass_g": 121.8
+   "mass_g": 131.5
   },
   {
    "link": "crank",
@@ -1301,7 +1309,7 @@
   {
    "part": "back_front",
    "kind": "shell",
-   "mass_g": 114.1
+   "mass_g": 97.3
   },
   {
    "part": "bay_rear",
@@ -1312,6 +1320,11 @@
    "part": "back_rear",
    "kind": "shell",
    "mass_g": 114.1
+  },
+  {
+   "part": "arm_plinth",
+   "kind": "frame",
+   "mass_g": 67.4
   },
   {
    "part": "end_plates",
@@ -1359,10 +1372,10 @@
    "mass_g": 500.0
   }
  ],
- "one_leg_with_its_three_joints_kg": 2.685,
+ "one_leg_with_its_three_joints_kg": 2.712,
  "printed_g": {
-  "one_leg": 1340,
-  "body": 1832
+  "one_leg": 1367,
+  "body": 1882
  },
  "carried_not_drawn_kg": {
   "battery": 0.8,
@@ -1377,39 +1390,59 @@
    "ropes_side_by_side": 2,
    "groove_pitch_mm": 1.9,
    "print_between_turns_mm": 0.6,
-   "rope_pull_on_the_drum_N": 321,
+   "rope_pull_on_the_drum_N": 384,
+   "turns_held_on_motor_drum": 3.87,
    "motor_turns_over_travel": 2.0,
-   "drum_length_needed_mm": 26.6,
+   "drum_length_needed_mm": 26.8,
    "band_drawn_mm": 28.0,
    "drum_fits": true,
-   "sector_arc_deg": 100.0,
-   "rim_beyond_travel_each_end_mm": 21.9,
-   "tensioner_mm": 16.0,
+   "band_to_spare_mm": 1.2,
+   "band_on_the_motor_drum_mm": 25.2,
+   "groove_slant_deg": 3.33,
+   "rim_groove_set_aside_mm": 0.283,
+   "fleet_angle_deg": 2.77,
+   "sector_arc_deg": 112.0,
+   "rim_beyond_travel_each_end_mm": 28.5,
+   "rope_leaves_the_rim_deg_from_line_of_centres": 23.3,
+   "rim_under_the_rope_at_end_of_travel_deg": 2.7,
+   "rim_under_the_rope_at_end_of_travel_mm": 3.0,
+   "rope_stays_on_the_rim": true,
+   "tensioner_mm": 23.0,
    "anchors_fit": true,
    "rope_outer_radius_mm": 63.05,
    "clear_of_the_carriage_skin_mm": null,
    "centre_distance_mm": 73.6,
    "gap_between_rope_on_the_two_drums_mm": 4.7,
-   "rope_tight_side_N": 141,
-   "preload_N": 80,
-   "rope_strength_over_load": 6.94,
-   "share_of_the_makers_work_load": 0.48
+   "rope_tight_side_N": 157,
+   "preload_N": 96,
+   "rope_strength_over_load": 6.24,
+   "share_of_the_makers_work_load": 0.54
   },
   "hip": {
    "ratio_on_the_rope_centre_line": 21.0,
    "ratio_if_rope_ignored": 23.857,
    "sector_travel_deg": 105.0,
    "ropes_side_by_side": 1,
-   "groove_pitch_mm": 2.3,
-   "print_between_turns_mm": 1.0,
+   "groove_pitch_mm": 1.9,
+   "print_between_turns_mm": 0.6,
    "rope_pull_on_the_drum_N": 321,
+   "turns_held_on_motor_drum": 4.9,
    "motor_turns_over_travel": 6.12,
-   "drum_length_needed_mm": 25.6,
+   "drum_length_needed_mm": 24.8,
    "band_drawn_mm": 26.0,
    "drum_fits": true,
+   "band_to_spare_mm": 1.2,
+   "band_on_the_motor_drum_mm": 22.4,
+   "groove_slant_deg": 3.33,
+   "rim_groove_set_aside_mm": 1.212,
+   "fleet_angle_deg": 1.48,
    "sector_arc_deg": 155.0,
    "rim_beyond_travel_each_end_mm": 47.8,
-   "tensioner_mm": 16.0,
+   "rope_leaves_the_rim_deg_from_line_of_centres": 18.16,
+   "rim_under_the_rope_at_end_of_travel_deg": 6.84,
+   "rim_under_the_rope_at_end_of_travel_mm": 13.1,
+   "rope_stays_on_the_rim": true,
+   "tensioner_mm": 23.0,
    "anchors_fit": true,
    "rope_outer_radius_mm": 109.85,
    "clear_of_the_carriage_skin_mm": 4.2,
@@ -1425,16 +1458,26 @@
    "ratio_if_rope_ignored": 23.857,
    "sector_travel_deg": 108.0,
    "ropes_side_by_side": 1,
-   "groove_pitch_mm": 2.3,
-   "print_between_turns_mm": 1.0,
+   "groove_pitch_mm": 1.9,
+   "print_between_turns_mm": 0.6,
    "rope_pull_on_the_drum_N": 321,
+   "turns_held_on_motor_drum": 4.9,
    "motor_turns_over_travel": 6.3,
-   "drum_length_needed_mm": 26.0,
+   "drum_length_needed_mm": 24.8,
    "band_drawn_mm": 26.0,
    "drum_fits": true,
+   "band_to_spare_mm": 1.2,
+   "band_on_the_motor_drum_mm": 22.7,
+   "groove_slant_deg": 3.33,
+   "rim_groove_set_aside_mm": 1.046,
+   "fleet_angle_deg": 1.73,
    "sector_arc_deg": 158.0,
    "rim_beyond_travel_each_end_mm": 47.8,
-   "tensioner_mm": 16.0,
+   "rope_leaves_the_rim_deg_from_line_of_centres": 18.16,
+   "rim_under_the_rope_at_end_of_travel_deg": 6.84,
+   "rim_under_the_rope_at_end_of_travel_mm": 13.1,
+   "rope_stays_on_the_rim": true,
+   "tensioner_mm": 23.0,
    "anchors_fit": true,
    "rope_outer_radius_mm": 109.85,
    "clear_of_the_carriage_skin_mm": 4.2,
@@ -1617,9 +1660,9 @@
     60.0
    ],
    "centre_mm": [
+    390.0,
     0.0,
-    0.0,
-    138.0
+    158.0
    ],
    "lives_in": "deck",
    "share_inside_its_housing": null,
@@ -1634,7 +1677,7 @@
     30.0
    ],
    "centre_mm": [
-    -140.0,
+    -400.0,
     0.0,
     135.0
    ],
@@ -2231,10 +2274,10 @@
  "sim_meshes": {
   "folder": "sim/capstan/assets/dog_knees_back",
   "files": {
-   "body_frame": 10458,
+   "body_frame": 10500,
    "body_aluminium": 184,
    "body_skin": 104,
-   "body_shell": 9544,
+   "body_shell": 9200,
    "body_visor": 552,
    "body_collar": 812,
    "body_soft": 312,
@@ -2255,13 +2298,13 @@
    "scapula_rope_FR": 2680,
    "scapula_board_FR": 24,
    "scapula_cover_FR": 56,
-   "scapula_sector_FR": 1326,
+   "scapula_sector_FR": 1296,
    "thigh_steel_FR": 92,
-   "thigh_sector_FR": 1216,
+   "thigh_sector_FR": 1280,
    "thigh_rope_FR": 572,
    "thigh_printed_FR": 2538,
    "thigh_bearing_FR": 124,
-   "crank_sector_FR": 2060,
+   "crank_sector_FR": 2108,
    "crank_rope_FR": 572,
    "crank_bearing_FR": 1628,
    "crank_steel_FR": 768,
@@ -2289,13 +2332,13 @@
    "scapula_rope_FL": 2680,
    "scapula_board_FL": 24,
    "scapula_cover_FL": 56,
-   "scapula_sector_FL": 1326,
+   "scapula_sector_FL": 1296,
    "thigh_steel_FL": 92,
-   "thigh_sector_FL": 1216,
+   "thigh_sector_FL": 1280,
    "thigh_rope_FL": 572,
    "thigh_printed_FL": 2538,
    "thigh_bearing_FL": 124,
-   "crank_sector_FL": 2060,
+   "crank_sector_FL": 2108,
    "crank_rope_FL": 572,
    "crank_bearing_FL": 1628,
    "crank_steel_FL": 768,
@@ -2323,13 +2366,13 @@
    "scapula_rope_BR": 2680,
    "scapula_board_BR": 24,
    "scapula_cover_BR": 56,
-   "scapula_sector_BR": 1326,
+   "scapula_sector_BR": 1296,
    "thigh_steel_BR": 92,
-   "thigh_sector_BR": 1216,
+   "thigh_sector_BR": 1280,
    "thigh_rope_BR": 572,
    "thigh_printed_BR": 2538,
    "thigh_bearing_BR": 124,
-   "crank_sector_BR": 2060,
+   "crank_sector_BR": 2108,
    "crank_rope_BR": 572,
    "crank_bearing_BR": 1628,
    "crank_steel_BR": 768,
@@ -2357,13 +2400,13 @@
    "scapula_rope_BL": 2680,
    "scapula_board_BL": 24,
    "scapula_cover_BL": 56,
-   "scapula_sector_BL": 1326,
+   "scapula_sector_BL": 1296,
    "thigh_steel_BL": 92,
-   "thigh_sector_BL": 1216,
+   "thigh_sector_BL": 1280,
    "thigh_rope_BL": 572,
    "thigh_printed_BL": 2538,
    "thigh_bearing_BL": 124,
-   "crank_sector_BL": 2060,
+   "crank_sector_BL": 2108,
    "crank_rope_BL": 572,
    "crank_bearing_BL": 1628,
    "crank_steel_BL": 768,

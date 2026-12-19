@@ -30,3 +30,6 @@ cad/stl/actuator/
 sim/isaaclab/
 sim/mujoco/
 sim/actuator/
+
+# a copy of the report's sources for Overleaf
+docs/assignments/conceptual-design/*_overleaf.zip

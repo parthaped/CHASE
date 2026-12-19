@@ -1,0 +1,921 @@
+{
+ "what": "bench stand for the front left leg: three printed brackets on a board; see cad/capstan_test_stand.py",
+ "frame": "the body's: x forward, y left, z up, z = 0 on the hip axis",
+ "abduction_axis": {
+  "y": 101.0,
+  "z": 20.0
+ },
+ "axis_above_board_mm": 70.0,
+ "hip_axis_above_bench_top_mm": 68.0,
+ "standing_foot_below_bench_top_mm": 373.0,
+ "printed": [
+  {
+   "file": "stand_wall.stl",
+   "what": "the core wall's corner: long hub's end bearing, abduction motor",
+   "on_the_bed_mm": [
+    169.0,
+    182.0,
+    52.0
+   ],
+   "volume_cm3": 186.5,
+   "closed_solid": true,
+   "one_body": true,
+   "fits_the_bed_with_12_mm_at_its_edge": true,
+   "plate_along_the_body_mm": [
+    30.0,
+    37.0
+   ],
+   "foot_towards": "the tail",
+   "ribs_stand_to_mm_from_axis": [
+    -26.0,
+    -10.0
+   ],
+   "holes": [
+    {
+     "d_mm": 42.0,
+     "y": 101.0,
+     "z": 20.0
+    },
+    {
+     "d_mm": 16.0,
+     "y": 44.62,
+     "z": 67.31
+    },
+    {
+     "d_mm": 6.6,
+     "y": 56.0,
+     "z": 110.0
+    },
+    {
+     "d_mm": 6.6,
+     "y": -42.0,
+     "z": 8.0
+    }
+   ]
+  },
+  {
+   "file": "stand_brace.stl",
+   "what": "the core brace's corner: long hub's bearing, abduction drum's pin bearing",
+   "on_the_bed_mm": [
+    169.0,
+    182.0,
+    52.0
+   ],
+   "volume_cm3": 185.5,
+   "closed_solid": true,
+   "one_body": true,
+   "fits_the_bed_with_12_mm_at_its_edge": true,
+   "plate_along_the_body_mm": [
+    109.2,
+    116.2
+   ],
+   "foot_towards": "the tail",
+   "ribs_stand_to_mm_from_axis": [
+    -26.0,
+    -10.0
+   ],
+   "holes": [
+    {
+     "d_mm": 42.0,
+     "y": 101.0,
+     "z": 20.0
+    },
+    {
+     "d_mm": 19.0,
+     "y": 44.62,
+     "z": 67.31
+    },
+    {
+     "d_mm": 6.6,
+     "y": 56.0,
+     "z": 110.0
+    },
+    {
+     "d_mm": 6.6,
+     "y": -42.0,
+     "z": 8.0
+    }
+   ]
+  },
+  {
+   "file": "stand_nose.stl",
+   "what": "the nose plate's corner: short hub's bearing",
+   "on_the_bed_mm": [
+    182.0,
+    118.0,
+    52.0
+   ],
+   "volume_cm3": 164.3,
+   "closed_solid": true,
+   "one_body": true,
+   "fits_the_bed_with_12_mm_at_its_edge": true,
+   "plate_along_the_body_mm": [
+    427.2,
+    434.2
+   ],
+   "foot_towards": "the nose",
+   "ribs_stand_to_mm_from_axis": [
+    -8.9,
+    -8.0,
+    -8.0
+   ],
+   "holes": [
+    {
+     "d_mm": 42.0,
+     "y": 101.0,
+     "z": 20.0
+    },
+    {
+     "d_mm": 5.2,
+     "y": 75.5,
+     "z": -2.0
+    },
+    {
+     "d_mm": 5.2,
+     "y": 75.5,
+     "z": 58.0
+    }
+   ]
+  }
+ ],
+ "bought": [
+  {
+   "item": "plywood board, 18 mm",
+   "size_mm": [
+    520.0,
+    450.0,
+    18.0
+   ],
+   "count": 1,
+   "note": "any flat board 15 to 21 mm thick does; six 6.5 mm holes are drilled through it with the brackets as the pattern and countersunk from below"
+  },
+  {
+   "item": "M6 threaded rod",
+   "length_mm": 101,
+   "count": 2,
+   "note": "the two tie rods between the wall and the brace brackets; flush with the nut at the brace's far face"
+  },
+  {
+   "item": "M6 x 35 countersunk screw (ISO 10642)",
+   "count": 6,
+   "note": "two through the board from below into each bracket's flange; the head sits flush in the board"
+  },
+  {
+   "item": "M6 x 20 hexagon head screw, threaded to the head (ISO 4017)",
+   "count": 2,
+   "note": "the abduction lock: each cuts its own thread in a 5.2 mm hole in the nose bracket"
+  },
+  {
+   "item": "M6 nut",
+   "count": 16,
+   "note": "eight on the tie rods (two at each plate), six on the screws, one on each lock bolt as a spacer under its head"
+  },
+  {
+   "item": "M6 washer",
+   "count": 16,
+   "note": "under every nut; one on each lock bolt"
+  },
+  {
+   "item": "F-clamp, opening 100 mm or more, throat 80 mm or more",
+   "count": 2,
+   "note": "one at each end of the board where it crosses the bench's edge; not a one-handed bar clamp if the foot is to be pressed hard"
+  },
+  {
+   "item": "30 x 42 x 7 bearing",
+   "count": 3,
+   "note": "the robot's own, one in each bracket: they go into the body afterwards"
+  },
+  {
+   "item": "6 x 19 x 6 bearing (626)",
+   "count": 1,
+   "note": "the robot's own, in the brace bracket for the abduction drum's pin"
+  }
+ ],
+ "board": {
+  "x": [
+   -30.0,
+   490.0
+  ],
+  "y": [
+   -394.0,
+   56.0
+  ],
+  "top_z": -50.0,
+  "outboard_edge_inboard_of_axis_mm": 45.0,
+  "screw_holes_xy": {
+   "wall": [
+    [
+     7.5,
+     -27.0
+    ],
+    [
+     7.5,
+     29.0
+    ]
+   ],
+   "brace": [
+    [
+     86.7,
+     -27.0
+    ],
+    [
+     86.7,
+     26.0
+    ]
+   ],
+   "nose": [
+    [
+     456.7,
+     -27.0
+    ],
+    [
+     456.7,
+     25.0
+    ]
+   ]
+  },
+  "screw_holes_from_the_boards_tail_end_and_its_outboard_edge_mm": {
+   "wall": [
+    [
+     37.5,
+     83.0
+    ],
+    [
+     37.5,
+     27.0
+    ]
+   ],
+   "brace": [
+    [
+     116.7,
+     83.0
+    ],
+    [
+     116.7,
+     30.0
+    ]
+   ],
+   "nose": [
+    [
+     486.7,
+     83.0
+    ],
+    [
+     486.7,
+     31.0
+    ]
+   ]
+  }
+ },
+ "tie_rods": [
+  {
+   "y": 56.0,
+   "z": 110.0,
+   "from_axis_mm": 100.6
+  },
+  {
+   "y": -42.0,
+   "z": 8.0,
+   "from_axis_mm": 143.5
+  }
+ ],
+ "reach_check": [
+  {
+   "plate": "wall",
+   "shape": "bearing boss",
+   "furthest_outboard_mm": 27.0,
+   "limit_mm": 27.0,
+   "ok": true
+  },
+  {
+   "plate": "wall",
+   "shape": "foot",
+   "furthest_outboard_mm": -5.7,
+   "limit_mm": 27.0,
+   "ok": true
+  },
+  {
+   "plate": "wall",
+   "shape": "motor seat",
+   "furthest_outboard_mm": 6.0,
+   "limit_mm": 27.0,
+   "ok": true
+  },
+  {
+   "plate": "wall",
+   "shape": "tie rod boss 1",
+   "furthest_outboard_mm": 15.0,
+   "limit_mm": 27.0,
+   "ok": true
+  },
+  {
+   "plate": "wall",
+   "shape": "tie rod boss 2",
+   "furthest_outboard_mm": -108.8,
+   "limit_mm": 27.0,
+   "ok": true
+  },
+  {
+   "plate": "brace",
+   "shape": "bearing boss",
+   "furthest_outboard_mm": 27.0,
+   "limit_mm": 27.0,
+   "ok": true
+  },
+  {
+   "plate": "brace",
+   "shape": "foot",
+   "furthest_outboard_mm": -5.7,
+   "limit_mm": 27.0,
+   "ok": true
+  },
+  {
+   "plate": "brace",
+   "shape": "motor seat",
+   "furthest_outboard_mm": -9.2,
+   "limit_mm": 27.0,
+   "ok": true
+  },
+  {
+   "plate": "brace",
+   "shape": "tie rod boss 1",
+   "furthest_outboard_mm": 15.0,
+   "limit_mm": 27.0,
+   "ok": true
+  },
+  {
+   "plate": "brace",
+   "shape": "tie rod boss 2",
+   "furthest_outboard_mm": -108.8,
+   "limit_mm": 27.0,
+   "ok": true
+  },
+  {
+   "plate": "nose",
+   "shape": "bearing boss",
+   "furthest_outboard_mm": 27.0,
+   "limit_mm": 27.0,
+   "ok": true
+  },
+  {
+   "plate": "nose",
+   "shape": "foot",
+   "furthest_outboard_mm": -5.7,
+   "limit_mm": 27.0,
+   "ok": true
+  },
+  {
+   "plate": "nose",
+   "shape": "back post",
+   "furthest_outboard_mm": -108.8,
+   "limit_mm": 27.0,
+   "ok": true
+  },
+  {
+   "plate": "nose",
+   "shape": "lock bolt's boss 1",
+   "furthest_outboard_mm": -1.1,
+   "limit_mm": 27.0,
+   "ok": true
+  },
+  {
+   "plate": "nose",
+   "shape": "lock bolt's boss 2",
+   "furthest_outboard_mm": 6.9,
+   "limit_mm": 27.0,
+   "ok": true
+  }
+ ],
+ "seats": [
+  {
+   "part": "abd_motor",
+   "stand": "wall",
+   "gap_mm": 0.0,
+   "overlap_mm3": 0.0
+  },
+  {
+   "part": "abd_bearings",
+   "stand": "wall",
+   "gap_mm": 0.0,
+   "overlap_mm3": 0.0
+  },
+  {
+   "part": "abd_bearings",
+   "stand": "brace",
+   "gap_mm": 0.0,
+   "overlap_mm3": 0.0
+  },
+  {
+   "part": "abd_bearings",
+   "stand": "nose",
+   "gap_mm": 0.0,
+   "overlap_mm3": 0.0
+  },
+  {
+   "part": "abd_cover",
+   "stand": "wall",
+   "gap_mm": 0.0,
+   "overlap_mm3": 0.0
+  },
+  {
+   "part": "abd_board",
+   "stand": "wall",
+   "gap_mm": 1.0,
+   "overlap_mm3": 0.0
+  },
+  {
+   "part": "abd_drum",
+   "stand": "brace",
+   "gap_mm": 4.07,
+   "overlap_mm3": 0.0
+  },
+  {
+   "part": "abd_drum_rope",
+   "stand": "brace",
+   "gap_mm": 4.42,
+   "overlap_mm3": 0.0
+  },
+  {
+   "part": "abd_cover",
+   "stand": "tie_nuts",
+   "gap_mm": 6.17,
+   "overlap_mm3": 0.0
+  },
+  {
+   "part": "abd_drum_pin",
+   "stand": "brace",
+   "gap_mm": 6.5,
+   "overlap_mm3": 0.0
+  },
+  {
+   "part": "abd_cover",
+   "stand": "tie_rods",
+   "gap_mm": 8.19,
+   "overlap_mm3": 0.0
+  },
+  {
+   "part": "abd_board",
+   "stand": "tie_nuts",
+   "gap_mm": 8.67,
+   "overlap_mm3": 0.0
+  },
+  {
+   "part": "abd_motor",
+   "stand": "tie_nuts",
+   "gap_mm": 9.48,
+   "overlap_mm3": 0.0
+  },
+  {
+   "part": "abd_board",
+   "stand": "tie_rods",
+   "gap_mm": 10.69,
+   "overlap_mm3": 0.0
+  }
+ ],
+ "sweep": {
+  "poses": 510,
+  "links": [
+   "scapula (the carriage, its hubs and the abduction sector)",
+   "thigh",
+   "crank (the knee's sector)",
+   "rod",
+   "calf (the shank, spring and foot)"
+  ],
+  "gap_asked_mm": 5.0,
+  "gaps_measured_up_to_mm": 40.0,
+  "running_gaps_note": "gaps under what is asked that the robot has too: the carriage beside the three plates, and any link that passes a plate no closer than it passes the body's own plate at that station (the_robots_own_plate_gap_mm)",
+  "the_robots_own_running_gaps": [
+   {
+    "stand": "brace plate",
+    "link": "scapula",
+    "gap_mm": 1.5,
+    "at_deg": {
+     "abduction": 30.0,
+     "hip": 95.0,
+     "knee": -85.0
+    },
+    "overlap_mm3": 0.0,
+    "the_robots_own_plate_gap_mm": 1.5
+   },
+   {
+    "stand": "nose plate",
+    "link": "scapula",
+    "gap_mm": 1.5,
+    "at_deg": {
+     "abduction": -30.0,
+     "hip": -10.0,
+     "knee": -81.4
+    },
+    "overlap_mm3": 0.0,
+    "the_robots_own_plate_gap_mm": 1.5
+   },
+   {
+    "stand": "wall plate",
+    "link": "thigh",
+    "gap_mm": 2.09,
+    "at_deg": {
+     "abduction": 0.0,
+     "hip": 95.0,
+     "knee": -85.0
+    },
+    "overlap_mm3": 0.0,
+    "the_robots_own_plate_gap_mm": 0.0
+   },
+   {
+    "stand": "brace plate",
+    "link": "thigh",
+    "gap_mm": 2.5,
+    "at_deg": {
+     "abduction": -30.0,
+     "hip": 95.0,
+     "knee": -143.0
+    },
+    "overlap_mm3": 0.0,
+    "the_robots_own_plate_gap_mm": 0.36
+   }
+  ],
+  "smallest_gap_to_anything_else_mm": 6.1,
+  "closest_ten": [
+   {
+    "stand": "wall plate",
+    "link": "scapula",
+    "gap_mm": 6.1,
+    "at_deg": {
+     "abduction": 30.0,
+     "hip": 95.0,
+     "knee": -85.0
+    },
+    "overlap_mm3": 0.0,
+    "the_robots_own_plate_gap_mm": 6.1
+   },
+   {
+    "stand": "tie nuts",
+    "link": "scapula",
+    "gap_mm": 14.2,
+    "at_deg": {
+     "abduction": 0.0,
+     "hip": 95.0,
+     "knee": -85.0
+    },
+    "overlap_mm3": 0.0
+   },
+   {
+    "stand": "brace bracket's foot and ribs",
+    "link": "scapula",
+    "gap_mm": 15.25,
+    "at_deg": {
+     "abduction": 30.0,
+     "hip": 95.0,
+     "knee": -85.0
+    },
+    "overlap_mm3": 0.0
+   },
+   {
+    "stand": "nose bracket's foot and ribs",
+    "link": "scapula",
+    "gap_mm": 15.35,
+    "at_deg": {
+     "abduction": -30.0,
+     "hip": 95.0,
+     "knee": -85.0
+    },
+    "overlap_mm3": 0.0
+   },
+   {
+    "stand": "tie rods",
+    "link": "scapula",
+    "gap_mm": 16.78,
+    "at_deg": {
+     "abduction": 0.0,
+     "hip": -10.0,
+     "knee": -81.4
+    },
+    "overlap_mm3": 0.0
+   },
+   {
+    "stand": "board",
+    "link": "thigh",
+    "gap_mm": 22.47,
+    "at_deg": {
+     "abduction": -30.0,
+     "hip": 42.5,
+     "knee": -132.7
+    },
+    "overlap_mm3": 0.0
+   },
+   {
+    "stand": "screws",
+    "link": "scapula",
+    "gap_mm": 24.2,
+    "at_deg": {
+     "abduction": 30.0,
+     "hip": -10.0,
+     "knee": -81.4
+    },
+    "overlap_mm3": 0.0
+   },
+   {
+    "stand": "board",
+    "link": "scapula",
+    "gap_mm": 24.9,
+    "at_deg": {
+     "abduction": 30.0,
+     "hip": -10.0,
+     "knee": -81.4
+    },
+    "overlap_mm3": 0.0
+   },
+   {
+    "stand": "brace plate",
+    "link": "rod",
+    "gap_mm": 27.42,
+    "at_deg": {
+     "abduction": -30.0,
+     "hip": 95.0,
+     "knee": -143.0
+    },
+    "overlap_mm3": 0.0,
+    "the_robots_own_plate_gap_mm": 28.08
+   },
+   {
+    "stand": "wall plate",
+    "link": "rod",
+    "gap_mm": 30.68,
+    "at_deg": {
+     "abduction": -30.0,
+     "hip": 95.0,
+     "knee": -85.0
+    },
+    "overlap_mm3": 0.0,
+    "the_robots_own_plate_gap_mm": 32.96
+   }
+  ]
+ },
+ "reach_under_the_board": {
+  "note": "how far inboard of the board's outboard edge any part of the leg comes, over the whole sweep, by depth below the bench's top. The bench's edge, and anything fixed under the bench, must stay 25 mm further in than this at its own depth.",
+  "by_depth": [
+   {
+    "below_the_bench_top_mm": [
+     0,
+     50
+    ],
+    "leg_reaches_inboard_of_the_boards_edge_mm": 0.6
+   },
+   {
+    "below_the_bench_top_mm": [
+     50,
+     100
+    ],
+    "leg_reaches_inboard_of_the_boards_edge_mm": 29.4
+   },
+   {
+    "below_the_bench_top_mm": [
+     100,
+     150
+    ],
+    "leg_reaches_inboard_of_the_boards_edge_mm": 58.3
+   },
+   {
+    "below_the_bench_top_mm": [
+     150,
+     200
+    ],
+    "leg_reaches_inboard_of_the_boards_edge_mm": 77.7
+   },
+   {
+    "below_the_bench_top_mm": [
+     200,
+     300
+    ],
+    "leg_reaches_inboard_of_the_boards_edge_mm": 135.5
+   },
+   {
+    "below_the_bench_top_mm": [
+     300,
+     400
+    ],
+    "leg_reaches_inboard_of_the_boards_edge_mm": 177.2
+   },
+   {
+    "below_the_bench_top_mm": [
+     400,
+     520
+    ],
+    "leg_reaches_inboard_of_the_boards_edge_mm": 169.3
+   }
+  ],
+  "deepest_reach_mm": 177.2,
+  "overhang_for_a_bench_closed_below_its_top_mm": 220.0,
+  "overhang_for_an_open_table_with_a_top_up_to_50_mm_thick_mm": 30.0,
+  "open_table_note": "under an open table the leg swings in below the top: nothing may hang under the table within the reach given for its depth"
+ },
+ "abduction_lock": {
+  "what": "two M6 x 20 bolts through the nose bracket, their ends beside the inboard edge of the carriage's nose end plate, one above the abduction axis and one below",
+  "bolts_from_the_axis_mm": [
+   {
+    "y": -25.5,
+    "z": -22.0
+   },
+   {
+    "y": -25.5,
+    "z": 38.0
+   }
+  ],
+  "end_stands_out_of_the_seat_face_mm": 6.4,
+  "gap_to_the_end_plates_edge_as_drawn_mm": 0.3,
+  "hole_printed_mm": 5.2,
+  "nearest_parts_of_the_carriage": [
+   {
+    "part": "end_plates",
+    "gap_mm": 0.3,
+    "overlap_mm3": 0.0
+   },
+   {
+    "part": "wall_plate",
+    "gap_mm": 2.12,
+    "overlap_mm3": 0.0
+   },
+   {
+    "part": "hip_cover",
+    "gap_mm": 4.34,
+    "overlap_mm3": 0.0
+   },
+   {
+    "part": "hip_board",
+    "gap_mm": 6.84,
+    "overlap_mm3": 0.0
+   },
+   {
+    "part": "standoffs",
+    "gap_mm": 8.5,
+    "overlap_mm3": 0.0
+   },
+   {
+    "part": "hubs",
+    "gap_mm": 12.81,
+    "overlap_mm3": 0.0
+   }
+  ],
+  "carriage_can_still_turn_deg": {
+   "foot_outboard": 0.55,
+   "foot_inboard": 0.9
+  },
+  "nearest_moving_link_over_hip_and_knee_travel_mm": {
+   "thigh": 40.0,
+   "crank": 40.0,
+   "rod": 40.0,
+   "calf": 40.0
+  },
+  "loads": {
+   "foot_pressed_down_N": 235.0,
+   "foot_outboard_of_the_abduction_axis_mm": 68.5,
+   "torque_on_the_lock_Nm": 16.1,
+   "on_the_upper_bolt_N": 424,
+   "bracket_plate_under_the_bolt_MPa": 14.4,
+   "allowable_MPa": 30.0,
+   "safety_factor": 2.08,
+   "asked": 2.0,
+   "bolt_bending_MPa": 145,
+   "bolt_yield_MPa": 400.0,
+   "bolt_safety_factor": 2.76,
+   "note": "the foot pressed down as hard as the two leg motors can; the torque tests of docs/leg-test press with at most 140 N"
+  },
+  "use": "put a nut and then a washer on each bolt, up against its head; with abduction at 0 screw each bolt into its hole until the washer seats on the bracket, and nip it up. The nut and washer set how far the bolt's end stands out. Take both bolts out for an abduction test."
+ },
+ "loads": {
+  "taken": {
+   "foot_pressed_down_N": 235.0,
+   "leg_weight_N": 26.6,
+   "on_the_nose_bracket_N": 145,
+   "on_the_core_brackets_N": 116,
+   "standing_foot_force_N": 42.3,
+   "board_sags_at_its_edge_mm": {
+    "bench_closed_below_its_top": 0.81,
+    "open_table": 0.01,
+    "note": "E = 8000 MPa for plywood"
+   }
+  },
+  "method": "hand formulas on the sections as drawn; printed parts at 70 percent of solid; not a finite-element run and not a test",
+  "checks": [
+   {
+    "part": "a bracket's plate where it leaves its foot",
+    "check": "bending, the hub's load at the axis",
+    "value": 0.69,
+    "unit": "MPa",
+    "allowable": 30.0,
+    "safety_factor": 43.23,
+    "asked": 2.0,
+    "ok": true,
+    "note": "145 N on one bracket, 47 mm lever, section 7 x 110 mm"
+   },
+   {
+    "part": "a bracket's bearing seat",
+    "check": "bearing pressure of the 42 mm bearing in its 7 mm seat",
+    "value": 0.71,
+    "unit": "MPa",
+    "allowable": 30.0,
+    "safety_factor": 42.5,
+    "asked": 2.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "part": "a bracket's flange under a washer",
+    "check": "bearing pressure, the inboard screw holding the bracket down",
+    "value": 3.85,
+    "unit": "MPa",
+    "allowable": 10.0,
+    "safety_factor": 2.6,
+    "asked": 1.5,
+    "ok": true,
+    "note": "212 N in the screw"
+   },
+   {
+    "part": "a flange's root, across the layers",
+    "check": "bending by a push along the body at the axis, ribs and tie rods left out",
+    "value": 5.56,
+    "unit": "MPa",
+    "allowable": 10.0,
+    "safety_factor": 1.8,
+    "asked": 1.5,
+    "ok": true,
+    "note": "100 N along the body on one bracket alone (a hanging scale pulling the foot fore and aft at the knee's peak torque is 94 N); printed flat, this is the one place loaded across the layers"
+   },
+   {
+    "part": "the board at the bench's edge, bench closed below its top",
+    "check": "bending, the foot pressed down as hard as the motors can",
+    "value": 3.11,
+    "unit": "MPa",
+    "allowable": 30.0,
+    "safety_factor": 9.66,
+    "asked": 3.0,
+    "ok": true,
+    "note": "87 N.m; 30 MPa is a low figure for plywood"
+   },
+   {
+    "part": "each clamp, its pad 45 mm back from the bench's edge, bench closed below its top",
+    "check": "holding the board down, the foot pressed down as hard as the motors can",
+    "value": 969.39,
+    "unit": "N",
+    "allowable": 1500.0,
+    "safety_factor": 1.55,
+    "asked": 1.5,
+    "ok": true,
+    "note": "1500 N is a small F-clamp's rating; a one-handed bar clamp holds about 650 N"
+   },
+   {
+    "part": "each clamp, its pad 45 mm back from the bench's edge, bench closed below its top",
+    "check": "holding the board down, the foot carrying its standing load",
+    "value": 255.33,
+    "unit": "N",
+    "allowable": 1500.0,
+    "safety_factor": 5.87,
+    "asked": 1.5,
+    "ok": true,
+    "note": "1500 N is a small F-clamp's rating; a one-handed bar clamp holds about 650 N"
+   },
+   {
+    "part": "the board at the bench's edge, open table",
+    "check": "bending, the foot pressed down as hard as the motors can",
+    "value": 1.34,
+    "unit": "MPa",
+    "allowable": 30.0,
+    "safety_factor": 22.44,
+    "asked": 3.0,
+    "ok": true,
+    "note": "38 N.m; 30 MPa is a low figure for plywood"
+   },
+   {
+    "part": "each clamp, its pad 45 mm back from the bench's edge, open table",
+    "check": "holding the board down, the foot pressed down as hard as the motors can",
+    "value": 417.11,
+    "unit": "N",
+    "allowable": 1500.0,
+    "safety_factor": 3.6,
+    "asked": 1.5,
+    "ok": true,
+    "note": "1500 N is a small F-clamp's rating; a one-handed bar clamp holds about 650 N"
+   },
+   {
+    "part": "each clamp, its pad 45 mm back from the bench's edge, open table",
+    "check": "holding the board down, the foot carrying its standing load",
+    "value": 109.86,
+    "unit": "N",
+    "allowable": 1500.0,
+    "safety_factor": 13.65,
+    "asked": 1.5,
+    "ok": true,
+    "note": "1500 N is a small F-clamp's rating; a one-handed bar clamp holds about 650 N"
+   }
+  ],
+  "below_what_is_asked": []
+ },
+ "not_drawn": [
+  "the abduction motor's bolt circle in the wall bracket (the TYI 5008 is not measured; the same holes are missing in the robot's core wall)",
+  "the abduction driver board's mount and cover",
+  "anything that stops the carriage sliding along its hubs: on the robot and here it is the 1.5 mm gap at each end plate",
+  "a lever: the thigh and the shank are the levers"
+ ],
+ "swept_without": "the lock bolts: they are in only with abduction at 0, and are checked on their own (abduction_lock)",
+ "out_of_line": []
+}

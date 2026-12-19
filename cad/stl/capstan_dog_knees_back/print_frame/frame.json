@@ -1,0 +1,457 @@
+{
+ "where": {
+  "standoffs": [
+   [
+    64.0,
+    78.0
+   ],
+   [
+    -64.0,
+    78.0
+   ],
+   [
+    148.0,
+    48.0
+   ],
+   [
+    -148.0,
+    48.0
+   ]
+  ],
+  "lid": [
+   [
+    150.5,
+    -8.0
+   ],
+   [
+    150.5,
+    62.0
+   ],
+   [
+    -150.5,
+    -8.0
+   ],
+   [
+    -150.5,
+    62.0
+   ]
+  ],
+  "skin": [
+   [
+    [
+     -138.36,
+     29.44
+    ],
+    [
+     30.98,
+     -37.6
+    ],
+    [
+     -60.64,
+     -20.97
+    ],
+    [
+     -17.02,
+     -45.42
+    ],
+    [
+     57.15,
+     -22.92
+    ],
+    [
+     138.2,
+     29.35
+    ]
+   ],
+   [
+    [
+     -85.39,
+     37.78
+    ],
+    [
+     30.47,
+     66.5
+    ],
+    [
+     -18.41,
+     17.45
+    ],
+    [
+     -39.53,
+     66.5
+    ],
+    [
+     27.52,
+     20.21
+    ],
+    [
+     56.23,
+     28.93
+    ],
+    [
+     58.47,
+     66.5
+    ]
+   ],
+   [
+    [
+     -138.53,
+     55.88
+    ],
+    [
+     -78.83,
+     78.87
+    ]
+   ],
+   [
+    [
+     78.96,
+     78.73
+    ],
+    [
+     138.7,
+     55.98
+    ]
+   ],
+   []
+  ],
+  "tabs_z": [
+   [
+    2.0,
+    14.0
+   ],
+   [
+    22.0,
+    34.0
+   ]
+  ],
+  "left_off_mm3": {
+   "skin_crumbs": 0.5,
+   "skin_above_the_lid": 416.9,
+   "outer_plate_above_the_lid": 0.0,
+   "end_plate_long_hub_above_the_lid": 0.0,
+   "end_plate_short_hub_above_the_lid": 0.0
+  }
+ },
+ "counts_a_carriage": {
+  "standoffs": 4,
+  "m4_countersunk": 6,
+  "m4_button": 2,
+  "lid_screws_and_inserts": 4,
+  "skin_screws_and_inserts": 17,
+  "skin_screws_by_piece": [
+   6,
+   7,
+   2,
+   2,
+   0
+  ]
+ },
+ "prints_cut_each_other_or_the_hardware_mm3": {},
+ "every_print_one_body": {
+  "outer_plate": 1,
+  "inner_plate": 1,
+  "lid": 1,
+  "end_plate_long_hub": 1,
+  "end_plate_short_hub": 1,
+  "outer_skin_1": 1,
+  "outer_skin_2": 1,
+  "outer_skin_3": 1,
+  "outer_skin_4": 1,
+  "outer_skin_5": 1
+ },
+ "going_on_cuts_what_is_already_there_mm3": {
+  "end_plate_long_hub": 0.0,
+  "end_plate_short_hub": 0.0,
+  "outer_plate": 0.0,
+  "outer_skin_1": 0.0,
+  "outer_skin_2": 0.0,
+  "outer_skin_3": 0.0,
+  "outer_skin_4": 0.0,
+  "outer_skin_5": 0.0,
+  "lid": 0.0
+ },
+ "sweep": {
+  "poses": 145,
+  "new_material_mm3": 44043.0,
+  "touches": {},
+  "nearest_other_part_mm": {
+   "printed": {
+    "gap": 1.5,
+    "part": "knee_sector",
+    "at_collar_hip_knee_deg": [
+     30.0,
+     38.25528618366164,
+     -70.08780292872017
+    ]
+   },
+   "heads": {
+    "gap": 2.15,
+    "part": "core_brace",
+    "at_collar_hip_knee_deg": [
+     30.0,
+     38.25528618366164,
+     -70.08780292872017
+    ]
+   }
+  }
+ },
+ "mass_g": {
+  "added_print": 37.0,
+  "removed_for_holes_pockets_and_overlaps": 3.2,
+  "screws_and_inserts": 31.7,
+  "standoffs_longer_by": 1.5
+ },
+ "strength": {
+  "rows": [
+   {
+    "part": "outer plate at its standoffs' screws",
+    "check": "bearing on the M4 screws: half of both ropes' pull and the whole foot's load, four screws sharing; the pockets and the screws' clamping left out",
+    "load": "555 N",
+    "value_MPa": 12.4,
+    "allowable_MPa": 30.0,
+    "safety_factor": 2.42,
+    "asked": 2.0,
+    "ok": true
+   },
+   {
+    "part": "inner plate's tabs",
+    "check": "shear: the two tabs at one end taking both ropes' pull and the foot's load",
+    "load": "875 N",
+    "value_MPa": 7.4,
+    "allowable_MPa": 15.0,
+    "safety_factor": 2.02,
+    "asked": 2.0,
+    "ok": true
+   },
+   {
+    "part": "end plate's notches",
+    "check": "bearing under the tabs, the same load",
+    "load": "875 N",
+    "value_MPa": 7.4,
+    "allowable_MPa": 30.0,
+    "safety_factor": 4.03,
+    "asked": 2.0,
+    "ok": true
+   },
+   {
+    "part": "end plate's boss round its standoff",
+    "check": "bearing on the standoff: one end plate taking the same load over the boss's length",
+    "load": "875 N",
+    "value_MPa": 1.2,
+    "allowable_MPa": 30.0,
+    "safety_factor": 24.28,
+    "asked": 2.0,
+    "ok": true
+   },
+   {
+    "part": "end plate's boss round its standoff",
+    "check": "bearing: the abduction motor's peak taken at the long hub's end plate alone, on 30 mm of the boss",
+    "load": "279 N",
+    "value_MPa": 1.3,
+    "allowable_MPa": 30.0,
+    "safety_factor": 23.27,
+    "asked": 2.0,
+    "ok": true
+   }
+  ],
+  "boss_wall_mm": 2.85,
+  "note": "hand estimates; the plates, hubs and standoffs themselves are in docs/chase-dog/capstan_loads.json"
+ },
+ "skin_pieces_glued_to_the_ledge": [
+  5
+ ],
+ "out_of_line": [],
+ "files": [
+  {
+   "file": "end_plate_long_hub_A.stl",
+   "a_robot": 2,
+   "on_the_bed": "standing on its inboard edge, the hub lying: supports under the hub only, and a brim",
+   "on_the_bed_mm": [
+    103.7,
+    100.8,
+    112.2
+   ],
+   "square_needed_mm": 103.7,
+   "fits_the_bed": true,
+   "closed_solid": true,
+   "volume_cm3": 116.57,
+   "for_legs": "front left and back right"
+  },
+  {
+   "file": "end_plate_long_hub_B.stl",
+   "a_robot": 2,
+   "on_the_bed": "standing on its inboard edge, the hub lying: supports under the hub only, and a brim",
+   "on_the_bed_mm": [
+    103.7,
+    100.8,
+    112.2
+   ],
+   "square_needed_mm": 103.7,
+   "fits_the_bed": true,
+   "closed_solid": true,
+   "volume_cm3": 116.57,
+   "for_legs": "front right and back left"
+  },
+  {
+   "file": "end_plate_short_hub_A.stl",
+   "a_robot": 2,
+   "on_the_bed": "standing on its inboard edge, the hub lying: supports under the hub only, and a brim",
+   "on_the_bed_mm": [
+    77.7,
+    77.9,
+    112.2
+   ],
+   "square_needed_mm": 77.9,
+   "fits_the_bed": true,
+   "closed_solid": true,
+   "volume_cm3": 61.37,
+   "for_legs": "front left and back right"
+  },
+  {
+   "file": "end_plate_short_hub_B.stl",
+   "a_robot": 2,
+   "on_the_bed": "standing on its inboard edge, the hub lying: supports under the hub only, and a brim",
+   "on_the_bed_mm": [
+    77.7,
+    77.9,
+    112.2
+   ],
+   "square_needed_mm": 77.9,
+   "fits_the_bed": true,
+   "closed_solid": true,
+   "volume_cm3": 61.37,
+   "for_legs": "front right and back left"
+  },
+  {
+   "file": "outer_skin_2_L.stl",
+   "a_robot": 2,
+   "on_the_bed": "flat, the outer face down",
+   "on_the_bed_mm": [
+    131.1,
+    131.1,
+    2.0
+   ],
+   "square_needed_mm": 131.1,
+   "fits_the_bed": true,
+   "closed_solid": true,
+   "volume_cm3": 15.16,
+   "for_legs": "left"
+  },
+  {
+   "file": "outer_skin_2_R.stl",
+   "a_robot": 2,
+   "on_the_bed": "flat, the outer face down",
+   "on_the_bed_mm": [
+    131.1,
+    131.1,
+    2.0
+   ],
+   "square_needed_mm": 131.1,
+   "fits_the_bed": true,
+   "closed_solid": true,
+   "volume_cm3": 15.16,
+   "for_legs": "right"
+  },
+  {
+   "file": "outer_skin_3_L.stl",
+   "a_robot": 2,
+   "on_the_bed": "flat, the outer face down",
+   "on_the_bed_mm": [
+    67.5,
+    67.6,
+    2.0
+   ],
+   "square_needed_mm": 67.6,
+   "fits_the_bed": true,
+   "closed_solid": true,
+   "volume_cm3": 3.33,
+   "for_legs": "left"
+  },
+  {
+   "file": "outer_skin_3_R.stl",
+   "a_robot": 2,
+   "on_the_bed": "flat, the outer face down",
+   "on_the_bed_mm": [
+    67.5,
+    67.6,
+    2.0
+   ],
+   "square_needed_mm": 67.6,
+   "fits_the_bed": true,
+   "closed_solid": true,
+   "volume_cm3": 3.33,
+   "for_legs": "right"
+  },
+  {
+   "file": "outer_skin_4_L.stl",
+   "a_robot": 2,
+   "on_the_bed": "flat, the outer face down",
+   "on_the_bed_mm": [
+    67.6,
+    67.5,
+    2.0
+   ],
+   "square_needed_mm": 67.6,
+   "fits_the_bed": true,
+   "closed_solid": true,
+   "volume_cm3": 3.33,
+   "for_legs": "left"
+  },
+  {
+   "file": "outer_skin_4_R.stl",
+   "a_robot": 2,
+   "on_the_bed": "flat, the outer face down",
+   "on_the_bed_mm": [
+    67.6,
+    67.5,
+    2.0
+   ],
+   "square_needed_mm": 67.6,
+   "fits_the_bed": true,
+   "closed_solid": true,
+   "volume_cm3": 3.33,
+   "for_legs": "right"
+  },
+  {
+   "file": "outer_skin_5_L.stl",
+   "a_robot": 2,
+   "on_the_bed": "flat, the outer face down",
+   "on_the_bed_mm": [
+    62.3,
+    62.3,
+    2.0
+   ],
+   "square_needed_mm": 62.3,
+   "fits_the_bed": true,
+   "closed_solid": true,
+   "volume_cm3": 0.47,
+   "for_legs": "left"
+  },
+  {
+   "file": "outer_skin_5_R.stl",
+   "a_robot": 2,
+   "on_the_bed": "flat, the outer face down",
+   "on_the_bed_mm": [
+    62.3,
+    62.3,
+    2.0
+   ],
+   "square_needed_mm": 62.3,
+   "fits_the_bed": true,
+   "closed_solid": true,
+   "volume_cm3": 0.47,
+   "for_legs": "right"
+  }
+ ],
+ "cut_by_capstan_split": "the outer plate, the inner plate, the lid and the largest skin piece are cut for the bed and written, with these holes, tabs and ledges, by cad/capstan_split.py",
+ "hardware_a_robot": {
+  "aluminium standoff, 100 mm long, 10 mm round or 8 mm hexagon, M4 tapped at least 8 mm deep at both ends": 16,
+  "M4 x 12 countersunk screw (ISO 10642): outer plate to all four standoffs, and the inboard end of the two end standoffs": 24,
+  "M4 x 12 button head screw (ISO 7380): inner plate to the two middle standoffs": 8,
+  "M3 heat-set insert, 5.7 mm long, 4.0 mm hole: lid": 16,
+  "M3 x 6 button head screw (ISO 7380): lid": 16,
+  "M3 heat-set insert, 4 mm long, 4.0 mm hole: outer skin": 68,
+  "M3 x 5 button head screw (ISO 7380): outer skin": 68
+ }
+}

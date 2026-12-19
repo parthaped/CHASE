@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CHASE arm: SO-101 follower assembly guide</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  @page { size: Letter; margin: 14mm 14mm 16mm 14mm; }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", Arial, sans-serif; color: #2B2E33; line-height: 1.42; font-size: 11.2pt; margin: 0 auto; max-width: 980px; padding: 18px; }
+  h1 { font-size: 25pt; margin: 0 0 4px; line-height: 1.15; }
+  h2 { font-size: 16.5pt; margin: 0 0 8px; padding-top: 4px; border-top: 3px solid #2B2E33; break-after: avoid; }
+  h3 { font-size: 12.5pt; margin: 14px 0 4px; break-after: avoid; }
+  p { margin: 5px 0 8px; }
+  ul, ol { margin: 4px 0 8px; padding-left: 22px; }
+  li { margin: 2px 0; }
+  a { color: #1B4F8A; }
+  code { font-family: Consolas, "Courier New", monospace; font-size: 9.6pt; background: #F1F2F4; padding: 1px 4px; border-radius: 3px; }
+  pre { font-family: Consolas, "Courier New", monospace; font-size: 9.4pt; background: #F1F2F4; padding: 8px 10px; border-radius: 5px; margin: 6px 0 10px; white-space: pre-wrap; }
+  table { border-collapse: collapse; width: 100%; margin: 6px 0 10px; font-size: 10.2pt; }
+  th, td { border: 1px solid #C9CCD1; padding: 4px 7px; text-align: left; vertical-align: top; }
+  th { background: #EEF0F2; }
+  td.n, th.n { text-align: right; white-space: nowrap; }
+  section.page { break-before: page; }
+  .keep { break-inside: avoid; }
+  .sub { color: #5A5E66; font-size: 11pt; margin: 0 0 10px; }
+  .note { border: 1.5px solid #2B2E33; border-radius: 6px; padding: 7px 11px; margin: 8px 0 10px; background: #FAF6EE; break-inside: avoid; }
+  .note b:first-child { display: block; }
+  .key { display: flex; gap: 14px; font-size: 9.4pt; color: #5A5E66; margin: 2px 0 6px; flex-wrap: wrap; }
+  .sw { display: inline-block; width: 13px; height: 13px; border-radius: 3px; vertical-align: -2px; margin-right: 5px; border: 1px solid #8A8F98; }
+  .step { display: grid; grid-template-columns: 50% 1fr; gap: 14px; align-items: start; break-inside: avoid; margin: 6px 0 12px; padding-top: 8px; border-top: 1px solid #C9CCD1; }
+  .step img { width: 100%; border: 1px solid #C9CCD1; border-radius: 5px; }
+  .step h3 { margin-top: 0; }
+  .num { display: inline-block; min-width: 25px; height: 25px; line-height: 25px; border-radius: 13px; background: #2B2E33; color: #fff; text-align: center; font-size: 10.5pt; font-weight: 700; margin-right: 6px; padding: 0 6px; }
+  .screw { font-size: 10pt; background: #EEF0F2; border-radius: 4px; padding: 3px 7px; display: inline-block; margin: 2px 0 4px; }
+  img.wide { width: 100%; border: 1px solid #C9CCD1; border-radius: 5px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .small { font-size: 9.6pt; color: #5A5E66; }
+  a.url { word-break: break-all; }
+  @media print { body { padding: 0 2px; max-width: none; } }
+  tr { break-inside: avoid; }
+  img.over { width: 58%; display: block; margin: 0 auto; }
+</style>
+</head>
+<body>
+
+<section>
+<h1>CHASE arm: SO-101 follower assembly guide</h1>
+<p class="sub">The arm that rides on the dog's deck, built and tested on a bench first. Team SP27-26, 5 December 2026.</p>
+
+<div class="note">
+<b>Read this first</b>
+Nobody on the team has built this arm yet. This guide puts the maker's own instructions in one place: TheRobotStudio's
+SO-ARM100 README (parts and printing) and the LeRobot SO-101 page (motor set-up, assembly, calibration), both Apache-2.0.
+Where the two leave something open, the guide says so. The maker's short video for each joint is linked in each step and
+shows the screw positions, which the pictures here do not.
+</div>
+
+<img class="wide over" src="img/overview.png" alt="The finished arm with its six motors named">
+<p class="small">The finished follower arm, drawn from the maker's model. Six identical bus servos: five move the arm, the
+sixth closes the gripper. Motor numbers are the bus IDs you will set before assembly.</p>
+
+<div class="two">
+<div>
+<h3>What it is</h3>
+<ul>
+  <li>5 joints and a gripper, 6 servos on one daisy-chained cable</li>
+  <li>11 printed parts</li>
+  <li>Two screw sizes: M2×6 hold the servos in the printed parts, M3×6 hold the horns and the parts that turn on them</li>
+  <li>One controller board on the base, USB to a computer</li>
+</ul>
+</div>
+<div>
+<h3>The order of work</h3>
+<ol>
+  <li>Print the 11 parts and clean them</li>
+  <li>Give each servo its ID, one at a time, and label it</li>
+  <li>Assemble from the base up, joint 1 to the gripper</li>
+  <li>Chain the cables and fit the controller board</li>
+  <li>Calibrate, then move each joint</li>
+</ol>
+</div>
+</div>
+
+<h3>About the pictures</h3>
+<p>Every picture is rendered from the maker's geometry, in the pose the model rests in.</p>
+<div class="key">
+  <span><span class="sw" style="background:#ED9E29"></span>the part this step adds</span>
+  <span><span class="sw" style="background:#F6CE94"></span>the same part where it sits behind another</span>
+  <span><span class="sw" style="background:#D1D4D9"></span>printed parts already fitted</span>
+  <span><span class="sw" style="background:#5C6169"></span>servos already fitted</span>
+</div>
+<p class="small">Not drawn, because the maker's model does not contain them: screws, the 3-pin cables, the controller board
+and the power lead. The corner box in each step picture shows the whole arm so far.</p>
+</section>
+
+<section class="page">
+<h2>1. Print the parts</h2>
+<img class="wide" src="img/parts.png" alt="The eleven printed parts, numbered">
+<p class="small">The eleven print files, each lying as its file is oriented. Sizes are the bounding box of each file.</p>
+
+<table>
+<tr><th class="n">#</th><th>File (in <code>STL/SO101/Individual/</code>)</th><th>What it is</th><th class="n">Size, mm</th><th>Fitted in step</th></tr>
+<tr><td class="n">1</td><td>Base_SO101.stl</td><td>base, holds motor 1</td><td class="n">111 × 72 × 87</td><td>1</td></tr>
+<tr><td class="n">2</td><td>Base_motor_holder_SO101.stl</td><td>clamps motor 1 into the base</td><td class="n">48 × 31 × 80</td><td>2</td></tr>
+<tr><td class="n">3</td><td>Rotation_Pitch_SO101.stl</td><td>shoulder, turns on motor 1</td><td class="n">60 × 84 × 46</td><td>3</td></tr>
+<tr><td class="n">4</td><td>Motor_holder_SO101_Base.stl</td><td>holder for motor 2 on the shoulder</td><td class="n">28 × 38 × 55</td><td>4</td></tr>
+<tr><td class="n">5</td><td>Upper_arm_SO101.stl</td><td>upper arm, holds motor 3</td><td class="n">142 × 25 × 67</td><td>6</td></tr>
+<tr><td class="n">6</td><td>Under_arm_SO101.stl</td><td>forearm</td><td class="n">131 × 24 × 64</td><td>8</td></tr>
+<tr><td class="n">7</td><td>Motor_holder_SO101_Wrist.stl</td><td>holder for motor 4 on the forearm</td><td class="n">28 × 37 × 56</td><td>9</td></tr>
+<tr><td class="n">8</td><td>Wrist_Roll_Pitch_SO101.stl</td><td>wrist, holds motor 5</td><td class="n">62 × 36 × 78</td><td>11</td></tr>
+<tr><td class="n">9</td><td>Wrist_Roll_Follower_SO101.stl</td><td>gripper body with the fixed jaw, holds motor 6</td><td class="n">65 × 52 × 105</td><td>12</td></tr>
+<tr><td class="n">10</td><td>Moving_Jaw_SO101.stl</td><td>the jaw motor 6 moves</td><td class="n">22 × 92 × 48</td><td>14</td></tr>
+<tr><td class="n">11</td><td>WaveShare_Mounting_Plate_SO101.stl</td><td>plate for the controller board</td><td class="n">51 × 42 × 8</td><td>15</td></tr>
+</table>
+
+<div class="two">
+<div>
+<h3>One plate or single parts</h3>
+<p>The maker also gives all follower parts in a single file, already turned the right way up:</p>
+<ul>
+  <li><code>Prusa_Follower_SO101.stl</code>: 243 × 205 mm, for a 205 × 250 mm bed</li>
+  <li><code>Ender_Follower_SO101.stl</code>: for a 220 × 220 mm bed</li>
+  <li><code>BambuLabA1mini_Follower_SO101.stl</code>: for the A1 mini</li>
+</ul>
+<p>Print the plate file or the single parts, not both. The zip sent with this guide holds the eleven single parts and
+the Prusa plate.</p>
+<p class="small">Do not print <code>Handle</code>, <code>Trigger</code> or <code>Wrist_Roll_SO101</code>: they belong to
+the leader arm, which CHASE does not use.</p>
+</div>
+<div>
+<h3>Print settings (the maker's)</h3>
+<ul>
+  <li>PLA+</li>
+  <li>0.4 mm nozzle at 0.2 mm layers, or 0.6 mm nozzle at 0.4 mm layers</li>
+  <li>15 % infill</li>
+  <li>Supports everywhere, but not on slopes steeper than 45° from the bed</li>
+  <li>No supports inside screw holes that lie on their side</li>
+</ul>
+<h3>Check the fit first</h3>
+<p>Before the long print, print the two small gauges in <code>STL/Gauges/</code> (<code>Gauge_0.STL</code> and
+<code>Gauge_tight_1.STL</code>) and try them on a servo. If no servo has arrived, the same folder has gauges that test
+against a 4 × 2 Lego brick.</p>
+</div>
+</div>
+<p class="small">Source of the files: <a class="url" href="https://github.com/TheRobotStudio/SO-ARM100">https://github.com/TheRobotStudio/SO-ARM100</a> (folder <code>STL/SO101</code>).</p>
+</section>
+
+<section>
+<h2 style="margin-top:18px">2. What you need besides the prints</h2>
+<p>The maker's list for one follower arm. Prices are the maker's, not quotes; nothing here has been ordered.</p>
+<table>
+<tr><th>Item</th><th class="n">Qty</th><th>Notes</th></tr>
+<tr><td>Feetech STS3215 bus servo, 1/345 gear</td><td class="n">6</td><td>All six the same. Comes as 7.4 V (the maker's default, part C001) or 12 V. See the box below.</td></tr>
+<tr><td>Motor control board (the maker links a Waveshare bus servo board)</td><td class="n">1</td><td>joins the servo chain to the computer by USB and takes the power supply</td></tr>
+<tr><td>Power supply</td><td class="n">1</td><td>5 V for 7.4 V servos; 12 V, 5 A or more for 12 V servos</td></tr>
+<tr><td>USB-C cable</td><td class="n">1</td><td>board to computer</td></tr>
+<tr><td>Table clamps</td><td class="n">2</td><td>hold the base to the bench</td></tr>
+<tr><td>Phillips screwdrivers, #0 and #1</td><td class="n">1 set</td><td>the two sizes the maker recommends</td></tr>
+<tr><td>M2×6 and M3×6 screws, servo horns, 3-pin cables</td><td class="n">see right</td><td>The maker's list has no line for these, so they are expected in the servo boxes. We have not confirmed that for any seller: check the listing. By our count of the maker's steps the arm uses about 24 M2×6 and about 50 M3×6, reading "four on both sides" as four a side.</td></tr>
+</table>
+
+<div class="note">
+<b>Choose the servo voltage before buying anything</b>
+CHASE's cost table lists the 12 V servo (six at about USD 20). The maker builds with the 7.4 V servo and says it is
+sufficient; it gives 16.5 kg·cm at stall on 6 V, the 12 V one 30 kg·cm. One supply feeds the whole chain, so all six must be the same
+voltage. The printed parts and every step below are the same for both.
+</div>
+
+<h3>A computer with LeRobot</h3>
+<p>Setting the servo IDs and calibrating use Hugging Face's LeRobot tools. Install LeRobot by its own installation guide,
+then add the Feetech support:</p>
+<pre>pip install 'lerobot[feetech]'</pre>
+<p class="small">LeRobot installation: <a class="url" href="https://huggingface.co/docs/lerobot/installation">https://huggingface.co/docs/lerobot/installation</a>.
+The SO-101 page this guide follows: <a class="url" href="https://huggingface.co/docs/lerobot/so101">https://huggingface.co/docs/lerobot/so101</a>.</p>
+
+<h2 style="margin-top:18px">3. Before you assemble</h2>
+<h3>Clean the parts</h3>
+<p>Remove all support material. A small screwdriver under the edge of the support lifts it off. Check that a servo slides
+into each pocket without force.</p>
+
+<h3>Give every servo its ID, one at a time</h3>
+<p>New servos all answer to ID 1, so each must be set alone on the board before they are chained. Do this before any servo
+goes into a printed part.</p>
+<ol>
+  <li>Plug the board into power and into the computer. On a Waveshare board, both jumpers sit on channel <b>B</b> (USB).</li>
+  <li>Find the board's port: run <code>lerobot-find-port</code> and unplug the USB cable when it asks.</li>
+  <li>Run the set-up, with the port it printed:
+<pre>lerobot-setup-motors --robot.type=so101_follower --robot.port=&lt;your port&gt;</pre></li>
+  <li>It asks for one motor at a time, starting with the gripper: connect <b>only that servo</b> to the board, press Enter,
+  and wait for the line that confirms its ID. Then unplug it and connect the next.</li>
+  <li>Write the number on each servo as soon as it is set.</li>
+</ol>
+<table>
+<tr><th>The script asks for</th><th class="n">ID it sets</th><th>Joint</th><th>Goes into</th></tr>
+<tr><td>gripper</td><td class="n">6</td><td>opens and closes the jaw</td><td>gripper body (part 9)</td></tr>
+<tr><td>wrist_roll</td><td class="n">5</td><td>turns the gripper about the forearm's line</td><td>wrist (part 8)</td></tr>
+<tr><td>wrist_flex</td><td class="n">4</td><td>bends the wrist</td><td>wrist motor holder on the forearm (part 7)</td></tr>
+<tr><td>elbow_flex</td><td class="n">3</td><td>bends the elbow</td><td>upper arm (part 5)</td></tr>
+<tr><td>shoulder_lift</td><td class="n">2</td><td>raises the upper arm</td><td>shoulder motor holder (part 4)</td></tr>
+<tr><td>shoulder_pan</td><td class="n">1</td><td>turns the whole arm on the base</td><td>base (part 1)</td></tr>
+</table>
+<p>If a step fails, check the power lead, the USB cable and the 3-pin cable, in that order. The power lead comes loose
+easily while the board is being handled.</p>
+<p><b>Leave one 3-pin cable plugged into each servo.</b> The maker advises fitting a cable to each servo as it is placed,
+before the next part covers its sockets.</p>
+</section>
+
+<section class="page">
+<h2>4. Assembly, base to gripper</h2>
+<p>Each servo has two horns: a driven one on the output shaft (the maker calls it the top horn) and a free one opposite it.
+Unless a step says otherwise, fit both before the servo goes in: the top horn held by one M3×6 screw in its centre, the
+bottom horn pushed on with no screw. Do not overtighten: the screws thread into plastic.</p>
+
+<div class="keep">
+<h3 style="margin-top:10px">Joint 1: the base and the shoulder</h3>
+<p class="small">Maker's video: <a class="url" href="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/lerobot/Joint1_v2.mp4">https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/lerobot/Joint1_v2.mp4</a></p>
+
+<div class="step">
+  <img src="img/s01.png" alt="Motor 1 in the base">
+  <div>
+    <h3><span class="num">1</span>Motor 1 into the base</h3>
+    <ul>
+      <li>Fit both horns to motor 1.</li>
+      <li>Place motor 1 into the base (part 1).</li>
+      <li>Fasten it with four M2×6 screws, two from the top and two from the bottom.</li>
+    </ul>
+    <span class="screw">1 × M3×6 (horn) · 4 × M2×6</span>
+  </div>
+</div>
+</div>
+
+<div class="step">
+  <img src="img/s02.png" alt="Base motor holder">
+  <div>
+    <h3><span class="num">2</span>Base motor holder</h3>
+    <ul>
+      <li>Slide the base motor holder (part 2) over motor 1.</li>
+      <li>Fasten it with two M2×6 screws, one on each side.</li>
+    </ul>
+    <span class="screw">2 × M2×6</span>
+  </div>
+</div>
+
+<div class="step">
+  <img src="img/s03.png" alt="Shoulder part on motor 1">
+  <div>
+    <h3><span class="num">3</span>Shoulder</h3>
+    <ul>
+      <li>Attach the shoulder (part 3, <code>Rotation_Pitch</code>) to motor 1.</li>
+      <li>Tighten it with four M3×6 screws on top and four on the bottom.</li>
+    </ul>
+    <span class="screw">8 × M3×6</span>
+    <p class="small">Check: the shoulder turns on the base by hand, smoothly, with the servo unpowered.</p>
+  </div>
+</div>
+
+<div class="step">
+  <img src="img/s04.png" alt="Shoulder motor holder">
+  <div>
+    <h3><span class="num">4</span>Shoulder motor holder</h3>
+    <ul>
+      <li>Add the shoulder motor holder (part 4, <code>Motor_holder_SO101_Base</code>) on top of the shoulder. It is the
+      pocket motor 2 drops into next.</li>
+    </ul>
+    <p class="small">The maker's text gives no screws for this part on its own; the video shows how it seats.</p>
+  </div>
+</div>
+
+<div class="keep">
+<h3>Joint 2: the upper arm</h3>
+<p class="small">Maker's video: <a class="url" href="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/lerobot/Joint2_v2.mp4">https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/lerobot/Joint2_v2.mp4</a></p>
+
+<div class="step">
+  <img src="img/s05.png" alt="Motor 2 into the shoulder">
+  <div>
+    <h3><span class="num">5</span>Motor 2 into the shoulder</h3>
+    <ul>
+      <li>Fit both horns to motor 2.</li>
+      <li>Slide motor 2 in from the top.</li>
+      <li>Fasten it with four M2×6 screws.</li>
+    </ul>
+    <span class="screw">1 × M3×6 (horn) · 4 × M2×6</span>
+  </div>
+</div>
+</div>
+
+<div class="step">
+  <img src="img/s06.png" alt="Upper arm on motor 2">
+  <div>
+    <h3><span class="num">6</span>Upper arm</h3>
+    <ul>
+      <li>Attach the upper arm (part 5) to motor 2's horns.</li>
+      <li>Four M3×6 screws on each side.</li>
+    </ul>
+    <span class="screw">8 × M3×6</span>
+  </div>
+</div>
+
+<div class="keep">
+<h3>Joint 3: the elbow</h3>
+<p class="small">Maker's video: <a class="url" href="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/lerobot/Joint3_v2.mp4">https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/lerobot/Joint3_v2.mp4</a></p>
+
+<div class="step">
+  <img src="img/s07.png" alt="Motor 3 in the top of the upper arm">
+  <div>
+    <h3><span class="num">7</span>Motor 3 into the upper arm</h3>
+    <ul>
+      <li>Fit both horns to motor 3.</li>
+      <li>Insert motor 3 into the top of the upper arm.</li>
+      <li>Fasten it with four M2×6 screws.</li>
+    </ul>
+    <span class="screw">1 × M3×6 (horn) · 4 × M2×6</span>
+  </div>
+</div>
+</div>
+
+<div class="step">
+  <img src="img/s08.png" alt="Forearm on motor 3">
+  <div>
+    <h3><span class="num">8</span>Forearm</h3>
+    <ul>
+      <li>Connect the forearm (part 6, <code>Under_arm</code>) to motor 3's horns.</li>
+      <li>Four M3×6 screws on each side.</li>
+    </ul>
+    <span class="screw">8 × M3×6</span>
+  </div>
+</div>
+
+<div class="keep">
+<h3>Joint 4: the wrist bend</h3>
+<p class="small">Maker's video: <a class="url" href="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/lerobot/Joint4_v2.mp4">https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/lerobot/Joint4_v2.mp4</a></p>
+
+<div class="step">
+  <img src="img/s09.png" alt="Wrist motor holder on the forearm">
+  <div>
+    <h3><span class="num">9</span>Wrist motor holder</h3>
+    <ul>
+      <li>Slide the wrist motor holder (part 7, <code>Motor_holder_SO101_Wrist</code>) over the end of the forearm.</li>
+    </ul>
+  </div>
+</div>
+</div>
+
+<div class="step">
+  <img src="img/s10.png" alt="Motor 4 in the wrist motor holder">
+  <div>
+    <h3><span class="num">10</span>Motor 4 into the forearm</h3>
+    <ul>
+      <li>Fit both horns to motor 4.</li>
+      <li>Slide motor 4 in.</li>
+      <li>Fasten it with four M2×6 screws.</li>
+    </ul>
+    <span class="screw">1 × M3×6 (horn) · 4 × M2×6</span>
+  </div>
+</div>
+
+<div class="keep">
+<h3>Joint 5: the wrist roll</h3>
+<p class="small">Maker's video: <a class="url" href="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/lerobot/Joint5_v2.mp4">https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/lerobot/Joint5_v2.mp4</a></p>
+
+<div class="step">
+  <img src="img/s11.png" alt="Wrist with motor 5 on motor 4">
+  <div>
+    <h3><span class="num">11</span>Wrist with motor 5</h3>
+    <ul>
+      <li>Off the arm: insert motor 5 into the wrist (part 8, <code>Wrist_Roll_Pitch</code>) and fasten it with two
+      M2×6 screws from the front.</li>
+      <li>Fit <b>one horn only</b> to motor 5, on its output shaft, with its M3×6 screw.</li>
+      <li>Fasten the wrist to motor 4 with four M3×6 screws on both sides.</li>
+    </ul>
+    <span class="screw">2 × M2×6 · 1 × M3×6 (horn) · 8 × M3×6</span>
+  </div>
+</div>
+</div>
+
+<div class="keep">
+<h3>The gripper</h3>
+<p class="small">Maker's video: <a class="url" href="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/lerobot/Gripper_v2.mp4">https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/lerobot/Gripper_v2.mp4</a></p>
+
+<div class="step">
+  <img src="img/s12.png" alt="Gripper body on motor 5">
+  <div>
+    <h3><span class="num">12</span>Gripper body</h3>
+    <ul>
+      <li>Attach the gripper body (part 9, <code>Wrist_Roll_Follower</code>) to motor 5's horn with four M3×6 screws.</li>
+    </ul>
+    <span class="screw">4 × M3×6</span>
+  </div>
+</div>
+</div>
+
+<div class="step">
+  <img src="img/s13.png" alt="Motor 6 in the gripper body">
+  <div>
+    <h3><span class="num">13</span>Motor 6 into the gripper</h3>
+    <ul>
+      <li>Insert motor 6 and fasten it with two M2×6 screws on each side.</li>
+      <li>Then fit both horns to motor 6: the top horn with its M3×6 screw, the bottom horn with none.</li>
+    </ul>
+    <span class="screw">4 × M2×6 · 1 × M3×6 (horn)</span>
+  </div>
+</div>
+
+<div class="step">
+  <img src="img/s14.png" alt="Moving jaw on motor 6">
+  <div>
+    <h3><span class="num">14</span>Moving jaw</h3>
+    <ul>
+      <li>Fit the moving jaw (part 10) and fasten it with four M3×6 screws on both sides.</li>
+    </ul>
+    <span class="screw">8 × M3×6</span>
+    <p class="small">Check: the jaw closes onto the fixed jaw without rubbing the gripper body.</p>
+  </div>
+</div>
+</section>
+
+<section class="page">
+<h2>5. Cables and the controller board</h2>
+<div class="step" style="border-top:none">
+  <img src="img/s15.png" alt="Controller board plate at the back of the base">
+  <div>
+    <h3><span class="num">15</span>Board plate, board and chain</h3>
+    <ul>
+      <li>Join each servo to the next with a 3-pin cable: 6 to 5, 5 to 4, 4 to 3, 3 to 2, 2 to 1.</li>
+      <li>Run the cable from motor 1 to the controller board.</li>
+      <li>Fit the board on its plate (part 11) at the back of the base.</li>
+      <li>Leave enough slack at every joint for its full swing. Move each joint through its range by hand, unpowered,
+      and watch that no cable is pulled or pinched.</li>
+    </ul>
+    <p class="small">The picture is seen from behind the base. The board and cables are not drawn.</p>
+  </div>
+</div>
+
+<h2 style="margin-top:14px">6. Calibrate and first movement</h2>
+<ol>
+  <li>Clamp the base to the bench. Keep hands and cables clear of the arm's reach.</li>
+  <li>Power the board and plug in USB. Run, with your port and any name you like for this arm:
+<pre>lerobot-calibrate --robot.type=so101_follower --robot.port=&lt;your port&gt; --robot.id=chase_arm</pre></li>
+  <li>When asked, hold the arm with every joint in the middle of its range and press Enter.</li>
+  <li>Then move each joint, one after another, through its full range and back.</li>
+</ol>
+<p class="small">Maker's calibration video: <a class="url" href="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/lerobot/calibrate_so101_2.mp4">https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/lerobot/calibrate_so101_2.mp4</a></p>
+
+<h3>Joint ranges to expect</h3>
+<p>From the maker's model, measured from the pose in the pictures:</p>
+<table>
+<tr><th class="n">Motor</th><th>Joint</th><th class="n">Range</th></tr>
+<tr><td class="n">1</td><td>shoulder pan</td><td class="n">−110° to +110°</td></tr>
+<tr><td class="n">2</td><td>shoulder lift</td><td class="n">−100° to +100°</td></tr>
+<tr><td class="n">3</td><td>elbow flex</td><td class="n">−97° to +97°</td></tr>
+<tr><td class="n">4</td><td>wrist flex</td><td class="n">−95° to +95°</td></tr>
+<tr><td class="n">5</td><td>wrist roll</td><td class="n">−157° to +163°</td></tr>
+<tr><td class="n">6</td><td>gripper</td><td class="n">−10° to +100°</td></tr>
+</table>
+
+<h3>Checklist before calling it built</h3>
+<ul>
+  <li>Every servo answers on the bus with its own ID, 1 to 6</li>
+  <li>Every joint moves through its range by hand with no cable pulled tight</li>
+  <li>No screw head stands proud where a part sweeps past</li>
+  <li>The calibration finished without an error and the arm holds a pose when powered</li>
+  <li>The gripper closes fully and opens fully</li>
+</ul>
+
+<div class="note">
+<b>What this guide does not cover yet</b>
+How the arm's base fastens to the dog's deck is not drawn, so build and test the arm on the bench with the table clamps.
+On the dog the arm is planned to run from the robot's own power and a bridge to the servo bus; for the bench, the USB
+board above is all it needs. The gripper's grip on real objects, and the servos' real torque, are still to be measured.
+</div>
+
+<p class="small">Sources: TheRobotStudio, SO-ARM100 (<a class="url" href="https://github.com/TheRobotStudio/SO-ARM100">https://github.com/TheRobotStudio/SO-ARM100</a>,
+Apache-2.0): parts, print settings, print files and the model the pictures are rendered from. Hugging Face LeRobot, SO-101
+page (<a class="url" href="https://huggingface.co/docs/lerobot/so101">https://huggingface.co/docs/lerobot/so101</a>, Apache-2.0): motor set-up, assembly steps, screw
+counts and calibration. Pictures: <code>docs/arm-assembly/make_arm_guide.py</code>.</p>
+</section>
+
+</body>
+</html>

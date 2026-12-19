@@ -23,8 +23,8 @@ SKINS = ["body_base_skin", "body_base_shell"] + [f"{leg}_scapula_skin" for leg i
 
 # where the callouts point, in the base_link frame (metres): centres of the carried parts as cad/capstan_dog.py places them
 POINTS = {
-    "oakd": (0.486, 0.0, 0.064), "mic": (0.384, 0.0, 0.061), "speaker": (0.428, 0.0, 0.058), "estop": (-0.140, 0.0, 0.137),
-    "arm_base": (0.0, -0.040, 0.140), "jetson": (0.203, 0.0, 0.055), "battery": (0.0, 0.0, -0.033),
+    "oakd": (0.486, 0.0, 0.064), "mic": (0.384, 0.0, 0.061), "speaker": (0.428, 0.0, 0.058), "estop": (-0.400, 0.0, 0.135),
+    "arm_base": (0.390, -0.040, 0.158), "jetson": (0.203, 0.0, 0.055), "battery": (0.0, 0.0, -0.033),
     "safety_mcu": (-0.203, 0.0, 0.055), "body": (-0.06, -0.143, 0.05),
 }
 GEOMS = {"abduction": "FR_base_drum", "sector": "FR_thigh_sector", "knee_sector": "FR_crank_sector", "spring": "FR_calf_spring",

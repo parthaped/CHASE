@@ -17,9 +17,9 @@
   }
  },
  "loads": {
-  "robot_weight_N": 167.4,
-  "standing_foot_force_N": 41.8,
-  "foot_force_the_leg_motors_can_hold_N": 237,
+  "robot_weight_N": 169.0,
+  "standing_foot_force_N": 42.3,
+  "foot_force_the_leg_motors_can_hold_N": 235,
   "sideways_foot_force_abduction_can_hold_N": 34,
   "rope_preload_N": 160,
   "rope_tight_side_N": 283,
@@ -71,10 +71,10 @@
    "part": "rope at abduction, 2 side by side",
    "check": "each rope's tight side against the maker's breaking load",
    "load": "motor peak plus preload, shared evenly",
-   "value": 141,
+   "value": 157,
    "unit": "N",
    "allowable": 981.0,
-   "safety_factor": 6.96,
+   "safety_factor": 6.25,
    "asked": 5.0,
    "ok": true,
    "note": "even sharing is an assumption: each rope has its own tensioner and has to be set to the same pull",
@@ -84,10 +84,10 @@
    "part": "rope at abduction, 2 side by side",
    "check": "preload of each, held all the time, against 20 percent of its breaking load",
    "load": "preload",
-   "value": 80,
+   "value": 96,
    "unit": "N",
    "allowable": 196.20000000000002,
-   "safety_factor": 2.45,
+   "safety_factor": 2.04,
    "asked": 1.0,
    "ok": true,
    "note": "",
@@ -187,24 +187,24 @@
   {
    "part": "abduction motor drum's steel pin",
    "check": "bending, the pin taken alone",
-   "load": "rope pull 321 N",
-   "value": 124.5,
+   "load": "rope pull 384 N",
+   "value": 148.9,
    "unit": "MPa",
    "allowable": 400.0,
-   "safety_factor": 3.21,
+   "safety_factor": 2.69,
    "asked": 2.0,
    "ok": true,
-   "note": "sags 0.019 mm",
+   "note": "sags 0.023 mm",
    "fix": ""
   },
   {
    "part": "abduction drum's outboard bearing 6x19x6",
    "check": "radial load against its static rating",
    "load": "rope pull",
-   "value": 138.9,
+   "value": 166.2,
    "unit": "N",
    "allowable": 950.0,
-   "safety_factor": 6.84,
+   "safety_factor": 5.72,
    "asked": 2.0,
    "ok": true,
    "note": "",
@@ -214,10 +214,10 @@
    "part": "abduction motor's own bearings",
    "check": "side load they carry all the time",
    "load": "rope pull",
-   "value": 182.1,
+   "value": 217.8,
    "unit": "N",
    "allowable": 300.0,
-   "safety_factor": 1.65,
+   "safety_factor": 1.38,
    "asked": 1.0,
    "ok": true,
    "note": "allowable is a guess: no radial rating is published for the TYI 5008",
@@ -226,11 +226,11 @@
   {
    "part": "thigh's hub on the hip axis, printed 30 mm",
    "check": "bending between the plates",
-   "load": "both sectors' rope pull and a 237 N foot",
+   "load": "both sectors' rope pull and a 235 N foot",
    "value": 9.5,
    "unit": "MPa",
    "allowable": 30.0,
-   "safety_factor": 3.15,
+   "safety_factor": 3.16,
    "asked": 2.0,
    "ok": true,
    "note": "",
@@ -253,10 +253,10 @@
    "part": "hip axis bearings 30x42x7",
    "check": "radial load against the static rating",
    "load": "rope pull and foot",
-   "value": 562.8,
+   "value": 561.9,
    "unit": "N",
    "allowable": 2900.0,
-   "safety_factor": 5.15,
+   "safety_factor": 5.16,
    "asked": 2.0,
    "ok": true,
    "note": "",
@@ -292,10 +292,10 @@
    "part": "tensioner block, printed",
    "check": "shear where it joins the rim, held",
    "load": "rope end 283 N",
-   "value": 1.8,
+   "value": 1.3,
    "unit": "MPa",
    "allowable": 5.0,
-   "safety_factor": 2.77,
+   "safety_factor": 3.98,
    "asked": 1.5,
    "ok": true,
    "note": "",
@@ -318,10 +318,10 @@
    "part": "thigh beam, printed 16 x 48",
    "check": "bending sideways at the hip",
    "load": "34 N sideways at the foot, and the foot standing 31 mm outboard of the thigh",
-   "value": 14.8,
+   "value": 14.7,
    "unit": "MPa",
    "allowable": 30.0,
-   "safety_factor": 2.03,
+   "safety_factor": 2.04,
    "asked": 2.0,
    "ok": true,
    "note": "",
@@ -331,7 +331,7 @@
    "part": "knee pin, steel 10 mm",
    "check": "bending between thigh and cheek",
    "load": "1399 N: rod force at the worst knee angle with the foot force and the spring's pull",
-   "value": 137.5,
+   "value": 137.4,
    "unit": "MPa",
    "allowable": 400.0,
    "safety_factor": 2.91,
@@ -707,11 +707,11 @@
   {
    "part": "carriage hub (abduction axis), printed 30 mm",
    "check": "bending between the core's two bearings, held",
-   "load": "rope pull 321 N",
-   "value": 2.5,
+   "load": "rope pull 384 N",
+   "value": 3.0,
    "unit": "MPa",
    "allowable": 10.0,
-   "safety_factor": 4.0,
+   "safety_factor": 3.35,
    "asked": 1.5,
    "ok": true,
    "note": "",
@@ -721,10 +721,10 @@
    "part": "abduction axis bearings 30x42x7",
    "check": "radial load against the static rating",
    "load": "rope pull and a whole foot force on one bearing",
-   "value": 557.9,
+   "value": 619.3,
    "unit": "N",
    "allowable": 2900.0,
-   "safety_factor": 5.2,
+   "safety_factor": 4.68,
    "asked": 2.0,
    "ok": true,
    "note": "",
@@ -733,11 +733,11 @@
   {
    "part": "spine box beam, printed",
    "check": "bending at the core, both feet of one end loaded",
-   "load": "237 N at the end plate on a 311 mm arm",
+   "load": "235 N at the end plate on a 311 mm arm",
    "value": 5.2,
    "unit": "MPa",
    "allowable": 30.0,
-   "safety_factor": 5.73,
+   "safety_factor": 5.77,
    "asked": 2.0,
    "ok": true,
    "note": "",
@@ -746,18 +746,31 @@
   {
    "part": "spine box beam, printed",
    "check": "shear from twist, one foot of a diagonal pair loaded",
-   "load": "12.0 N.m about the spine",
+   "load": "11.9 N.m about the spine",
    "value": 0.7,
    "unit": "MPa",
    "allowable": 15.0,
-   "safety_factor": 20.51,
+   "safety_factor": 20.65,
    "asked": 2.0,
    "ok": true,
    "note": "twists 0.41 deg; the box has to be closed for this: open on top it twists by tens of degrees",
    "fix": ""
+  },
+  {
+   "part": "arm seat at the front of the back, printed tub",
+   "check": "bending at its foot, a knock on the outstretched hand",
+   "load": "50 N on the hand 400 mm out",
+   "value": 0.6,
+   "unit": "MPa",
+   "allowable": 30.0,
+   "safety_factor": 47.5,
+   "asked": 2.0,
+   "ok": true,
+   "note": "its screws to the beam and the arm's own four screws are not drawn; on a 60 mm pattern this knock asks about 167 N of each of two",
+   "fix": ""
   }
  ],
- "passing": 54,
+ "passing": 55,
  "failing": [
   "rope at hip and knee, one 1 mm DM20: tight side against the maker's breaking load"
  ],
@@ -796,34 +809,34 @@
  "motors": [
   {
    "case": "standing",
-   "hip_motor_Nm": 0.92,
-   "knee_motor_Nm": 1.38,
-   "abduction_Nm": 0.11,
-   "hip_motor_over_continuous": 0.1
+   "hip_motor_Nm": 1.01,
+   "knee_motor_Nm": 1.42,
+   "abduction_Nm": 0.1,
+   "hip_motor_over_continuous": 0.11
   },
   {
    "case": "standing with its own weight again",
-   "hip_motor_Nm": 7.32,
-   "knee_motor_Nm": 7.79,
+   "hip_motor_Nm": 7.53,
+   "knee_motor_Nm": 7.86,
    "abduction_Nm": 0.21,
-   "hip_motor_over_continuous": 0.81
+   "hip_motor_over_continuous": 0.84
   },
   {
    "case": "trot on the spot (open loop)",
    "rms_Nm": [
-    2.26,
-    7.02,
-    7.29
+    2.4,
+    7.42,
+    6.95
    ],
    "rms_over_continuous": [
-    0.44,
-    0.782,
-    0.812
+    0.468,
+    0.826,
+    0.775
    ],
    "peak_Nm": [
-    5.17,
-    13.28,
-    13.94
+    5.34,
+    13.8,
+    13.61
    ],
    "share_of_time_at_a_limit": 0.0,
    "upright": true
@@ -831,19 +844,19 @@
   {
    "case": "side step trot, 8 deg (open loop)",
    "rms_Nm": [
-    8.49,
-    6.35,
-    7.43
+    8.41,
+    6.69,
+    8.37
    ],
    "rms_over_continuous": [
-    1.655,
-    0.708,
-    0.828
+    1.639,
+    0.746,
+    0.932
    ],
    "peak_Nm": [
     14.5,
-    15.04,
-    13.56
+    15.56,
+    16.06
    ],
    "share_of_time_at_a_limit": 0.318,
    "upright": true

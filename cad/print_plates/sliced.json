@@ -1,0 +1,55 @@
+{
+ "sliced_with": "OrcaSlicer 1.8.1, in its window: Slice all, then File > Export > Export all plate sliced file",
+ "supports": "tree (auto) is switched on in every project. Parts drawn to print without supports (drums, sliders, retainers, sectors, coupon) carry their own setting 'supports off'. A supported part nearer the bed's edge than 12 mm carries its own setting for tree trunks of one width and no support brim, which otherwise reach past the bed. The thigh and the shank, which lie corner to corner, carry their own setting 'normal (auto)': tree supports beside their ends print up to 3 mm past the bed.",
+ "bed_half_mm": 110.0,
+ "projects": [
+  {
+   "file": "11_arm_so101.3mf",
+   "settings": {
+    "layer_height": "0.2",
+    "wall_loops": "2",
+    "sparse_infill_density": "15%",
+    "enable_support": "1",
+    "support_type": "tree(auto)",
+    "brim_type": "no_brim",
+    "skirt_loops": "0"
+   },
+   "hours": 17.6,
+   "grams": 336.5,
+   "plates": [
+    {
+     "plate": 1,
+     "name": "SO-101 arm",
+     "hours": 17.55,
+     "grams": 336.46,
+     "supports_used": true,
+     "orcaslicer_says_outside": false,
+     "warnings": [],
+     "parts_left_out": [],
+     "walls_off_from_layout_mm": 0.29,
+     "furthest_line_past_the_bed_mm": 0.0,
+     "support_lines_reach_mm": [
+      -105.6,
+      -103.8,
+      103.2,
+      105.7
+     ]
+    }
+   ]
+  }
+ ],
+ "out_of_line": [
+  "01_fit_coupon.3mf: not sliced yet",
+  "02_rope_parts.3mf: not sliced yet",
+  "03_leg_front_left.3mf: not sliced yet",
+  "04_leg_front_right.3mf: not sliced yet",
+  "05_leg_back_left.3mf: not sliced yet",
+  "06_leg_back_right.3mf: not sliced yet",
+  "07_leg_skins_and_lids.3mf: not sliced yet",
+  "08_body_structure.3mf: not sliced yet",
+  "09_body_shells.3mf: not sliced yet",
+  "10_red_parts.3mf: not sliced yet"
+ ],
+ "hours_in_all": 17.6,
+ "grams_in_all": 336.5
+}

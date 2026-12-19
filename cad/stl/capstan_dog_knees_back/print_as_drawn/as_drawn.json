@@ -1,0 +1,335 @@
+{
+ "note": "as drawn in cad/capstan_dog.py, lying on the largest face: no screw holes, no inserts, no cable holes. The body's screws and the board covers are not designed yet, so these files show that every part fits the bed and let the prints be planned; they are not ready to print.",
+ "files": [
+  {
+   "file": "deck.stl",
+   "what": "deck: the plate the arm's plinth and the e-stop stand on",
+   "a_robot": 1,
+   "colour": "#2B2E33",
+   "on_the_bed_mm": [
+    120.0,
+    120.0,
+    5.0
+   ],
+   "footing_mm2": 14400.0,
+   "volume_cm3": 72.0,
+   "closed_solid": true,
+   "fits_the_bed": true
+  },
+  {
+   "file": "battery_tray.stl",
+   "what": "battery tray",
+   "a_robot": 1,
+   "colour": "#E3C28F",
+   "on_the_bed_mm": [
+    192.3,
+    192.3,
+    50.0
+   ],
+   "footing_mm2": 15132.0,
+   "volume_cm3": 81.72,
+   "closed_solid": true,
+   "fits_the_bed": true
+  },
+  {
+   "file": "arm_plinth.stl",
+   "what": "arm plinth: the tub the SO-101's base sits in",
+   "a_robot": 1,
+   "colour": "#2B2E33",
+   "on_the_bed_mm": [
+    84.0,
+    86.2,
+    24.0
+   ],
+   "footing_mm2": 7240.8,
+   "volume_cm3": 77.62,
+   "closed_solid": true,
+   "fits_the_bed": true
+  },
+  {
+   "file": "nose_plate.stl",
+   "what": "nose plate: holds the front legs' short hubs",
+   "a_robot": 1,
+   "colour": "#2B2E33",
+   "on_the_bed_mm": [
+    196.8,
+    196.8,
+    7.0
+   ],
+   "footing_mm2": 16723.9,
+   "volume_cm3": 117.07,
+   "closed_solid": true,
+   "fits_the_bed": true
+  },
+  {
+   "file": "rump_plate.stl",
+   "what": "rump plate: holds the back legs' short hubs",
+   "a_robot": 1,
+   "colour": "#2B2E33",
+   "on_the_bed_mm": [
+    196.8,
+    196.8,
+    7.0
+   ],
+   "footing_mm2": 16723.9,
+   "volume_cm3": 117.07,
+   "closed_solid": true,
+   "fits_the_bed": true
+  },
+  {
+   "file": "head.stl",
+   "what": "head pod",
+   "a_robot": 1,
+   "colour": "#E3C28F",
+   "on_the_bed_mm": [
+    119.9,
+    113.5,
+    94.0
+   ],
+   "footing_mm2": 77.7,
+   "volume_cm3": 70.81,
+   "closed_solid": false,
+   "fits_the_bed": true
+  },
+  {
+   "file": "visor.stl",
+   "what": "visor",
+   "a_robot": 1,
+   "colour": "#2B2E33",
+   "on_the_bed_mm": [
+    96.0,
+    96.0,
+    32.0
+   ],
+   "footing_mm2": 331.8,
+   "volume_cm3": 10.37,
+   "closed_solid": true,
+   "fits_the_bed": true
+  },
+  {
+   "file": "collar.stl",
+   "what": "collar",
+   "a_robot": 1,
+   "colour": "#C8102E",
+   "on_the_bed_mm": [
+    99.6,
+    126.0,
+    10.0
+   ],
+   "footing_mm2": 1199.3,
+   "volume_cm3": 12.07,
+   "closed_solid": true,
+   "fits_the_bed": true
+  },
+  {
+   "file": "rump.stl",
+   "what": "rump shell",
+   "a_robot": 1,
+   "colour": "#E3C28F",
+   "on_the_bed_mm": [
+    76.0,
+    92.0,
+    26.0
+   ],
+   "footing_mm2": 2338.0,
+   "volume_cm3": 23.0,
+   "closed_solid": true,
+   "fits_the_bed": true
+  },
+  {
+   "file": "tail.stl",
+   "what": "tail (drawn as a soft part)",
+   "a_robot": 1,
+   "colour": "#2B2E33",
+   "on_the_bed_mm": [
+    46.9,
+    46.7,
+    20.8
+   ],
+   "footing_mm2": 0.3,
+   "volume_cm3": 11.71,
+   "closed_solid": true,
+   "fits_the_bed": true
+  },
+  {
+   "file": "cover_abd_front_left.stl",
+   "what": "board cover, abduction drive, front left leg",
+   "a_robot": 1,
+   "colour": "#C8102E",
+   "on_the_bed_mm": [
+    63.0,
+    68.0,
+    30.0
+   ],
+   "footing_mm2": 4284.0,
+   "volume_cm3": 22.79,
+   "closed_solid": true,
+   "fits_the_bed": true
+  },
+  {
+   "file": "cover_hip_front_left.stl",
+   "what": "board cover, hip drive, front left leg",
+   "a_robot": 1,
+   "colour": "#C8102E",
+   "on_the_bed_mm": [
+    63.0,
+    68.0,
+    30.0
+   ],
+   "footing_mm2": 4284.0,
+   "volume_cm3": 22.79,
+   "closed_solid": true,
+   "fits_the_bed": true
+  },
+  {
+   "file": "cover_knee_front_left.stl",
+   "what": "board cover, knee drive, front left leg",
+   "a_robot": 1,
+   "colour": "#C8102E",
+   "on_the_bed_mm": [
+    63.0,
+    68.0,
+    30.0
+   ],
+   "footing_mm2": 4284.0,
+   "volume_cm3": 22.79,
+   "closed_solid": true,
+   "fits_the_bed": true
+  },
+  {
+   "file": "cover_abd_front_right.stl",
+   "what": "board cover, abduction drive, front right leg",
+   "a_robot": 1,
+   "colour": "#C8102E",
+   "on_the_bed_mm": [
+    63.0,
+    68.0,
+    30.0
+   ],
+   "footing_mm2": 4284.0,
+   "volume_cm3": 22.79,
+   "closed_solid": true,
+   "fits_the_bed": true
+  },
+  {
+   "file": "cover_hip_front_right.stl",
+   "what": "board cover, hip drive, front right leg",
+   "a_robot": 1,
+   "colour": "#C8102E",
+   "on_the_bed_mm": [
+    63.0,
+    68.0,
+    30.0
+   ],
+   "footing_mm2": 4284.0,
+   "volume_cm3": 22.79,
+   "closed_solid": true,
+   "fits_the_bed": true
+  },
+  {
+   "file": "cover_knee_front_right.stl",
+   "what": "board cover, knee drive, front right leg",
+   "a_robot": 1,
+   "colour": "#C8102E",
+   "on_the_bed_mm": [
+    63.0,
+    68.0,
+    30.0
+   ],
+   "footing_mm2": 4284.0,
+   "volume_cm3": 22.79,
+   "closed_solid": true,
+   "fits_the_bed": true
+  },
+  {
+   "file": "cover_abd_back_left.stl",
+   "what": "board cover, abduction drive, back left leg",
+   "a_robot": 1,
+   "colour": "#C8102E",
+   "on_the_bed_mm": [
+    63.0,
+    68.0,
+    30.0
+   ],
+   "footing_mm2": 4284.0,
+   "volume_cm3": 22.79,
+   "closed_solid": true,
+   "fits_the_bed": true
+  },
+  {
+   "file": "cover_hip_back_left.stl",
+   "what": "board cover, hip drive, back left leg",
+   "a_robot": 1,
+   "colour": "#C8102E",
+   "on_the_bed_mm": [
+    63.0,
+    68.0,
+    30.0
+   ],
+   "footing_mm2": 4284.0,
+   "volume_cm3": 22.79,
+   "closed_solid": true,
+   "fits_the_bed": true
+  },
+  {
+   "file": "cover_knee_back_left.stl",
+   "what": "board cover, knee drive, back left leg",
+   "a_robot": 1,
+   "colour": "#C8102E",
+   "on_the_bed_mm": [
+    63.0,
+    68.0,
+    30.0
+   ],
+   "footing_mm2": 4284.0,
+   "volume_cm3": 22.79,
+   "closed_solid": true,
+   "fits_the_bed": true
+  },
+  {
+   "file": "cover_abd_back_right.stl",
+   "what": "board cover, abduction drive, back right leg",
+   "a_robot": 1,
+   "colour": "#C8102E",
+   "on_the_bed_mm": [
+    63.0,
+    68.0,
+    30.0
+   ],
+   "footing_mm2": 4284.0,
+   "volume_cm3": 22.79,
+   "closed_solid": true,
+   "fits_the_bed": true
+  },
+  {
+   "file": "cover_hip_back_right.stl",
+   "what": "board cover, hip drive, back right leg",
+   "a_robot": 1,
+   "colour": "#C8102E",
+   "on_the_bed_mm": [
+    63.0,
+    68.0,
+    30.0
+   ],
+   "footing_mm2": 4284.0,
+   "volume_cm3": 22.79,
+   "closed_solid": true,
+   "fits_the_bed": true
+  },
+  {
+   "file": "cover_knee_back_right.stl",
+   "what": "board cover, knee drive, back right leg",
+   "a_robot": 1,
+   "colour": "#C8102E",
+   "on_the_bed_mm": [
+    63.0,
+    68.0,
+    30.0
+   ],
+   "footing_mm2": 4284.0,
+   "volume_cm3": 22.79,
+   "closed_solid": true,
+   "fits_the_bed": true
+  }
+ ]
+}

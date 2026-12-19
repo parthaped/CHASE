@@ -2,8 +2,8 @@
 
 One continuous physics run, no cuts and no teleporting:
   0. request           the robot stands while the person asks for their medicine (the dialogue is drawn on by shots.py)
-  1. go from A to B    walk from the start to the shelf table (trained policy on the velocity command)
-  2. grab at A         stand, reach, close the jaws on the bottle (friction only), lift, tuck it over the back
+  1. go from A to B    walk from the start to the shelf table, nose first (trained policy on the velocity command)
+  2. grab at A         stand, reach, close the jaws on the bottle (friction only), lift, pull it in over the nose
   3. identify          turn to face the person; the OAK-D's view is rendered from its real position and field of view
   4. bring to B        walk to the coffee table beside the person, stand, set the bottle down, stow the arm
 
@@ -81,8 +81,9 @@ class Demo:
         for i, wp in enumerate(waypoints):
             last = i == len(waypoints) - 1
             while self.t < t_end:
-                dist = r.drive_to(wp, v_max=v_max, tol=0.05 if last else 0.25)
-                if dist < (0.05 if last else 0.25):
+                tol = 0.10 if last else 0.25                 # the last 0.1 m is the dock's: steering at a point this close makes the robot circle it
+                dist = r.drive_to(wp, v_max=v_max, tol=tol)
+                if dist < tol:
                     break
                 self.tick(steps=ct.DECIMATION)
         if final_yaw is not None:
@@ -189,10 +190,12 @@ class Demo:
         pan = -side * np.pi / 2 + (self.r.yaw - np.arctan2(u[1], u[0]) + side * np.pi / 2)   # point the arm at the bottle
         grasp = np.array([p[0], p[1], p[2] + 0.005])
         self.checks["reach_needed_m"] = round(dist, 3)
-        # raise the arm clear of the body with the jaws open, swing it out over the side, then go in on a straight line
+        # raise the arm clear of the body with the jaws open, turn it to the bottle, then go in on a straight line
         self.arm(q5=[0.0, -0.9, 0.9, 0.6, 0.0], grip=1.25)
-        self.arm(q5=[pan, -0.5, 0.9, -0.4, roll])
-        e_pre = self.line_to(grasp - 0.058 * u + [0, 0, 0.012])
+        # the bottle is straight ahead of the arm: hold the hand high and short of it, come down behind it, then go in level
+        self.arm(q5=[pan, -1.0, 1.4, -0.4, roll])
+        self.line_to(grasp - 0.08 * u + [0, 0, 0.05])
+        e_pre = self.line_to(grasp - 0.07 * u + [0, 0, 0.012])
         e_at = self.line_to(grasp, extra=0.3)
         self.checks["pick_ik_error_mm_rad"] = [round(e_pre[0] * 1000, 2), round(e_pre[1], 4), round(e_at[0] * 1000, 2), round(e_at[1], 4)]
         z_before = self.bottle_pos()[2]
@@ -201,11 +204,11 @@ class Demo:
         self.checks["lift_mm"] = round(float(self.bottle_pos()[2] - z_before) * 1000, 1)
 
     def carry_pose(self):
-        """Pull the bottle in over the body and swing it to the front, upright, above the cover."""
+        """Pull the bottle in over the nose, upright and inside the robot's own outline, and point the arm straight ahead."""
         u, side, dist = self.side_of(self.tool_pos())
         pan_xy = self.pan_axis_xy()
-        z = self.base_point([0, 0, 0.36])[2]
-        e = self.line_to(np.array([pan_xy[0] + 0.25 * u[0], pan_xy[1] + 0.25 * u[1], z]))
+        z = self.base_point([0, 0, 0.38])[2]
+        e = self.line_to(np.array([pan_xy[0] + 0.12 * u[0], pan_xy[1] + 0.12 * u[1], z]))
         self.checks["carry_ik_error_mm_rad"] = [round(e[0] * 1000, 2), round(e[1], 4)]
         q = self.r.arm_cmd[:5].copy()
         q[0] = 0.0
@@ -268,8 +271,8 @@ class Demo:
         self.tick(1.2)
         self.set_phase("go", "Go from A to B: walking to the shelf")
         self.resume()
-        self.walk([(1.2, 0.0), sc.STAND_A])
-        self.dock(sc.STAND_A, 0.0)
+        self.walk([*sc.TO_A, sc.STAND_A], final_yaw=sc.YAW_A)
+        self.dock(sc.STAND_A, sc.YAW_A)
         self.stand()
         self.checks["stop_error_A_mm"] = round(float(np.hypot(*(self.r.pos[:2] - sc.STAND_A))) * 1000, 1)
         self.set_phase("grab", "Grab at A: picking up the bottle")
@@ -283,8 +286,8 @@ class Demo:
         self.stand(settle=2.4)
         self.set_phase("bring", "Bring to B: carrying it to the coffee table")
         self.resume()
-        self.walk([(3.2, -0.55), (3.85, sc.STAND_B[1]), sc.STAND_B])
-        self.dock(sc.STAND_B, 0.0)
+        self.walk([*sc.TO_B, sc.STAND_B], final_yaw=sc.YAW_B)
+        self.dock(sc.STAND_B, sc.YAW_B)
         self.stand()
         self.checks["stop_error_B_mm"] = round(float(np.hypot(*(self.r.pos[:2] - sc.STAND_B))) * 1000, 1)
         self.checks["bottle_held_after_walk"] = bool(self.bottle_pos()[2] > 0.6)

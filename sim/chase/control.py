@@ -28,7 +28,7 @@ ACTION_SCALE = 0.2
 DECIMATION = round(0.02 / cm.TIMESTEP)      # policy at 50 Hz
 
 # arm poses (shoulder_pan, shoulder_lift, elbow_flex, wrist_flex, wrist_roll, gripper), radians
-ARM_STOW = np.array([0.0, -1.60, 1.55, 0.60, 0.0, 0.0])
+ARM_STOW = np.array([0.0, -0.664, 0.985, 1.466, 0.0, 0.0])      # folded upright over its seat at the front of the back: 4 mm clear of the body, not past the nose, nothing behind the seat
 ARM_SPEED = np.array([1.2, 1.2, 1.4, 1.6, 2.0, 2.5])     # rad/s limits on the commanded targets
 
 
@@ -149,7 +149,7 @@ class Robot:
         if abs(err) < tol:
             self.cmd[:] = 0
             return err
-        self.cmd[:] = [0.0, 0.0, float(np.clip(2.5 * err, -w_max, w_max))]
+        self.cmd[:] = [0.0, 0.0, float(np.sign(err) * np.clip(2.5 * abs(err), 0.25, w_max))]      # never less than a trained walk acts on
         return err
 
 

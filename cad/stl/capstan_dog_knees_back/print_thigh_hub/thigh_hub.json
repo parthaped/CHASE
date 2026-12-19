@@ -1,0 +1,651 @@
+{
+ "units": "mm",
+ "note": "the thigh and its hub as two prints; see cad/capstan_thigh_hub.py. Frame: the thigh's, y along the hub, outboard positive; degrees from +z (away from the knee) towards +x.",
+ "hub": {
+  "diameter": 29.8,
+  "length": 112.2,
+  "from_to_y": [
+   -59.7,
+   52.5
+  ],
+  "flat_at_deg": 180.0,
+  "flat_depth": 1.0,
+  "flat_width": 10.7,
+  "relief_near_the_flat": 0.25,
+  "stop_flange": {
+   "cone_from_y": 15.1,
+   "radius": 17.2,
+   "shoulder_radius": 16.6,
+   "shoulder_ends_at_y": 18.3
+  },
+  "notches": {
+   "at_deg": [
+    [
+     139.5,
+     164.5
+    ],
+    [
+     195.5,
+     220.5
+    ]
+   ],
+   "deep": 1.5,
+   "y": [
+    -8.2,
+    -2.6
+   ],
+   "note": "the left legs' thigh uses the first, the right legs' the second"
+  },
+  "one_piece": true
+ },
+ "thigh": {
+  "bore_radius": 15.0,
+  "clearance_to_the_hub": 0.1,
+  "boss": {
+   "radius": 20.0,
+   "top_y": 16.6,
+   "left_out_from_to_deg": [
+    134.8,
+    218.0
+   ]
+  },
+  "seat_length": 23.1,
+  "head_made_wider": {
+   "to_radius": 38.5,
+   "from_to_deg": [
+    [
+     115.5,
+     150.0
+    ],
+    [
+     210.0,
+     262.0
+    ]
+   ],
+   "nearest_the_hip_sector_mm": 0.97
+  },
+  "latch": {
+   "arm_root_deg": 215.0,
+   "arm_free_end_deg": 140.0,
+   "tooth_from_to_deg": [
+    141.0,
+    163.0
+   ],
+   "tooth_stands_in": [
+    1.25,
+    0.85
+   ],
+   "slot": 1.4,
+   "arm_thickness": 2.0
+  },
+  "one_piece": true
+ },
+ "cheek": {
+  "from_to_y": [
+   40.0,
+   53.0
+  ],
+  "thick": 13.0,
+  "post_top": {
+   "width": 15.6,
+   "length": 33.6,
+   "step_it_sits_on": 1.2,
+   "clearance_all_round": 0.3
+  },
+  "wall_round_the_socket": 6.0,
+  "lock": "one M3 x 10 screw through the cheek's upper end into an M3 heat-set insert (4.0 mm hole, 6.5 deep) in the post's upper end; the joint glued with slow epoxy",
+  "cord_pin": "the 6 mm cord pin's hole is open at the post's top: the pin drops in from there, with a drop of glue over it (the cord pulls across it, not along it). In the one-piece thigh the hole was closed at both ends",
+  "one_piece": true,
+  "thigh_one_piece": true,
+  "in_place_cheek_cuts_thigh_mm3": 0.0,
+  "going_on_cheek_lifted_cuts_thigh_mm3": {
+   "1": 0.0,
+   "5": 0.0,
+   "14": 0.0
+  },
+  "pushed_0p5_further_on_cuts_the_step_mm3": 40.353,
+  "knee_pin_hole_in_line": true
+ },
+ "in_place_mm3": {
+  "hub_cuts_thigh": 0.0,
+  "thigh_cuts_sector": 0.0,
+  "thigh_cuts_retainer": -0.0,
+  "hub_cuts_sector": 0.0,
+  "hub_cuts_retainer": 0.0
+ },
+ "going_in_hub_drawn_back_mm": {
+  "0.5": {
+   "cuts_thigh_but_the_latch": 0.0,
+   "cuts_the_latch": 1.517
+  },
+  "1": {
+   "cuts_thigh_but_the_latch": 0.0,
+   "cuts_the_latch": 4.046
+  },
+  "2": {
+   "cuts_thigh_but_the_latch": 0.0,
+   "cuts_the_latch": 9.103
+  },
+  "5": {
+   "cuts_thigh_but_the_latch": 0.0,
+   "cuts_the_latch": 21.051
+  },
+  "10": {
+   "cuts_thigh_but_the_latch": 0.0,
+   "cuts_the_latch": 16.403
+  },
+  "20": {
+   "cuts_thigh_but_the_latch": 0.0,
+   "cuts_the_latch": 16.403
+  },
+  "30": {
+   "cuts_thigh_but_the_latch": 0.0,
+   "cuts_the_latch": 16.403
+  },
+  "40": {
+   "cuts_thigh_but_the_latch": 0.0,
+   "cuts_the_latch": 16.403
+  },
+  "50": {
+   "cuts_thigh_but_the_latch": 0.0,
+   "cuts_the_latch": 16.403
+  },
+  "60": {
+   "cuts_thigh_but_the_latch": 0.0,
+   "cuts_the_latch": 0.0
+  },
+  "70": {
+   "cuts_thigh_but_the_latch": 0.0,
+   "cuts_the_latch": 0.0
+  }
+ },
+ "stops": {
+  "pushed_0p5_further_in_cuts_the_cone_seat_mm3": 62.99,
+  "end_play_before_the_tooth_meets_the_notch_wall_mm": 0.2,
+  "turned_3_deg_cuts_the_latch_mm3": [
+   0.379,
+   1.851
+  ]
+ },
+ "sweep": {
+  "poses": 132,
+  "new_material_mm3": {
+   "cheek_and_post_top": 14725.7,
+   "lock_screw_head": 70.8,
+   "boss_and_wider_head": 9828.5,
+   "flange": 335.7
+  },
+  "touches": {},
+  "nearest_other_part_mm": {
+   "cheek_and_post_top": {
+    "gap": 1.0,
+    "part": "calf_beam",
+    "at_collar_hip_knee_deg": [
+     30.0,
+     95.00188647496714,
+     -97.99880650875087
+    ]
+   },
+   "boss_and_wider_head": {
+    "gap": 0.99,
+    "part": "knee_sector",
+    "at_collar_hip_knee_deg": [
+     30.0,
+     95.00188647496714,
+     -97.99880650875087
+    ]
+   },
+   "flange": {
+    "gap": 0.2,
+    "part": "crank_bearings",
+    "at_collar_hip_knee_deg": [
+     30.0,
+     95.00188647496714,
+     -97.99880650875087
+    ]
+   },
+   "lock_screw_head": {
+    "gap": 5.41,
+    "part": "end_plates",
+    "at_collar_hip_knee_deg": [
+     30.0,
+     95.00188647496714,
+     -97.99880650875087
+    ]
+   }
+  }
+ },
+ "strength": {
+  "knee_cheek": {
+   "cheek_load_N": 964,
+   "twist_about_the_post_Nm": 25.1,
+   "as_drawn_for_comparison": [
+    {
+     "where": "one-piece thigh: where the cheek met the bridge (a 16 mm round, between layers as it printed)",
+     "shear_MPa": 51.4,
+     "factor_against_15_MPa": 0.29
+    },
+    {
+     "where": "the post itself in twist (18 x 36 mm, standing as it prints, then and now)",
+     "shear_MPa": 12.5,
+     "factor_against_15_MPa": 1.2
+    },
+    {
+     "where": "where the post joins the beam's edge (a seam 32 x 16 mm, then and now)",
+     "shear_MPa": 33.4,
+     "factor_against_15_MPa": 0.45
+    }
+   ],
+   "note": "the three figures for comparison are hand estimates of the thigh as drawn, under the same load; the post and its seam to the beam are unchanged by the split"
+  },
+  "loads": {
+   "sideways_moment_at_the_hip_Nm": 21.23,
+   "from_abduction_alone_at_its_peak_Nm": 13.94,
+   "trotting_Nm": 2.62,
+   "sideways_at_foot_N": 34.0,
+   "foot_N": 235.0,
+   "rope_pull_N": 320.0,
+   "force_at_each_end_of_the_seat_N": 1378
+  },
+  "rows": [
+   {
+    "part": "hub's seat in the thigh's head",
+    "check": "bearing pressure at the seat's ends from the sideways moment",
+    "load": "34 N sideways at the foot together with a 235 N foot 31 mm outboard: 21.2 N m, abduction and leg motors at their peaks at once",
+    "value": 14.57,
+    "unit": "MPa",
+    "allowable": 30.0,
+    "safety_factor": 2.06,
+    "asked": 2.0,
+    "ok": true,
+    "hub_not_glued_only": false,
+    "note": "seat 23.1 mm long; through the head's 16 mm alone it would be 30.4 MPa (factor 0.99)"
+   },
+   {
+    "part": "hub's seat in the thigh's head",
+    "check": "bearing under the hip rope's pull, held all the time, on the bore either side of the latch",
+    "load": "320 N",
+    "value": 1.65,
+    "unit": "MPa",
+    "allowable": 10.0,
+    "safety_factor": 6.05,
+    "asked": 1.5,
+    "ok": true,
+    "hub_not_glued_only": false,
+    "note": "taken on an 8 mm wide strip of bore at each edge of the latch, the pull aimed between them (the arm itself is relieved and carries none of it)"
+   },
+   {
+    "part": "thigh's head round the bore, hub pushed in dry",
+    "check": "largest tension in the head as a flat plate, the hub's force at the top of the bore, at the seat's inboard end",
+    "load": "1378 N from 34 N sideways at the foot together with a 235 N foot 31 mm outboard: 21.2 N m, abduction and leg motors at their peaks at once",
+    "value": 22.56,
+    "unit": "MPa",
+    "allowable": 30.0,
+    "safety_factor": 1.33,
+    "asked": 2.0,
+    "ok": false,
+    "hub_not_glued_only": true,
+    "note": "15.8 MPa at radius 23.8, 8 degrees; the same head bored with no latch 17.3 MPa; with the hip sector's ring glued round the head, as the build guide asks, 12.7 MPa (factor 1.65). Factor with abduction alone at its peak (13.9 N m) 2.02, trotting (2.6 N m) 10.8. Only when the hub is not glued in: glued, the hub fills the ring and the head is loaded as the one-piece thigh's was"
+   },
+   {
+    "part": "thigh's head round the bore, hub pushed in dry",
+    "check": "largest tension in the head as a flat plate, the hub's force at the bottom of the bore, at the seat's outboard end, on the bore either side of the latch",
+    "load": "1378 N from 34 N sideways at the foot together with a 235 N foot 31 mm outboard: 21.2 N m, abduction and leg motors at their peaks at once",
+    "value": 15.18,
+    "unit": "MPa",
+    "allowable": 30.0,
+    "safety_factor": 1.98,
+    "asked": 2.0,
+    "ok": false,
+    "hub_not_glued_only": true,
+    "note": "10.6 MPa at radius 18.8, 212 degrees; the same head bored with no latch 2.8 MPa. Factor with abduction alone at its peak (13.9 N m) 3.01, trotting (2.6 N m) 16.0. Only when the hub is not glued in: glued, the hub fills the ring and the head is loaded as the one-piece thigh's was"
+   },
+   {
+    "part": "thigh beam below the bore",
+    "check": "bending sideways at its weakest section from just under the bore to 40 mm below the hub's axis, against the one-piece thigh's weakest there",
+    "load": "34 N sideways at the foot together with a 235 N foot 31 mm outboard: 21.2 N m, abduction and leg motors at their peaks at once",
+    "value": 15.68,
+    "unit": "MPa",
+    "allowable": 15.714378055449925,
+    "safety_factor": 1.0,
+    "asked": 1.0,
+    "ok": true,
+    "hub_not_glued_only": false,
+    "note": "section modulus 1934 mm3 at 40.0 mm below the axis (the latch's arm not counted); the one-piece thigh's weakest is 1930 mm3 at 40.0 mm. Against 30 MPa that is factor 1.91 here and 1.91 in the one-piece thigh; sim/capstan/capstan_loads.py takes the beam as 48 x 16 mm at the hip and gets 2.04"
+   },
+   {
+    "part": "thigh's head round the bore",
+    "check": "tension in a wall as the hip motor's peak passes from the keys down the head's two walls",
+    "load": "hip motor peak 25.4 N m, 651 N a wall",
+    "value": 6.46,
+    "unit": "MPa",
+    "allowable": 30.0,
+    "safety_factor": 4.64,
+    "asked": 2.0,
+    "ok": true,
+    "hub_not_glued_only": false,
+    "note": "walls 9.0 mm by 16 mm; the latch is below them, in the beam"
+   },
+   {
+    "part": "hub, at the notches",
+    "check": "bending between the plates, with rope pull, foot and sideways moment all taken in the hub's weakest direction; printed lying, layers along the axis",
+    "load": "both sectors' rope pull, a 235 N foot and the sideways moment: 24.8 N m",
+    "value": 14.88,
+    "unit": "MPa",
+    "allowable": 30.0,
+    "safety_factor": 2.02,
+    "asked": 2.0,
+    "ok": true,
+    "hub_not_glued_only": false,
+    "note": "section modulus 2383 mm3 against 2651 for the full 30 mm round. Printed standing instead, the layers lie across the axis, as the one-piece thigh's hub did; with the allowable halved as a guess for strength between layers the factor is 1.01"
+   },
+   {
+    "part": "latch arm",
+    "check": "strain at its root as the hub goes in, the arm taken as a straight cantilever loaded at its tip",
+    "load": "tip lifted 1.20 mm on a 20.9 mm arm",
+    "value": 0.82,
+    "unit": "percent",
+    "allowable": 1.2,
+    "safety_factor": 1.46,
+    "asked": 1.0,
+    "ok": true,
+    "hub_not_glued_only": false,
+    "note": "the allowable is a design figure from snap-fit practice for PLA, not measured here"
+   },
+   {
+    "part": "latch tooth",
+    "check": "bearing on the notch's end wall when the thigh is pushed inboard along the hub",
+    "load": "34 N, the most abduction can hold at the foot",
+    "value": 9.18,
+    "unit": "MPa",
+    "allowable": 30.0,
+    "safety_factor": 3.27,
+    "asked": 2.0,
+    "ok": true,
+    "hub_not_glued_only": false,
+    "note": "5.3 mm2 in contact"
+   },
+   {
+    "part": "latch tooth",
+    "check": "shear between layers where it joins the arm, the same load",
+    "load": "34 N",
+    "value": 2.34,
+    "unit": "MPa",
+    "allowable": 7.5,
+    "safety_factor": 3.2,
+    "asked": 2.0,
+    "ok": true,
+    "hub_not_glued_only": false,
+    "note": "allowable halved for shear between layers, a guess"
+   },
+   {
+    "part": "latch arm",
+    "check": "bending along the hub at its root, the same load on the tooth",
+    "load": "34 N at 17.8 mm",
+    "value": 10.14,
+    "unit": "MPa",
+    "allowable": 30.0,
+    "safety_factor": 2.96,
+    "asked": 2.0,
+    "ok": true,
+    "hub_not_glued_only": false,
+    "note": ""
+   },
+   {
+    "part": "hub's stop flange",
+    "check": "bearing on the boss's cone seat when the thigh is pushed outboard along the hub (area seen along the hub)",
+    "load": "34 N",
+    "value": 0.43,
+    "unit": "MPa",
+    "allowable": 30.0,
+    "safety_factor": 70.05,
+    "asked": 2.0,
+    "ok": true,
+    "hub_not_glued_only": false,
+    "note": ""
+   },
+   {
+    "part": "cheek's joint to the post",
+    "check": "bearing of the post's top on the socket's long sides under the twist about the post, the glue not counted",
+    "load": "964 N on the cheek: its share of the 1399 N knee pin force, the knee motor at its peak at an end of the knee's travel; 25.1 N m about the post",
+    "value": 14.34,
+    "unit": "MPa",
+    "allowable": 30.0,
+    "safety_factor": 2.09,
+    "asked": 2.0,
+    "ok": true,
+    "hub_not_glued_only": false,
+    "note": "post's top 15.6 x 33.6 mm, 13 mm tall in the socket; contact taken on 7.5 mm of each long side, near the two ends"
+   },
+   {
+    "part": "cheek's joint to the post",
+    "check": "bearing of the post's top on the socket's end under the force along the leg, the glue not counted",
+    "load": "964 N on the cheek: its share of the 1399 N knee pin force, the knee motor at its peak at an end of the knee's travel",
+    "value": 6.79,
+    "unit": "MPa",
+    "allowable": 30.0,
+    "safety_factor": 4.42,
+    "asked": 2.0,
+    "ok": true,
+    "hub_not_glued_only": false,
+    "note": "the force is along the socket's long sides, so it bears on an end and not on the sides that carry the twist"
+   },
+   {
+    "part": "cheek's joint to the post",
+    "check": "tension in the cheek's wall round the socket, the same load",
+    "load": "964 N on the cheek: its share of the 1399 N knee pin force, the knee motor at its peak at an end of the knee's travel",
+    "value": 13.38,
+    "unit": "MPa",
+    "allowable": 30.0,
+    "safety_factor": 2.24,
+    "asked": 2.0,
+    "ok": true,
+    "hub_not_glued_only": false,
+    "note": ""
+   },
+   {
+    "part": "cheek",
+    "check": "bending in its own plane where it meets its socket",
+    "load": "964 N on the cheek: its share of the 1399 N knee pin force, the knee motor at its peak at an end of the knee's travel",
+    "value": 8.61,
+    "unit": "MPa",
+    "allowable": 30.0,
+    "safety_factor": 3.48,
+    "asked": 2.0,
+    "ok": true,
+    "hub_not_glued_only": false,
+    "note": "section taken as 13 x 30 mm; it is 46 mm deep at the socket"
+   },
+   {
+    "part": "cheek",
+    "check": "bearing under the knee's pin",
+    "load": "964 N on the cheek: its share of the 1399 N knee pin force, the knee motor at its peak at an end of the knee's travel",
+    "value": 13.77,
+    "unit": "MPa",
+    "allowable": 30.0,
+    "safety_factor": 2.18,
+    "asked": 2.0,
+    "ok": true,
+    "hub_not_glued_only": false,
+    "note": "as the one-piece thigh's cheek: the pin ends 10.5 mm into it"
+   },
+   {
+    "part": "cheek's lock screw",
+    "check": "shear, the cheek pushed off the post by the most abduction can hold at the foot",
+    "load": "34 N",
+    "value": 7.52,
+    "unit": "MPa",
+    "allowable": 240.0,
+    "safety_factor": 31.93,
+    "asked": 2.0,
+    "ok": true,
+    "hub_not_glued_only": false,
+    "note": "M3, taken at its thread's root; the glue not counted"
+   }
+  ],
+  "head_as_a_ring": {
+   "top of the bore, at the seat's inboard end": {
+    "tension_MPa": 15.8,
+    "at_radius_mm": 23.8,
+    "at_deg": 8,
+    "the_same_head_with_no_latch_MPa": 17.3,
+    "with_the_hip_sector_glued_on_MPa": 12.7,
+    "factor": {
+     "motors_all_at_peak": 1.33,
+     "abduction_alone_at_its_peak": 2.02,
+     "trotting": 10.8
+    }
+   },
+   "bottom of the bore, at the seat's outboard end, on the bore either side of the latch": {
+    "tension_MPa": 10.6,
+    "at_radius_mm": 18.8,
+    "at_deg": 212,
+    "the_same_head_with_no_latch_MPa": 2.8,
+    "with_the_hip_sector_glued_on_MPa": null,
+    "factor": {
+     "motors_all_at_peak": 1.98,
+     "abduction_alone_at_its_peak": 3.01,
+     "trotting": 16.0
+    }
+   }
+  },
+  "latch": {
+   "arm_length_mm": 20.9,
+   "arm_thickness_mm": 2.0,
+   "tip_lift_mm": 1.2,
+   "push_on_the_arm_N": 12.6,
+   "tooth_contact_mm2": 5.3,
+   "holds_before_the_tooth_crushes_N": 111
+  },
+  "not_checked": [
+   "the head round the bore in three dimensions: the plate model above is flat, and takes each end's force on the head's full 16 mm",
+   "the glue line between hub and bore",
+   "strength between layers: no measured figure in this project",
+   "how tight the bore prints: the fit ring is there to try before the long print",
+   "the latch's click on a real print",
+   "the cheek's joint by anything better than the hand figures above; how the cheek's socket fits the post on a real print (the fit post is there to try)"
+  ]
+ },
+ "mass_g": {
+  "one_piece_thigh": 246.4,
+  "thigh_body": 175.0,
+  "cheek": 23.7,
+  "hub": 67.1,
+  "three_prints_less_one_piece": 19.3
+ },
+ "out_of_line": [],
+ "print_files": [
+  {
+   "file": "thigh_body_L.stl",
+   "size_mm": [
+    211.7,
+    211.9,
+    61.0
+   ],
+   "smallest_square_mm": 211.9,
+   "fits_the_bed_as_it_lies": true,
+   "footing_mm2": 10905.3,
+   "volume_cm3": 201.58,
+   "for_legs": "left_legs",
+   "a_robot": 2,
+   "on_the_bed": "lying on its inboard face, the beam flat on the bed, the post behind the knee standing up, turned 44.5 degrees to fit",
+   "print": "0.2 mm layers, 5 walls, 40 percent infill; supports only under the 1 mm lip round the head, which the hip sector seats against: ordinary supports, which stand under the lip, 15 mm tall. Nothing at the knee end needs any"
+  },
+  {
+   "file": "thigh_cheek_L.stl",
+   "size_mm": [
+    55.8,
+    81.8,
+    13.0
+   ],
+   "smallest_square_mm": 71.0,
+   "fits_the_bed_as_it_lies": true,
+   "footing_mm2": 2106.6,
+   "volume_cm3": 27.31,
+   "for_legs": "left_legs",
+   "a_robot": 2,
+   "on_the_bed": "flat, its inner face down",
+   "print": "0.2 mm layers, 5 walls, 40 percent infill, no supports"
+  },
+  {
+   "file": "thigh_body_R.stl",
+   "size_mm": [
+    211.7,
+    211.9,
+    61.0
+   ],
+   "smallest_square_mm": 211.9,
+   "fits_the_bed_as_it_lies": true,
+   "footing_mm2": 10905.3,
+   "volume_cm3": 201.58,
+   "for_legs": "right_legs",
+   "a_robot": 2,
+   "on_the_bed": "lying on its inboard face, the beam flat on the bed, the post behind the knee standing up, turned 44.5 degrees to fit",
+   "print": "0.2 mm layers, 5 walls, 40 percent infill; supports only under the 1 mm lip round the head, which the hip sector seats against: ordinary supports, which stand under the lip, 15 mm tall. Nothing at the knee end needs any"
+  },
+  {
+   "file": "thigh_cheek_R.stl",
+   "size_mm": [
+    55.8,
+    81.8,
+    13.0
+   ],
+   "smallest_square_mm": 71.0,
+   "fits_the_bed_as_it_lies": true,
+   "footing_mm2": 2106.6,
+   "volume_cm3": 27.31,
+   "for_legs": "right_legs",
+   "a_robot": 2,
+   "on_the_bed": "flat, its inner face down",
+   "print": "0.2 mm layers, 5 walls, 40 percent infill, no supports"
+  },
+  {
+   "file": "thigh_hub.stl",
+   "size_mm": [
+    34.4,
+    112.2,
+    31.1
+   ],
+   "smallest_square_mm": 98.6,
+   "fits_the_bed_as_it_lies": true,
+   "footing_mm2": 1099.8,
+   "volume_cm3": 77.26,
+   "for_legs": "all four",
+   "a_robot": 4,
+   "on_the_bed": "lying on its flat",
+   "print": "0.2 mm layers, 5 walls, 40 percent infill, a 5 mm brim, no supports. It also prints standing on its plain (inboard) end without supports, rounder but weaker."
+  },
+  {
+   "file": "thigh_hub_fit_ring.stl",
+   "size_mm": [
+    51.8,
+    52.0,
+    24.6
+   ],
+   "smallest_square_mm": 52.0,
+   "fits_the_bed_as_it_lies": true,
+   "footing_mm2": 1239.7,
+   "volume_cm3": 23.64,
+   "for_legs": "a test piece",
+   "a_robot": 0,
+   "on_the_bed": "inboard face down, as the thigh",
+   "print": "as the thigh, no supports: print it and the hub first and try the fit before the long print"
+  },
+  {
+   "file": "thigh_cheek_fit_post.stl",
+   "size_mm": [
+    26.0,
+    44.0,
+    27.0
+   ],
+   "smallest_square_mm": 38.7,
+   "fits_the_bed_as_it_lies": true,
+   "footing_mm2": 998.6,
+   "volume_cm3": 13.82,
+   "for_legs": "a test piece",
+   "a_robot": 0,
+   "on_the_bed": "standing, as the post stands on the thigh",
+   "print": "as the thigh, no supports: print it and a cheek first and try the fit before the long print"
+  }
+ ]
+}

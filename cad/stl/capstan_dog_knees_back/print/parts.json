@@ -1,0 +1,390 @@
+{
+ "units": "mm",
+ "note": "the rope parts, and the thigh with the hip sector's joint; see cad/capstan_leg_print.py and cad/capstan_hip_joint.py. L is a left leg's part as drawn, R its mirror image. A is the front left and back right abduction, B its mirror image.",
+ "parts": [
+  {
+   "file": "hip_drum_L.stl",
+   "size_mm": [
+    36.0,
+    36.0,
+    59.0
+   ],
+   "volume_cm3": 7.28,
+   "triangles": 23700,
+   "one_piece": true,
+   "loose_bits_mm3": [],
+   "joint": "hip",
+   "for_legs": "left_legs",
+   "a_robot": 2,
+   "on_the_bed": "axis upright, flange down",
+   "print": "solid (100 percent), 0.12 mm layers, no supports",
+   "footing_mm2": 988.0
+  },
+  {
+   "file": "hip_sector_L.stl",
+   "size_mm": [
+    195.0,
+    131.2,
+    26.0
+   ],
+   "volume_cm3": 133.09,
+   "triangles": 14022,
+   "one_piece": true,
+   "loose_bits_mm3": [],
+   "joint": "hip",
+   "for_legs": "left_legs",
+   "a_robot": 2,
+   "on_the_bed": "flat on a side face, axis upright",
+   "print": "0.2 mm layers, 4 walls, 40 percent infill, no supports; the layers then run round the rim, along the rope",
+   "footing_mm2": 3210.0
+  },
+  {
+   "file": "hip_drum_R.stl",
+   "size_mm": [
+    36.0,
+    36.0,
+    59.0
+   ],
+   "volume_cm3": 7.28,
+   "triangles": 23700,
+   "one_piece": true,
+   "loose_bits_mm3": [],
+   "joint": "hip",
+   "for_legs": "right_legs",
+   "a_robot": 2,
+   "on_the_bed": "axis upright, flange down",
+   "print": "solid (100 percent), 0.12 mm layers, no supports",
+   "footing_mm2": 988.0
+  },
+  {
+   "file": "hip_sector_R.stl",
+   "size_mm": [
+    195.0,
+    131.2,
+    26.0
+   ],
+   "volume_cm3": 133.09,
+   "triangles": 14022,
+   "one_piece": true,
+   "loose_bits_mm3": [],
+   "joint": "hip",
+   "for_legs": "right_legs",
+   "a_robot": 2,
+   "on_the_bed": "flat on a side face, axis upright",
+   "print": "0.2 mm layers, 4 walls, 40 percent infill, no supports; the layers then run round the rim, along the rope",
+   "footing_mm2": 3210.0
+  },
+  {
+   "file": "knee_drum_L.stl",
+   "size_mm": [
+    36.0,
+    36.0,
+    59.3
+   ],
+   "volume_cm3": 7.3,
+   "triangles": 24060,
+   "one_piece": true,
+   "loose_bits_mm3": [],
+   "joint": "knee",
+   "for_legs": "left_legs",
+   "a_robot": 2,
+   "on_the_bed": "axis upright, flange down",
+   "print": "solid (100 percent), 0.12 mm layers, no supports",
+   "footing_mm2": 988.0
+  },
+  {
+   "file": "knee_sector_L.stl",
+   "size_mm": [
+    198.4,
+    168.5,
+    28.5
+   ],
+   "volume_cm3": 143.54,
+   "triangles": 12380,
+   "one_piece": true,
+   "loose_bits_mm3": [],
+   "joint": "knee",
+   "for_legs": "left_legs",
+   "a_robot": 2,
+   "on_the_bed": "flat on a side face, axis upright",
+   "print": "0.2 mm layers, 4 walls, 40 percent infill, no supports; the layers then run round the rim, along the rope",
+   "footing_mm2": 3842.2
+  },
+  {
+   "file": "knee_drum_R.stl",
+   "size_mm": [
+    36.0,
+    36.0,
+    59.3
+   ],
+   "volume_cm3": 7.3,
+   "triangles": 24060,
+   "one_piece": true,
+   "loose_bits_mm3": [],
+   "joint": "knee",
+   "for_legs": "right_legs",
+   "a_robot": 2,
+   "on_the_bed": "axis upright, flange down",
+   "print": "solid (100 percent), 0.12 mm layers, no supports",
+   "footing_mm2": 988.0
+  },
+  {
+   "file": "knee_sector_R.stl",
+   "size_mm": [
+    198.4,
+    168.5,
+    28.5
+   ],
+   "volume_cm3": 143.54,
+   "triangles": 12380,
+   "one_piece": true,
+   "loose_bits_mm3": [],
+   "joint": "knee",
+   "for_legs": "right_legs",
+   "a_robot": 2,
+   "on_the_bed": "flat on a side face, axis upright",
+   "print": "0.2 mm layers, 4 walls, 40 percent infill, no supports; the layers then run round the rim, along the rope",
+   "footing_mm2": 3842.2
+  },
+  {
+   "file": "abduction_drum_A.stl",
+   "size_mm": [
+    36.0,
+    36.0,
+    33.7
+   ],
+   "volume_cm3": 5.44,
+   "triangles": 26736,
+   "one_piece": true,
+   "loose_bits_mm3": [],
+   "joint": "abduction",
+   "for_legs": "front_left_and_back_right",
+   "a_robot": 2,
+   "on_the_bed": "axis upright, flange down",
+   "print": "solid (100 percent), 0.12 mm layers, no supports",
+   "footing_mm2": 988.0
+  },
+  {
+   "file": "abduction_sector_A.stl",
+   "size_mm": [
+    86.7,
+    86.7,
+    28.0
+   ],
+   "volume_cm3": 72.37,
+   "triangles": 15406,
+   "one_piece": true,
+   "loose_bits_mm3": [],
+   "joint": "abduction",
+   "for_legs": "front_left_and_back_right",
+   "a_robot": 2,
+   "on_the_bed": "flat on a side face, axis upright",
+   "print": "0.2 mm layers, 4 walls, 40 percent infill, no supports; the layers then run round the rim, along the rope",
+   "footing_mm2": 1256.1
+  },
+  {
+   "file": "abduction_drum_B.stl",
+   "size_mm": [
+    36.0,
+    36.0,
+    33.7
+   ],
+   "volume_cm3": 5.44,
+   "triangles": 26736,
+   "one_piece": true,
+   "loose_bits_mm3": [],
+   "joint": "abduction",
+   "for_legs": "front_right_and_back_left",
+   "a_robot": 2,
+   "on_the_bed": "axis upright, flange down",
+   "print": "solid (100 percent), 0.12 mm layers, no supports",
+   "footing_mm2": 988.0
+  },
+  {
+   "file": "abduction_sector_B.stl",
+   "size_mm": [
+    86.7,
+    86.7,
+    28.0
+   ],
+   "volume_cm3": 72.37,
+   "triangles": 15406,
+   "one_piece": true,
+   "loose_bits_mm3": [],
+   "joint": "abduction",
+   "for_legs": "front_right_and_back_left",
+   "a_robot": 2,
+   "on_the_bed": "flat on a side face, axis upright",
+   "print": "0.2 mm layers, 4 walls, 40 percent infill, no supports; the layers then run round the rim, along the rope",
+   "footing_mm2": 1256.1
+  },
+  {
+   "file": "slider_a.stl",
+   "size_mm": [
+    9.0,
+    10.9,
+    8.5
+   ],
+   "volume_cm3": 0.59,
+   "triangles": 256,
+   "one_piece": true,
+   "loose_bits_mm3": [],
+   "joint": "tensioner",
+   "for_legs": "see used_at",
+   "used_at_on_front_left": [
+    "hip a0 rope 1",
+    "hip a1 rope 1",
+    "knee a0 rope 1",
+    "knee a1 rope 1",
+    "collar a0 rope 1",
+    "collar a1 rope 2"
+   ],
+   "a_robot": 12,
+   "on_the_bed": "the nut's recess down, the face the rope is clamped on up",
+   "print": "solid, 0.12 mm layers, no supports",
+   "footing_mm2": 70.0
+  },
+  {
+   "file": "slider_b.stl",
+   "size_mm": [
+    9.0,
+    10.9,
+    8.5
+   ],
+   "volume_cm3": 0.59,
+   "triangles": 256,
+   "one_piece": true,
+   "loose_bits_mm3": [],
+   "joint": "tensioner",
+   "for_legs": "see used_at",
+   "used_at_on_front_left": null,
+   "a_robot": 12,
+   "on_the_bed": "the nut's recess down, the face the rope is clamped on up",
+   "print": "solid, 0.12 mm layers, no supports",
+   "footing_mm2": 70.0
+  },
+  {
+   "file": "slider_crossed_a.stl",
+   "size_mm": [
+    9.0,
+    10.9,
+    8.5
+   ],
+   "volume_cm3": 0.59,
+   "triangles": 338,
+   "one_piece": true,
+   "loose_bits_mm3": [],
+   "joint": "tensioner",
+   "for_legs": "see used_at",
+   "used_at_on_front_left": null,
+   "a_robot": 4,
+   "on_the_bed": "the nut's recess down, the face the rope is clamped on up",
+   "print": "solid, 0.12 mm layers, no supports",
+   "footing_mm2": 70.0
+  },
+  {
+   "file": "slider_crossed_b.stl",
+   "size_mm": [
+    9.0,
+    10.9,
+    8.5
+   ],
+   "volume_cm3": 0.59,
+   "triangles": 338,
+   "one_piece": true,
+   "loose_bits_mm3": [],
+   "joint": "tensioner",
+   "for_legs": "see used_at",
+   "used_at_on_front_left": [
+    "collar a0 rope 2",
+    "collar a1 rope 1"
+   ],
+   "a_robot": 4,
+   "on_the_bed": "the nut's recess down, the face the rope is clamped on up",
+   "print": "solid, 0.12 mm layers, no supports",
+   "footing_mm2": 70.0
+  },
+  {
+   "file": "thigh_L.stl",
+   "size_mm": [
+    211.9,
+    211.7,
+    112.2
+   ],
+   "volume_cm3": 283.9,
+   "triangles": 5992,
+   "one_piece": true,
+   "loose_bits_mm3": [],
+   "joint": "hip",
+   "for_legs": "left_legs",
+   "a_robot": 2,
+   "on_the_bed": "lying, the hub upright, the outboard face (the one with the lip) down, turned 45.5 degrees to fit: 211.9 mm square",
+   "print": "0.2 mm layers, 4 walls, 40 percent infill; supports under the beam (44.5 mm) and the cheek; keys and hub need none",
+   "footing_mm2": 697.0
+  },
+  {
+   "file": "hip_sector_retainer_L.stl",
+   "size_mm": [
+    53.4,
+    32.5,
+    2.4
+   ],
+   "volume_cm3": 2.17,
+   "triangles": 1956,
+   "one_piece": true,
+   "loose_bits_mm3": [],
+   "joint": "hip",
+   "for_legs": "left_legs",
+   "a_robot": 2,
+   "on_the_bed": "flat",
+   "print": "solid, 0.2 mm layers, no supports",
+   "footing_mm2": 903.0
+  },
+  {
+   "file": "thigh_R.stl",
+   "size_mm": [
+    211.9,
+    211.7,
+    112.2
+   ],
+   "volume_cm3": 283.9,
+   "triangles": 5992,
+   "one_piece": true,
+   "loose_bits_mm3": [],
+   "joint": "hip",
+   "for_legs": "right_legs",
+   "a_robot": 2,
+   "on_the_bed": "lying, the hub upright, the outboard face (the one with the lip) down, turned 45.5 degrees to fit: 211.9 mm square",
+   "print": "0.2 mm layers, 4 walls, 40 percent infill; supports under the beam (44.5 mm) and the cheek; keys and hub need none",
+   "footing_mm2": 697.0
+  },
+  {
+   "file": "hip_sector_retainer_R.stl",
+   "size_mm": [
+    53.4,
+    32.5,
+    2.4
+   ],
+   "volume_cm3": 2.17,
+   "triangles": 1956,
+   "one_piece": true,
+   "loose_bits_mm3": [],
+   "joint": "hip",
+   "for_legs": "right_legs",
+   "a_robot": 2,
+   "on_the_bed": "flat",
+   "print": "solid, 0.2 mm layers, no supports",
+   "footing_mm2": 903.0
+  }
+ ],
+ "tensioner_hardware_a_robot": {
+  "M3 heat-set insert, 5.7 mm long, for a 4.0 mm hole: hip sector's retainer, in the thigh's head": 8,
+  "M3 x 8 button head screw (ISO 7380): hip sector's retainer": 8,
+  "M3 x 25 socket head screw (ISO 4762): pull screw, hip and knee": 16,
+  "M3 x 20 socket head screw: pull screw, abduction": 16,
+  "M3 x 10 socket head screw: rope clamp": 32,
+  "M3 small washer (DIN 433, 6 mm across)": 64,
+  "M3 square nut (DIN 562)": 32,
+  "M3 hexagon nut (ISO 4032)": 32
+ }
+}

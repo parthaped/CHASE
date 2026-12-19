@@ -1,0 +1,579 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>CHASE: bench test of the front left leg</title>
+<style>
+  @page { size: Letter; margin: 14mm 14mm 16mm 14mm; }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", Arial, sans-serif; color: #2B2E33; line-height: 1.42; font-size: 11pt; margin: 0 auto; max-width: 980px; padding: 18px; }
+  h1 { font-size: 25pt; margin: 0 0 4px; line-height: 1.15; }
+  h2 { font-size: 16.5pt; margin: 0 0 8px; padding-top: 4px; border-top: 3px solid #2B2E33; break-after: avoid; }
+  h3 { font-size: 12.5pt; margin: 14px 0 4px; break-after: avoid; }
+  p { margin: 5px 0 8px; }
+  ul, ol { margin: 4px 0 8px; padding-left: 22px; }
+  li { margin: 3px 0; }
+  a { color: #1B4F8A; }
+  table { border-collapse: collapse; width: 100%; margin: 6px 0 10px; font-size: 10pt; }
+  th, td { border: 1px solid #C9CCD1; padding: 4px 7px; text-align: left; vertical-align: top; }
+  th { background: #EEF0F2; }
+  td.n { text-align: right; white-space: nowrap; }
+  th.n { text-align: right; }
+  section.page { break-before: page; }
+  .keep { break-inside: avoid; }
+  .sub { color: #5A5E66; font-size: 11pt; margin: 0 0 10px; }
+  .note { border: 1.5px solid #2B2E33; border-radius: 6px; padding: 7px 11px; margin: 8px 0 10px; background: #FAF6EE; break-inside: avoid; }
+  .note b:first-child { display: block; }
+  .wait { border-left: 5px solid #8A8F98; background: #F1F2F4; padding: 5px 10px; margin: 6px 0 8px; font-size: 10.2pt; break-inside: avoid; }
+  .step { display: grid; grid-template-columns: 46% 1fr; gap: 14px; align-items: start; break-inside: avoid; margin: 6px 0 12px; padding-top: 8px; border-top: 1px solid #C9CCD1; }
+  .step img { width: 100%; border: 1px solid #C9CCD1; border-radius: 5px; }
+  .step h3 { margin-top: 0; }
+  .num { display: inline-block; min-width: 25px; height: 25px; line-height: 25px; border-radius: 13px; background: #2B2E33; color: #fff; text-align: center; font-size: 10.5pt; font-weight: 700; margin-right: 6px; padding: 0 6px; }
+  img.wide { width: 100%; border: 1px solid #C9CCD1; border-radius: 5px; margin: 4px 0; }
+  img.fit { width: 80%; display: block; margin: 4px auto; border: 1px solid #C9CCD1; border-radius: 5px; }
+  img.mid { width: 72%; display: block; margin: 4px auto; border: 1px solid #C9CCD1; border-radius: 5px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; }
+  .two img { width: 100%; border: 1px solid #C9CCD1; border-radius: 5px; }
+  .small { font-size: 9.6pt; color: #5A5E66; }
+  .mine { color: #5A5E66; font-size: 9.4pt; white-space: nowrap; }
+  .ours { color: #5A5E66; font-size: 9.4pt; }
+  a.url { word-break: break-all; }
+  @media print { body { padding: 0 2px; max-width: none; } }
+  tr { break-inside: avoid; }
+
+  .test { border: 1px solid #C9CCD1; border-radius: 6px; padding: 6px 11px 4px; margin: 9px 0 11px; break-inside: avoid; }
+  .test h3 { margin: 2px 0 4px; }
+  .test table { margin: 4px 0 6px; }
+  .test td.k { width: 62px; font-weight: 700; background: #EEF0F2; }
+  .pass { background: #F3F7EE; }
+  .from { color: #5A5E66; font-size: 9.4pt; }
+  .gate { background: #2B2E33; color: #fff; padding: 2px 9px; border-radius: 4px; font-size: 11pt; margin-right: 8px; }
+  td.fill { height: 26px; }
+  .red { color: #B00020; font-weight: 700; }
+</style></head>
+<body>
+<h1>CHASE: bench test of the front left leg</h1>
+<p class="sub">The stand that holds one leg on a bench, and the tests the leg has to pass before the other three are built. Team SP27-26. First issue, 11 December 2026.</p>
+<div class="note"><b>What this is, and what it is not.</b>
+One leg is built and tested first. This guide gives the order of the tests (five gates), how to make each measurement with a scale, a thermometer and a ruler, and the figure each one has to reach.
+Every pass figure is taken from this repository: the requirements, the load checks, and the walking simulation of the walk <code>kbr_trote2_1r</code>. Each test names its file.
+<b>Nothing here has been printed, built or measured.</b> The figures are design figures, simulation results and estimates, and several rest on the motor's continuous torque, which is a guess until test 3.8 is run.
+Where the repository has no figure, the guide says so (section F).</div>
+
+<h2>A. The gates</h2>
+<p>Each gate is passed before the next is started. A gate that fails is reported, not worked round: a change to the robot's drawing is the team's decision.</p>
+<table>
+<tr><th>Gate</th><th>What is done</th><th>Passed when</th><th>Can start</th></tr>
+<tr><td><b>0</b> Fit coupon</td><td>Print the coupon with the robot's filament and settings.</td><td>The key pushes by hand into the socket with 0.3 mm clearance.</td><td>now</td></tr>
+<tr><td><b>1</b> Print the leg</td><td>Print the stand, the leg's rope parts and its structure. Put the leg together dry.</td><td>Every part is there and to size, the joints turn freely over their whole travel, the leg goes on the stand.</td><td>after gate 0</td></tr>
+<tr><td><b>2</b> Rope it</td><td>Wind and tension the hip rope (later the knee's and abduction's).</td><td>The rope stays in its grooves and on its rim over the whole travel; the marks have not moved after a day.</td><td>when the motor's mount and the drum's fixing are drawn</td></tr>
+<tr><td><b>3</b> One actuator alone</td><td>The hip motor drives the thigh on the stand, abduction locked.</td><td>No slip at the motor's peak; torque for each amp, friction, slack and the motor's all-day current are inside their figures.</td><td>after gate 2, with the bench program</td></tr>
+<tr><td><b>4</b> The whole leg</td><td>Hip and knee together, then abduction.</td><td>Joint range, peak torque, ten minutes at walking load under 80 °C at the windings, the walk's motion replayed.</td><td>after gate 3; abduction when its sector's joint is drawn</td></tr>
+</table>
+<div class="wait"><b>What gates 2 to 4 wait on.</b> The motor's bolt pattern in the inner plate, the drum's fixing to the motor's bell, the encoder magnet's holder and the driver board's mount are not drawn: they need a TYI 5008 in the hand
+(leg build guide, section 7). The abduction sector's joint to its hub is not drawn either, so nothing yet carries the abduction motor's torque. Gates 0 and 1 wait on nothing.</div>
+<h2 style="margin-top:14px">B. What you need</h2>
+<div class="two">
+<div>
+<h3>To measure with</h3>
+<table>
+<tr><th>Tool</th><th>For</th></tr>
+<tr><td>Platform scale, 15 kg or more, reading to 10 g (a parcel or luggage platform scale; a bathroom scale reads too coarsely)</td><td>the foot's push: hip and knee torque</td></tr>
+<tr><td>Hanging scale, 10 kg or more (a luggage scale)</td><td>abduction torque, friction with the motor off, rope tension</td></tr>
+<tr><td>Thermometer with a probe (a thermocouple meter); an infrared one as well if there is one</td><td>windings, motor case, the print beside the motor, the driver board</td></tr>
+<tr><td>Ruler and a square; a dial gauge on a stand if there is one</td><td>slack at the foot, travel</td></tr>
+<tr><td>Phone with an angle app, or a digital angle gauge</td><td>joint angles, the real ratio</td></tr>
+<tr><td>Calipers</td><td>printed parts</td></tr>
+<tr><td>Paint pen</td><td>the slip marks on the rope</td></tr>
+<tr><td>Watch or timer</td><td>the heat tests</td></tr>
+</table>
+</div>
+<div>
+<h3>To run it</h3>
+<table>
+<tr><th>Item</th><th>Note</th></tr>
+<tr><td>The stand (section C)</td><td>three printed brackets, a board, two clamps, M6 hardware</td></tr>
+<tr><td>A box or stool and blocks under the scale</td><td>the scale's top stands 193, 233 or 373 mm below the bench's top, by test (section C.4)</td></tr>
+<tr><td>A 24 V supply with a current limit, and its switch within reach</td><td>the switch is the emergency stop</td></tr>
+<tr><td>Driver boards on the motors under test (MKS XDrive Mini, ODrive 0.5.1 firmware)</td><td>set up as in the leg build guide, section 6</td></tr>
+<tr><td>One 5010 motor beside the three 5008s (test 3.10)</td><td>same housing, longer core; rewound and tested like the others, to choose the motor for the other nine</td></tr>
+<tr><td>The bench program</td><td>from the robot-control work in <code>robot/</code>: what it has to do is listed in section E</td></tr>
+<tr><td>Eye protection</td><td>a rope carries up to 283 N at the motor's peak</td></tr>
+</table>
+</div>
+</div>
+<div class="note"><b>Safety.</b> The leg can press its foot down with more than 11 kg and swing the foot faster than a hand can follow.
+Keep hands out of the leg's sweep whenever the supply is on. Begin every new test at a current limit of 5 A. Raise it only for the tests that say so, and only for the seconds they say.
+Stop at once if a paint mark has moved, a rope has left a groove, or a print creaks or shows a white line.</div>
+<section class="page">
+<h2>C. The stand</h2>
+<p>On the robot a leg's carriage turns on two hubs: the short hub in the nose plate, the long hub in the body's brace and wall, with the abduction motor between those two.
+The stand is that corner of the body and nothing else: three printed brackets with the robot's own bearing seats at the robot's own spacing, screwed along the edge of a board. The leg goes on the stand exactly as it goes on the robot
+and comes off unchanged. The board is clamped to a bench with that edge standing out past the bench, so the leg hangs beside the board and swings under it. Drawn in <code>cad/capstan_test_stand.py</code>.</p>
+<img class="mid" src="img/stand.png" alt="The stand alone">
+<p class="small" style="text-align:center">The stand alone. Orange: the three printed brackets.</p>
+<img class="mid" src="img/stand_leg.png" alt="The leg on the stand, its foot on a scale">
+<p class="small" style="text-align:center">The leg on the stand, standing with its foot on a scale. Seen from the tail side.</p>
+<h3>C.1 Parts</h3>
+<table>
+<tr><th>Printed (print project <code>12_test_stand.3mf</code>)</th><th class="n">On the bed, mm</th><th class="n">cm³</th><th>Holds</th></tr>
+<tr><td><code>stand_wall.stl</code></td><td class="n">169 x 182 x 52</td><td class="n">186.5</td><td>the core wall's corner: long hub's end bearing, abduction motor</td></tr>
+<tr><td><code>stand_brace.stl</code></td><td class="n">169 x 182 x 52</td><td class="n">185.5</td><td>the core brace's corner: long hub's bearing, abduction drum's pin bearing</td></tr>
+<tr><td><code>stand_nose.stl</code></td><td class="n">182 x 118 x 52</td><td class="n">164.3</td><td>the nose plate's corner: short hub's bearing</td></tr>
+</table>
+<p class="small">Each bracket prints flat with its bearing seat face down, the foot and ribs standing up, no supports, with the settings of the leg's structure (4 walls, 40 % fill). None is cut: all fit the 220 mm bed.</p>
+<table>
+<tr><th>Bought or from the workshop</th><th class="n">How many</th><th>Note</th></tr>
+<tr><td>plywood board, 18 mm, 520 x 450 x 18 mm</td><td class="n">1</td><td>any flat board 15 to 21 mm thick does; six 6.5 mm holes are drilled through it with the brackets as the pattern and countersunk from below</td></tr>
+<tr><td>M6 threaded rod, 101 mm long</td><td class="n">2</td><td>the two tie rods between the wall and the brace brackets; flush with the nut at the brace's far face</td></tr>
+<tr><td>M6 x 35 countersunk screw (ISO 10642)</td><td class="n">6</td><td>two through the board from below into each bracket's flange; the head sits flush in the board</td></tr>
+<tr><td>M6 x 20 hexagon head screw, threaded to the head (ISO 4017)</td><td class="n">2</td><td>the abduction lock: each cuts its own thread in a 5.2 mm hole in the nose bracket</td></tr>
+<tr><td>M6 nut</td><td class="n">16</td><td>eight on the tie rods (two at each plate), six on the screws, one on each lock bolt as a spacer under its head</td></tr>
+<tr><td>M6 washer</td><td class="n">16</td><td>under every nut; one on each lock bolt</td></tr>
+<tr><td>F-clamp, opening 100 mm or more, throat 80 mm or more</td><td class="n">2</td><td>one at each end of the board where it crosses the bench's edge; not a one-handed bar clamp if the foot is to be pressed hard</td></tr>
+<tr><td>30 x 42 x 7 bearing</td><td class="n">3</td><td>the robot's own, one in each bracket: they go into the body afterwards</td></tr>
+<tr><td>6 x 19 x 6 bearing (626)</td><td class="n">1</td><td>the robot's own, in the brace bracket for the abduction drum's pin</td></tr>
+</table>
+<h3>C.2 The board</h3>
+<img class="fit" src="img/stand_drill.png" alt="The board's six holes">
+<p>Six 6.5 mm holes, measured from the board's tail end and from its outboard edge (the edge the leg hangs beside). Easier than measuring: put the brackets on the tie rods, stand them on the board with the outboard end of each foot
+2 mm in from the edge, and drill through the feet. Countersink each hole from below until an M6 countersunk head sits flush: the board's underside has to stay flat on the bench.</p>
+<h3>C.3 Putting it together</h3>
+<ol>
+<li>Press a 30 x 42 x 7 bearing into each bracket, and the 6 x 19 x 6 bearing into the brace bracket's small seat. They are the robot's own bearings and go into the body afterwards.</li>
+<li>Run an M6 screw once through each of the two 5.2 mm holes in the nose bracket, so it cuts its thread, and take it out again.</li>
+<li>Put the wall and the brace bracket on the two M6 tie rods, a nut and a washer on each side of each plate. Set the two plates 72.2 mm apart, face to face, and parallel.
+With the leg: the brace bracket goes on the carriage's long hub first, then the abduction sector, then the wall bracket, as in the body.</li>
+<li>Slide the nose bracket on to the short hub. Leave 1.5 mm between each bracket and the carriage's end plate (a 1.5 mm drill shank is a gauge). As on the robot, those two gaps are all that stops the carriage sliding along its hubs.</li>
+<li>Screw the three brackets to the board: an M6 x 35 countersunk screw from below through each hole, a washer and a nut on the bracket's foot.</li>
+<li>Clamp the board to the bench (C.4). Turn the carriage by hand through its ±30° before fitting anything else: nothing may touch.</li>
+</ol>
+<h3>C.4 The bench, the clamps and the scale</h3>
+<p>With the foot swung in as far as abduction goes, the leg reaches under the board. How far the board has to stand out past the bench's edge depends on the bench:</p>
+<table>
+<tr><th>Bench</th><th>Board's outboard edge past the bench's edge</th><th>Why</th></tr>
+<tr><td>Closed below its top (a cabinet, drawers, a rail)</td><td><b>220 mm</b> (as drawn)</td><td>the leg reaches 177 mm inboard of the board's edge at its deepest; 25 mm is kept</td></tr>
+<tr><td>Open table, top up to 50 mm thick, nothing hanging under it</td><td><b>30 mm</b></td><td>the leg swings in below the top</td></tr>
+</table>
+<table>
+<tr><th>Depth below the bench's top, mm</th><th class="n">0 to 50</th><th class="n">50 to 100</th><th class="n">100 to 150</th><th class="n">150 to 200</th><th class="n">200 to 300</th><th class="n">300 to 400</th><th class="n">400 to 520</th></tr>
+<tr><td>Leg reaches inboard of the board's edge, mm</td><td class="n">1</td><td class="n">29</td><td class="n">58</td><td class="n">78</td><td class="n">136</td><td class="n">177</td><td class="n">169</td></tr>
+</table>
+<p class="small">Anything fixed under the bench has to stay 25 mm further in than the reach at its own depth. The hip axis stands 68 mm above the bench's top.</p>
+<ul>
+<li><b>Clamps.</b> One F-clamp at each end of the board where it crosses the bench's edge, its pad about 45 mm back from the edge. With the board 220 mm out and the foot pressed as hard as the two leg motors can
+(235 N), each clamp has to hold 969 N: a screw F-clamp does (about 1,500 N), a one-handed bar clamp (about 650 N) does not. On an open table the load is 417 N.</li>
+<li><b>The scale</b> stands on a box or stool with blocks. Its top is 193 mm below the bench's top for the knee test, 233 mm for the hip test and 373 mm for the standing tests. The box must not rock, and must carry 20 kg.</li>
+</ul>
+<h3>C.5 The abduction lock</h3>
+<img class="mid" src="img/stand_lock.png" alt="The two lock screws in the nose bracket">
+<img class="mid" src="img/stand_lock_plan.png" alt="How the two screws hold the end plate">
+<p>The foot stands 68.5 mm outboard of the abduction axis, so a push on the foot also turns the carriage. For the hip and knee tests the carriage is locked:
+two M6 x 20 screws go through the nose bracket, one above the axis and one below, and their ends stand beside the inboard edge of the carriage's nose end plate. The push then goes into the stand, and the tests can run with no abduction drive on the leg.</p>
+<ul>
+<li><b>To lock:</b> put a nut and then a washer on each screw, up against its head. With the carriage upright (abduction 0), screw each into its hole until the washer seats on the bracket, and nip it up. The nut and washer set how far the end stands out (6.4 mm).</li>
+<li><b>To free:</b> take both screws out. Do this before any abduction test, and before turning the carriage by hand.</li>
+<li>Locked, the carriage can still turn 0.55° with the foot going outboard and 0.9° inboard, from the 0.3 mm drawn beside each screw. That play does not enter a hip or knee reading.</li>
+</ul>
+<h3>C.6 What was checked on the drawing</h3>
+<table>
+<tr><th>Check</th><th>Result</th></tr>
+<tr><td>The whole leg swept through abduction, hip and knee (510 poses) against the brackets, tie rods, screws, board, clamps and a bench closed below its top</td><td>nothing closer than 6.1 mm, apart from the robot's own running gaps; 5 mm was asked</td></tr>
+<tr><td>The robot's own running gaps</td><td>brace plate to the carriage 1.5 mm (the body's own plate: 1.5 mm); nose plate to the carriage 1.5 mm (the body's own plate: 1.5 mm); wall plate to the thigh 2.09 mm (the body's own plate: 0 mm); brace plate to the thigh 2.5 mm (the body's own plate: 0.36 mm)</td></tr>
+<tr><td>The abduction motor, drum, pin, bearings, board and cover</td><td>sit in the brackets as they sit in the body's core; no overlap</td></tr>
+<tr><td>The lock screws, with hip and knee moved over their whole travel</td><td>nearest part of the carriage after the end plate: wall plate at 2.12 mm; no moving link within 40 mm</td></tr>
+<tr><td>Strength, by hand formulas, the foot pressed with 235 N</td><td>a bracket's plate where it leaves its foot: factor 43.23; a bracket's bearing seat: factor 42.5; a bracket's flange under a washer: factor 2.6; a flange's root, across the layers: factor 1.8; lock screw's seat in the bracket: factor 2.08</td></tr>
+<tr><td>Out of line</td><td>nothing</td></tr>
+</table>
+<p class="small">These are checks of the drawing with hand formulas, printed parts taken at 70 % of solid as in <code>docs/chase-dog/capstan_loads.json</code>. They are not a test. Not drawn on the stand, as on the robot: the abduction motor's bolt circle in the wall bracket and its driver board's mount.</p>
+<img class="wide" src="img/stand_travel.png" alt="The leg at the ends of each joint's travel on the stand">
+<p class="small">The leg at the ends of each joint's travel on the stand. Top row seen from the nose, bottom row from outboard (clamps and bench left out of the bottom row).</p>
+</section>
+<section class="page">
+<h2><span class="gate">Gate 0</span>The fit coupon</h2>
+<div class="test">
+<h3><span class="num">0.1</span>Key clearance of this printer</h3>
+<table>
+<tr><td class="k">How</td><td>Print <code>fit_coupon_male.stl</code> and <code>fit_coupon_sockets.stl</code> (print project <code>01_fit_coupon.3mf</code>), both flat, with the filament and the settings meant for the robot. The bar has six sockets with 0.1, 0.15, 0.2, 0.25, 0.3, 0.35 mm of clearance, marked by one to six notches. Push the key into each by hand, without a tool.</td></tr>
+<tr><td class="k">Pass</td><td class="pass">The tightest socket the key goes into by hand is the <b>0.3 mm</b> one (five notches), and the key does not rock in it. If the tightest is another socket, stop: the cut parts are drawn with 0.3 mm and are made again with the printer's own figure before anything else is printed.</td></tr>
+<tr><td class="k">From</td><td class="from">cad/capstan_split.py and its report print_split/split.json; leg build guide, section 5.1</td></tr>
+</table>
+
+</div>
+
+<p class="small">A wider gap than drawn is not a pass either: the keys locate the two halves of each cut plate, and a loose key lets them sit out of line.</p>
+
+<h2 style="margin-top:14px"><span class="gate">Gate 1</span>Print the leg</h2>
+<h3>The print projects</h3>
+<table>
+<tr><th>Project</th><th>What</th><th class="n">Plates</th><th class="n">Parts</th><th class="n">Hours</th><th class="n">Grams</th><th>Sliced in OrcaSlicer</th></tr>
+<tr><td><code>01_fit_coupon.3mf</code></td><td>The fit coupon: print this first, with the filament and settings meant for the robot</td><td class="n">1</td><td class="n">2</td><td class="n"></td><td class="n"></td><td><span class="red">not sliced yet</span></td></tr>
+<tr><td><code>02_rope_parts.3mf</code></td><td>Drums, tensioner sliders and hip sector retainers: 0.12 mm layers, solid</td><td class="n">2</td><td class="n">48</td><td class="n"></td><td class="n"></td><td><span class="red">not sliced yet</span></td></tr>
+<tr><td><code>03_leg_front_left.3mf</code></td><td>The front left leg's structure: thigh, shank, sectors, carriage plates and end plates</td><td class="n">7</td><td class="n">12</td><td class="n"></td><td class="n"></td><td><span class="red">not sliced yet</span></td></tr>
+<tr><td><code>12_test_stand.3mf</code></td><td>The bench test stand for one leg: three brackets that screw to a board</td><td class="n">3</td><td class="n">3</td><td class="n"></td><td class="n"></td><td><span class="red">not sliced yet</span></td></tr>
+</table>
+<p class="small">The projects are in <code>cad/print_plates/</code>, made by <code>cad/capstan_plates.py</code>, with tree (auto) supports switched on. Parts drawn to print without supports carry their own setting. A project is printed only once it has sliced with no error, no warning, every part sliced and no line past the bed.
+From <code>02_rope_parts.3mf</code> only the plate named "front left leg" is needed for this test.</p>
+<div class="test">
+<h3><span class="num">1.1</span>Every part, to size</h3>
+<table>
+<tr><td class="k">How</td><td>Check the parts off against the plate lists in <code>cad/print_plates/plates.json</code>. With calipers measure, on the two carriage plates, the thigh and each bracket: the plate thickness (7.0 mm), a 42 mm bearing seat, and one key or socket.</td></tr>
+<tr><td class="k">Pass</td><td class="pass">Every part present; each measured size within <b>0.10 mm</b> of the drawing. That is how far off the test fits in the model assumed a printed surface could be.</td></tr>
+<tr><td class="k">From</td><td class="from">leg build guide, section 5.1 (print_split/split.json: print errors tried)</td></tr>
+</table>
+
+</div>
+
+<div class="test">
+<h3><span class="num">1.2</span>Weight of the printed leg</h3>
+<table>
+<tr><td class="k">How</td><td>Weigh all the printed parts of the leg together, without the stand, bearings, screws or motors.</td></tr>
+<tr><td class="k">Pass</td><td class="pass">No more than 10 % over <b>1,367 g</b>, the print in one leg as drawn: 10 % is the margin the simulation's masses carry.</td></tr>
+<tr><td class="k">From</td><td class="from">summary.json (printed_g); sim/capstan/capstan_model.py (10 percent margin)</td></tr>
+</table>
+
+</div>
+
+<div class="test">
+<h3><span class="num">1.3</span>Dry assembly and free travel</h3>
+<table>
+<tr><td class="k">How</td><td>Put the leg together without ropes, motors or the knee spring (leg build guide, section 5). Put it on the stand with the lock screws out. Move each joint by hand from one end of its travel to the other, with an angle gauge on the link.</td></tr>
+<tr><td class="k">Pass</td><td class="pass">Abduction reaches <b>-30° and +30°</b>; the hip <b>-10° to 95°</b>; the knee <b>-143° to -30°</b>, with the shank's angle to the carriage (hip + knee) between -98° and +10°. Nothing rubs or binds, the leg touches no part of the stand, and each joint falls under its own weight when let go.</td></tr>
+<tr><td class="k">From</td><td class="from">summary.json (layout: range_rad, shank_range_rad); stand.json (sweep)</td></tr>
+</table>
+<p class="small">Angles: abduction 0 is the leg's plane upright, positive with the foot outboard. Hip 0 is the thigh hanging straight down, positive with the knee towards the tail. Knee 0 would be the shank in line with the thigh; it is always negative.</p>
+</div>
+
+</section>
+<section class="page">
+<h2><span class="gate">Gate 2</span>Rope it</h2>
+<p>Wind and tension the rope as in the leg build guide, sections 4.6 to 4.8. Rope the <b>hip</b> first; the knee's rope and the two abduction ropes pass this same gate when their turn comes.
+Only the low-creep rope is used (Mastrant-M 1 mm (Dyneema DM20)).</p>
+<div class="test">
+<h3><span class="num">2.1</span>The rope stays where it is drawn</h3>
+<table>
+<tr><td class="k">How</td><td>Turn the joint by hand ten times from one end of its travel to the other. Watch the rope on the motor drum and on the sector's rim.</td></tr>
+<tr><td class="k">Pass</td><td class="pass">The rope lies in its groove at every turn, never climbs a groove's wall and never reaches the drum's end. At each end of the travel some rim is still under the rope (drawn: 6.84° of rim on hip and knee, 2.7° on abduction).</td></tr>
+<tr><td class="k">From</td><td class="from">docs/leg-build/rope_plan.py; leg build guide, section 4.6</td></tr>
+</table>
+
+</div>
+
+<div class="test">
+<h3><span class="num">2.2</span>The ratio, by counting turns</h3>
+<table>
+<tr><td class="k">How</td><td>Mark the motor drum. Move the joint through its whole travel and count the drum's turns.</td></tr>
+<tr><td class="k">Pass</td><td class="pass">Hip: <b>6.12 turns</b> over 105°. Knee: <b>6.3</b> over 108°. Abduction: <b>2</b> over 60°. Within a quarter turn. The exact ratio is measured in test 3.3.</td></tr>
+<tr><td class="k">From</td><td class="from">docs/leg-build/rope_plan.py (motor_turns_over_travel)</td></tr>
+</table>
+
+</div>
+
+<div class="test">
+<h3><span class="num">2.3</span>Standing tension</h3>
+<table>
+<tr><td class="k">How</td><td>Tension by the take-up in the build guide (about 2.5 turns of each M3 tensioner on a hip or knee rope). As a rough check, hook the hanging scale to the middle of a free span (38 mm long on the hip) and pull it 2 mm sideways against a ruler.</td></tr>
+<tr><td class="k">Pass</td><td class="pass">About <b>3.5 kg</b> on the scale for 2 mm at the planned <b>160 N</b> (force = 4 x tension x deflection / span). Never under 122 N on a leg rope (61 N on an abduction rope), which would read 2.7 kg. This check is good to a quarter at best; the proof of the tension is the slip test (3.5).</td></tr>
+<tr><td class="k">From</td><td class="from">docs/leg-build/rope_plan.py (preload_N, free_span_mm); leg build guide, section 4.7</td></tr>
+</table>
+<p class="small">If the span cannot be reached with the scale inside the carriage, leave this check out and rely on the take-up and the slip test.</p>
+</div>
+
+<div class="test">
+<h3><span class="num">2.4</span>Settling over a day</h3>
+<table>
+<tr><td class="k">How</td><td>Put a paint mark across the rope and the motor drum, and one across the rope and the rim's end. Leave the joint a day. Then bring the tension back and count the turns each tensioner needed.</td></tr>
+<tr><td class="k">Pass</td><td class="pass">Both marks where they were. The turns needed are written down. <b>The repository has no figure for how much tension a rope may lose</b>: the build guide says only to expect to re-tension once or twice, then rarely. A rope that needs tightening a third time is reported.</td></tr>
+<tr><td class="k">From</td><td class="from">leg build guide, section 4.8</td></tr>
+</table>
+
+</div>
+
+</section>
+<section class="page">
+<h2><span class="gate">Gate 3</span>One actuator alone: the hip</h2>
+<p>The carriage is on the stand with the <b>abduction lock in</b>. Only the hip motor, its drum, its rope and the thigh are needed; the shank may hang from the knee or be left off.
+The thigh is the lever: its knee end rests on the platform scale, <b>230 mm</b> from the hip axis, with the thigh level and pointing to the tail (hip 90°).</p>
+<div class="note"><b>How the scale reads the motor's torque.</b> Read the scale with the motor's current at zero and the thigh resting on it: that is the leg's own weight. Then
+<b>torque at the joint = (reading - reading at zero current) x 9.81 x lever</b>, with the reading in kg and the lever in metres. In the tables below, "scale rises by" is that difference.</div>
+<div class="test">
+<h3><span class="num">3.1</span>The motor, before the rope is on</h3>
+<table>
+<tr><td class="k">How</td><td>As in the leg build guide, sections 3.6 and 6: lead-to-lead resistance on all three pairs; KV by spinning the rotor with a drill; then the driver's motor and encoder calibration, and a slow turn each way. Then let the motor run free at 24 V and read its speed from the driver.</td></tr>
+<tr><td class="k">Pass</td><td class="pass">The three resistances agree within 5 % (about 1.0 ohm is expected, our estimate). KV between <b>90 and 106</b>. The calibration ends without an error and the motor turns smoothly both ways. Free speed at least <b>1836 rpm</b> (design 2160 rpm; the worst drive the walk was tested with has 0.85 of that). At the hip that is 9.2 rad/s, against the 6 rad/s requirement PR-3 names.</td></tr>
+<tr><td class="k">From</td><td class="from">leg build guide, sections 3.6 and 6; summary.json (no_load_speed_rad_s); capstan_real_kbr_trote2_1r.json (worlds: no_load_speed_scale)</td></tr>
+</table>
+
+</div>
+
+<div class="test">
+<h3><span class="num">3.2</span>Travel and the driver's limits</h3>
+<table>
+<tr><td class="k">How</td><td>With the rope on, at a current limit of 5 A, move the thigh slowly to each end of its travel and note the motor's angle at each. Set the driver's position limits a few degrees inside.</td></tr>
+<tr><td class="k">Pass</td><td class="pass">The thigh reaches <b>-10° and 95°</b> with the rope still on the rim. The joint has no hard stop that protects the rope, so the limits are the protection: no later test runs without them.</td></tr>
+<tr><td class="k">From</td><td class="from">summary.json (range_rad); leg build guide, section 6</td></tr>
+</table>
+
+</div>
+
+<div class="test">
+<h3><span class="num">3.3</span>The real ratio</h3>
+<table>
+<tr><td class="k">How</td><td>Turn the thigh through 90° against the angle gauge and read how far the motor turned.</td></tr>
+<tr><td class="k">Pass</td><td class="pass">Written down, and used in the software in place of 21. Expected: 5.25 motor turns for 90°. The build guide expects the real figure a few percent off; more than 5 % off is reported.</td></tr>
+<tr><td class="k">From</td><td class="from">summary.json (ratio); leg build guide, section 6</td></tr>
+</table>
+
+</div>
+
+<div class="test">
+<h3><span class="num">3.4</span>Friction</h3>
+<table>
+<tr><td class="k">How</td><td>Thigh off the scale. The bench program moves the thigh slowly (about 0.2 rad/s) up and then down through the same 40°, and logs the motor's current. Friction at the joint = half the difference between the current going up and going down, x 1.833 N·m per amp. Without the program: motor unplugged, pull the knee end slowly up with the hanging scale and let it slowly down; friction = half the difference of the two readings x 9.81 x 0.23.</td></tr>
+<tr><td class="k">Pass</td><td class="pass"><b>0.225 N·m or less</b> (0.12 A, or 100 g on the hanging scale): what the 'typical' drive of the walking tests has. Up to 0.45 N·m (0.24 A) the walk was still tested, as 'worn'; above that it was not.</td></tr>
+<tr><td class="k">From</td><td class="from">capstan_real_kbr_trote2_1r.json (worlds: dry_friction_Nm)</td></tr>
+</table>
+
+</div>
+
+<div class="test">
+<h3><span class="num">3.5</span>Slip</h3>
+<table>
+<tr><td class="k">How</td><td>The leg build guide's slip test (section 4.7). Thigh level on the scale. Raise the current limit and drive the motor down against the scale in steps of 2 A up to <b>14 A</b> (the motor's peak, 1.274 N·m), one second a step. Then the other way: tie the knee end down, through the hanging scale, to something that cannot lift, and drive up in the same steps. Look at the paint mark on the drum after every step.</td></tr>
+<tr><td class="k">Pass</td><td class="pass"><b>The mark has not moved</b> at 14 A, in both directions. If it moves: half a turn more on each tensioner and again. If it still slips with half as much take-up again as planned, stop: the answer is then a change to the design, not more tension.</td></tr>
+<tr><td class="k">From</td><td class="from">leg build guide, section 4.7; rope_plan.py (tight side 283 N at peak, rope's working load 294 N)</td></tr>
+</table>
+
+</div>
+
+<div class="test">
+<h3><span class="num">3.6</span>Torque for each amp, and peak torque</h3>
+<table>
+<tr><td class="k">How</td><td>Thigh level on the scale. Read the scale at zero current. Then command 2, 4, 6, 8, 10, 12 and 14 A, pressing down; above 5 A hold each for two seconds only and wait a minute between steps. Write down the scale's reading at each.</td></tr>
+<tr><td class="k">Pass</td><td class="pass">Torque for each amp (the slope) at least <b>1.74 N·m per amp</b> (design 1.833; the 'typical' drive has 0.95 of it, the 'worn' one 0.85 = 1.56). At 14 A the scale has risen by at least <b>6.65 kg</b> (PR-3's 15 N·m for a hip); the design figure is 11.26 kg (25.4 N·m). The same drive at the knee has to reach 25 N·m, so a hip that stops short of 11.08 kg is reported.</td></tr>
+<tr><td class="k">From</td><td class="from">docs/requirements.md (PR-3); summary.json (peak_Nm, ratio); capstan_real_kbr_trote2_1r.json (worlds: motor_strength)</td></tr>
+</table>
+
+</div>
+
+<table>
+<tr><th>Hip, thigh level, lever 230 mm</th><th class="n">Torque at the joint, N·m</th><th class="n">Motor current, A</th><th class="n">Scale rises by, kg</th><th>Where the figure is from</th></tr>
+<tr><td>Walking, average (RMS)</td><td class="n">6.5</td><td class="n">3.55</td><td class="n">2.88</td><td>walk kbr_trote2_1r at 0.4 m/s, 'typical' world</td></tr>
+<tr><td>Requirement PR-3, continuous</td><td class="n">5</td><td class="n">2.73</td><td class="n">2.22</td><td>docs/requirements.md</td></tr>
+<tr><td>Expected continuous (a guess)</td><td class="n">9</td><td class="n">4.91</td><td class="n">3.99</td><td>0.45 N·m at the motor, never measured</td></tr>
+<tr><td>Requirement PR-3, peak</td><td class="n">15</td><td class="n">8.18</td><td class="n">6.65</td><td>docs/requirements.md</td></tr>
+<tr><td>Walking, highest</td><td class="n">15</td><td class="n">8.18</td><td class="n">6.65</td><td>the same walk</td></tr>
+<tr><td>Design peak</td><td class="n">25.4</td><td class="n">13.86</td><td class="n">11.26</td><td>1.274 N·m at the motor (Aaed Musa's figure for this rewind)</td></tr>
+</table>
+<div class="test">
+<h3><span class="num">3.7</span>Slack (backlash)</h3>
+<table>
+<tr><td class="k">How</td><td>The driver holds the motor's position. Push the knee end up and then down with about 200 g on the hanging scale, and read how far it moves between the two on a dial gauge or a ruler at the knee pin. Subtract what the motor itself turned (from the log, divided by the ratio, x 230 mm).</td></tr>
+<tr><td class="k">Pass</td><td class="pass"><b>1.1 mm or less</b> at the knee pin (0.005 rad, 0.29°): the 'typical' drive. Up to 2.3 mm (0.01 rad) is the 'worn' drive the walk was still tested with.</td></tr>
+<tr><td class="k">From</td><td class="from">capstan_real_kbr_trote2_1r.json (worlds: slack_rad)</td></tr>
+</table>
+<p class="small">The same set-up with a dial gauge gives the drive's stiffness: press with a known torque and read the deflection. The walking tests took 5,500 N·m/rad at hip and knee ("typical") and 2,000 ("worn"): at 10 N·m that is 0.42 mm and 1.15 mm at the knee pin. Too small to read with a ruler.</p>
+</div>
+
+<div class="test">
+<h3><span class="num">3.8</span>Heat: the motor's all-day current</h3>
+<table>
+<tr><td class="k">How</td><td>The build guide's heat test (section 6), on the first rewound motor. Thigh level on the scale so the rotor is held. Thermometer probe against the windings. Step the current up from 2 A in 1 A steps, <b>ten minutes a step</b>. Each minute write down: windings, motor case, the printed plate beside the motor, the rope on the drum, the driver board. Stop at the first step where the windings pass 80 °C. The step before it is the motor's all-day current.</td></tr>
+<tr><td class="k">Pass</td><td class="pass">All-day current <b>5 A or more</b> (0.45 N·m at the motor, 9 N·m at the hip): every continuous figure in the repository rests on this guess. The rope on the drum stays under <b>40 °C</b>: its maker's no-creep claim holds only below that. <b>The repository has no figure for the printed plate beside the motor</b>; PLA softens near 55 to 60 °C (a general figure), so write its temperature down and report anything over 50 °C.</td></tr>
+<tr><td class="k">From</td><td class="from">leg build guide, section 6; capstan_dog.py (the rope's creep claim); capstan_twin_knees_back.json (expected_continuous_torque_Nm)</td></tr>
+</table>
+<p class="small">If the all-day current comes out under 5 A, the continuous torque of every joint falls with it, and the walking tests have to be judged again with the measured figure before more legs are built.</p>
+</div>
+
+<div class="test">
+<h3><span class="num">3.9</span>Ten minutes at walking load</h3>
+<table>
+<tr><td class="k">How</td><td>Thigh level on the scale. Command <b>3.55 A</b> pressing down (6.5 N·m, the hip's average in the walk) and hold it ten minutes. Log the same five temperatures each minute, and the motor's angle.</td></tr>
+<tr><td class="k">Pass</td><td class="pass">The scale has risen by about 2.88 kg and stays there. Windings under <b>80 °C</b> and no longer rising by more than 1 °C in the last two minutes (our rule: the repository has none for 'settled'). Rope under 40 °C. The motor's angle has not crept by more than 0.005 rad at the joint (our rule), and the paint marks have not moved. The tight side of the rope is then 190 N, under the 196 N (20 % of its breaking load) below which its maker claims no creep.</td></tr>
+<tr><td class="k">From</td><td class="from">capstan_real_kbr_trote2_1r.json (typical, forward_0.4: hip rms_Nm); leg build guide, section 6; summary.json (rope)</td></tr>
+</table>
+<p class="small">A joint held still reproduces the heat of the current in the windings, not the losses of a turning motor, and the walk's current comes in bursts. The simulation puts the walk's winding heat at 143.5 W for twelve motors, 0.349 of what they can shed by its estimate.</p>
+</div>
+
+<div class="test">
+<h3><span class="num">3.10</span>A second motor beside it: one 5010</h3>
+<table>
+<tr><td class="k">How</td><td>One 5010 is bought with the three 5008s: the same 58 mm housing with a 10 mm core in place of 8 mm (seen at RobotDigg on 13 December 2026 as BM5010, USD 38, beside its 5008 at USD 29). Before anything else measure it: diameter, length, bolt pattern, shaft and mass, and write down whether it fits the hip motor's place in the carriage. Open it and count the turns, the wire and the connection, as for the 5008. Rewind it in star for the same 90 KV: about <b>32 turns a tooth of 0.57 mm wire</b> (23 AWG), which is the 5008's 40 turns x 8/10 with the same copper in the slot (our estimate; trial-wind one tooth first). Then run tests 3.1 and 3.8 on it exactly as on the 5008, in the hip motor's place. If it does not fit the carriage, run test 3.8 on both motors out of it: each screwed to the same printed plate, rotor held, same probe places, same room.</td></tr>
+<tr><td class="k">Pass</td><td class="pass">KV between 90 and 106, as for the 5008. For each motor: <b>all-day torque = all-day current x 8.27 / its measured KV</b>. <b>No pass figure: the two results are the answer.</b> Expected for the 5010: about 1.19 times the 5008's all-day torque (our estimate: 0.70 of the heat at the same torque). What it is weighed against: the knee's average in the walk is 0.39 N·m at the motor, and 0.46 N·m with the body a quarter heavier and the drive worn; the 5008's guess is 0.45 N·m. Which motor the other nine are is then chosen from the two measured figures, before they are bought.</td></tr>
+<tr><td class="k">From</td><td class="from">RobotDigg's listing (BM5008, BM5010); leg build guide, section 3; capstan_real_kbr_trote2_1r.json (typical and worn, forward_0.4: knee rms_Nm)</td></tr>
+</table>
+<p class="small">Keep the 5010's current limit at 14 A. Its longer core could give about a quarter more peak torque, but at 21:1 the rope's tight side would then be 313 N, over its maker's working load of 294 N. What the 5010 can add on this drive is all-day torque, not peak torque. If only 24 AWG wire is at hand, the same 40 turns give about 72 KV: the comparison still holds, because it is made in torque.</p>
+</div>
+
+</section>
+<section class="page">
+<h2><span class="gate">Gate 4</span>The whole leg</h2>
+<p>Hip and knee are both roped and driven. The abduction lock stays in until test 4.7. Run the tests first <b>without the knee spring</b>: the model's spring is a drawn one and no catalogue spring is chosen yet.</p>
+<img class="wide" src="img/pulls.png" alt="Where the scale stands or pulls in each torque test">
+<div class="note"><b>Why these poses.</b> The knee motor sits in the carriage and sets the shank's angle to the carriage through the crank and the rod. So a push straight down on the foot loads each motor by the <i>level</i> length of its own link:
+the hip motor by the thigh's, the knee motor by the shank's. Thigh hanging and shank level: only the knee motor works against the scale, with a lever of 270 mm. Thigh level and shank hanging: only the hip motor, 230 mm.
+In each pose the other motor only holds its link in place.</div>
+<div class="test">
+<h3><span class="num">4.1</span>The knee motor: tests 3.2 to 3.7 again</h3>
+<table>
+<tr><td class="k">How</td><td>Pose: thigh hanging straight down (hip 0°), shank level (knee -90°), foot on the scale. Lever <b>270 mm</b>. Travel and limits, the real ratio (shank through 90°: 5.25 motor turns), friction, slip to 14 A both ways, torque for each amp and peak, slack at the foot. The hip motor holds the thigh upright throughout.</td></tr>
+<tr><td class="k">Pass</td><td class="pass">Shank to carriage from <b>-98° to +10°</b>. Friction 0.225 N·m or less (0.12 A). No slip at 14 A. At least 1.74 N·m per amp. At 14 A the scale has risen by at least <b>9.44 kg</b> (PR-3: 25 N·m). Slack at the foot <b>1.4 mm or less</b> (0.005 rad; 'worn' 2.7 mm).</td></tr>
+<tr><td class="k">From</td><td class="from">as tests 3.2 to 3.7; summary.json (shank_range_rad)</td></tr>
+</table>
+
+</div>
+
+<table>
+<tr><th>Knee, shank level, lever 270 mm</th><th class="n">Torque at the joint, N·m</th><th class="n">Motor current, A</th><th class="n">Scale rises by, kg</th><th>Where the figure is from</th></tr>
+<tr><td>Walking, average (RMS)</td><td class="n">7.8</td><td class="n">4.25</td><td class="n">2.94</td><td>walk kbr_trote2_1r at 0.4 m/s, 'typical' world</td></tr>
+<tr><td>Walking, average, 'worn' world</td><td class="n">9.1</td><td class="n">4.96</td><td class="n">3.44</td><td>the same walk with the drive and world at their worst</td></tr>
+<tr><td>Expected continuous (a guess)</td><td class="n">9</td><td class="n">4.91</td><td class="n">3.4</td><td>0.45 N·m at the motor, never measured</td></tr>
+<tr><td>Requirement PR-3, continuous</td><td class="n">10</td><td class="n">5.45</td><td class="n">3.78</td><td>docs/requirements.md</td></tr>
+<tr><td>Requirement PR-3, peak</td><td class="n">25</td><td class="n">13.64</td><td class="n">9.44</td><td>docs/requirements.md</td></tr>
+<tr><td>Design peak</td><td class="n">25.4</td><td class="n">13.86</td><td class="n">9.59</td><td>1.274 N·m at the motor (Aaed Musa's figure for this rewind)</td></tr>
+</table>
+<p class="small">With the motor idle the model puts 0.25 kg on the scale in the knee pose and 0.52 kg in the hip pose, from the leg's own weight (the model's masses carry a 10 % margin).</p>
+<div class="test">
+<h3><span class="num">4.2</span>The knee's continuous torque: the one figure the design is known to miss</h3>
+<table>
+<tr><td class="k">How</td><td>Shank level on the scale. Ten minutes at <b>4.25 A</b> (7.8 N·m, the knee's average in the walk), temperatures and motor angle logged as in 3.9. Then, for the record only, ten minutes at 5.45 A (10 N·m, PR-3's continuous figure), stopping at 80 °C.</td></tr>
+<tr><td class="k">Pass</td><td class="pass">At the walking load: windings under <b>80 °C</b> and settled, rope under 40 °C, marks and motor angle unmoved. <b>The rope's tight side is then 196 N, at the 196 N limit of its maker's no-creep claim</b> (with the 'worn' world's 9.1 N·m it is 202 N, over it), so this is the hold in which creep would show first. At PR-3's 10 N·m no pass is expected: the design's own estimate is 9 N·m. The temperature it reaches, and after how long, is the measurement.</td></tr>
+<tr><td class="k">From</td><td class="from">docs/requirements.md (PR-3); capstan_real_kbr_trote2_1r.json (knee rms_Nm: typical 7.8, worn 9.1); capstan_twin_knees_back.json</td></tr>
+</table>
+
+</div>
+
+<div class="test">
+<h3><span class="num">4.3</span>Hip and knee together, standing</h3>
+<table>
+<tr><td class="k">How</td><td>Pose: standing (hip 38.3°, knee -70.1°), foot on the scale straight under the hip. Each motor then has the same lever, 142.4 mm. First press the foot down until the scale shows the standing load, <b>4.31 kg</b> (42.3 N), and note both currents. Then press until the knee motor reads <b>4.26 A</b> (7.8 N·m) and hold ten minutes, logging as in 3.9 for both motors.</td></tr>
+<tr><td class="k">Pass</td><td class="pass">At the standing load, without the spring: knee motor about 5.7 N·m (3.1 A), hip motor about 5.28 N·m. In the ten-minute hold the scale shows about <b>5.81 kg</b> and the hip motor gives about 7.4 N·m, a little over its own walking average (6.5). Both windings under <b>80 °C</b> and settled; rope under 40 °C; marks unmoved; the print beside each motor written down.</td></tr>
+<tr><td class="k">From</td><td class="from">capstan_loads.json (standing_foot_force_N); bench_figures.json (whole_leg_standing); capstan_real_kbr_trote2_1r.json</td></tr>
+</table>
+<p class="small">With the knee spring fitted the motors carry less at the same foot load: the model's spring gives 4.32 N·m at this knee angle, and the standing load then asks 1.38 N·m of the knee motor and 0.96 of the hip motor (the simulation's standing case has 1.42 and 1.01). The ten-minute hold at the same knee current then shows about 8.91 kg.</p>
+</div>
+
+<div class="test">
+<h3><span class="num">4.4</span>The walk's motion, foot in the air</h3>
+<table>
+<tr><td class="k">How</td><td>Scale and box away. The bench program replays the front left leg's hip and knee angles from the walk <code>kbr_trote2_1r</code> at 0.4 m/s for ten minutes, and logs commanded angle, measured angle, current and the board's temperature.</td></tr>
+<tr><td class="k">Pass</td><td class="pass">The leg follows without knocking: 2.63 steps a second, the hip swinging about 17.5° and the knee about 5.7°. Marks unmoved after ten minutes. The delay from command to motion, read from the log, is <b>10 ms or less</b> ('typical'; the 'worn' drive has 15 ms). <b>The repository records no joint speed for this walk</b>, so the highest speed in the log is written down, not judged.</td></tr>
+<tr><td class="k">From</td><td class="from">capstan_legs_kbr_trote2_1r_typical.json (FL); capstan_real_kbr_trote2_1r.json (worlds: latency_ms)</td></tr>
+</table>
+<p class="small">In the air the motors carry almost no load, so this test proves the motion and the logging, not the heat. The heat is tests 3.9, 4.2 and 4.3.</p>
+</div>
+
+<div class="test">
+<h3><span class="num">4.5</span>Speed</h3>
+<table>
+<tr><td class="k">How</td><td>Foot in the air. The program swings the hip as a sine of ±40° and raises its rate until the joint's speed at mid-swing reaches 6 rad/s (1.4 swings a second). The same for the shank.</td></tr>
+<tr><td class="k">Pass</td><td class="pass"><b>6 rad/s</b> reached at hip and knee with the current under the limit. Design free speed 10.8 rad/s; the walking tests took 10 ('typical') and 9.2 ('worn'). <b>What this cannot show is torque at that speed</b>, which is what PR-3 asks: a scale only loads a joint that stands still. The only joint speeds on record are an earlier gait's: knee 5.2, hip 4.1, abduction 1.5 rad/s (99th percentile).</td></tr>
+<tr><td class="k">From</td><td class="from">docs/requirements.md (PR-3 and its basis table); summary.json (no_load_speed_rad_s)</td></tr>
+</table>
+
+</div>
+
+<div class="test">
+<h3><span class="num">4.6</span>The knee spring, when there is one</h3>
+<table>
+<tr><td class="k">How</td><td>Fit the spring. Knee pose (thigh hanging, shank level), knee motor idle, foot resting on the scale.</td></tr>
+<tr><td class="k">Pass</td><td class="pass">The scale shows about <b>2.34 kg</b>, against 0.25 kg without the spring: the drawn spring gives 5.55 N·m at a knee angle of -90° (4.33 N·m standing, 8.82 folded). In this pose the hip motor has to hold the spring's 5.55 N·m all the time, so keep the holds short. Then run 4.3 again.</td></tr>
+<tr><td class="k">From</td><td class="from">summary.json (knee_spring); bench_figures.json (test_pose)</td></tr>
+</table>
+<p class="small">A bought spring will not match the drawn one exactly. Its torque as measured here is what the simulation should then use.</p>
+</div>
+
+<div class="test">
+<h3><span class="num">4.7</span>Abduction</h3>
+<table>
+<tr><td class="k">How</td><td><b>Take both lock screws out.</b> Leg standing. The abduction motor holds the carriage upright. Hook the hanging scale to the foot and pull level and outboard, square to the leg. Lever <b>430 mm</b> (abduction axis to the foot's centre). The leg's own weight pulls the foot inboard with 0.8 N·m, so here torque at the joint = scale x 9.81 x 0.43 - 0.8. Run travel and limits, ratio, friction, slip, torque for each amp, peak, slack and the ten-minute hold as for the hip.</td></tr>
+<tr><td class="k">Pass</td><td class="pass">Travel <b>±30°</b> (2 motor turns). Friction 0.125 N·m or less ('worn' 0.25). At least 1.00 N·m per amp (design 1.048). Peak: at least <b>2.09 kg</b> on the hanging scale (PR-3: 8 N·m); design 3.63 kg (14.5 N·m). Slack at the foot 3.2 mm or less (0.0075 rad; 'worn' 6.5 mm). Ten minutes at 2.86 A (PR-3's 3 N·m continuous): windings under 80 °C.</td></tr>
+<tr><td class="k">From</td><td class="from">docs/requirements.md (PR-3); summary.json; capstan_loads.json (sideways_foot_force_abduction_can_hold_N: 34 N); capstan_real_kbr_trote2_1r.json</td></tr>
+</table>
+<div class="wait">This test waits on the abduction sector's joint to its hub, which is not drawn: as the model stands, nothing carries the abduction motor's torque into the carriage.</div>
+</div>
+
+<table>
+<tr><th>Abduction, leg standing, lever 430 mm</th><th class="n">Torque at the joint, N·m</th><th class="n">Motor current, A</th><th class="n">Hanging scale shows, kg</th><th>Where the figure is from</th></tr>
+<tr><td>Walking, average (RMS)</td><td class="n">1.1</td><td class="n">1.05</td><td class="n">0.45</td><td>walk kbr_trote2_1r at 0.4 m/s, 'typical' world</td></tr>
+<tr><td>Requirement PR-3, continuous</td><td class="n">3</td><td class="n">2.86</td><td class="n">0.9</td><td>docs/requirements.md</td></tr>
+<tr><td>Expected continuous (a guess)</td><td class="n">5.1</td><td class="n">4.87</td><td class="n">1.4</td><td>0.45 N·m at the motor, never measured</td></tr>
+<tr><td>Walking, highest</td><td class="n">4.4</td><td class="n">4.2</td><td class="n">1.23</td><td>the same walk</td></tr>
+<tr><td>Requirement PR-3, peak</td><td class="n">8</td><td class="n">7.64</td><td class="n">2.09</td><td>docs/requirements.md</td></tr>
+<tr><td>Design peak</td><td class="n">14.5</td><td class="n">13.84</td><td class="n">3.63</td><td>1.274 N·m at the motor (Aaed Musa's figure for this rewind)</td></tr>
+</table>
+<div class="test">
+<h3><span class="num">4.8</span>After the session</h3>
+<table>
+<tr><td class="k">How</td><td>Supply off. Look at every paint mark. Look at each rope where it leaves its drum and at the rims' ends. Look at the thigh's hub, the cut joints of the plates and the shank, the sectors' end spokes, and the feet of the stand's brackets. Bring the rope tension back and count the turns.</td></tr>
+<tr><td class="k">Pass</td><td class="pass">No mark moved, no fuzz on a rope, no crack or white line in a print, and the turns each tensioner needed written down. The build guide names the cut joints, the thigh's hub and the end spokes as the places whose strength was not worked out again.</td></tr>
+<tr><td class="k">From</td><td class="from">leg build guide, sections 4.8 and 7</td></tr>
+</table>
+
+</div>
+
+
+</section>
+
+<section class="page">
+<h2>D. Record sheet</h2>
+<table>
+<tr><th>Test</th><th>Figure to reach</th><th>Measured</th><th>Pass?</th></tr>
+<tr><td>0.1 Key clearance</td><td>0.3 mm socket</td><td></td><td></td></tr>
+<tr><td>1.2 Printed leg</td><td>≤ 1,504 g</td><td></td><td></td></tr>
+<tr><td>1.3 Free travel</td><td>abduction ±30°, hip -10° to 95°, knee -143° to -30°</td><td></td><td></td></tr>
+<tr><td>2.2 Drum turns over travel</td><td>hip 6.12, knee 6.3, abduction 2</td><td></td><td></td></tr>
+<tr><td>3.1 KV; resistance; free speed</td><td>90 to 106; three alike; ≥ 1836 rpm</td><td></td><td></td></tr>
+<tr><td>3.3 Real ratio, hip / knee / abduction</td><td>21 / 21 / 12, within 5 %</td><td></td><td></td></tr>
+<tr><td>3.4 Friction, hip / knee / abduction</td><td>≤ 0.225 / 0.225 / 0.125 N·m</td><td></td><td></td></tr>
+<tr><td>3.5 Slip at 14 A, both ways</td><td>mark unmoved</td><td></td><td></td></tr>
+<tr><td>3.6 Torque for each amp, hip / knee / abduction</td><td>≥ 1.74 / 1.74 / 1.00 N·m per amp</td><td></td><td></td></tr>
+<tr><td>3.6 Peak torque, hip / knee / abduction</td><td>≥ 15 / 25 / 8 N·m</td><td></td><td></td></tr>
+<tr><td>3.7 Slack, hip / knee / abduction</td><td>≤ 0.005 / 0.005 / 0.0075 rad</td><td></td><td></td></tr>
+<tr><td>3.8 Motor's all-day current</td><td>≥ 5 A with windings ≤ 80 °C</td><td></td><td></td></tr>
+<tr><td>3.9, 4.2, 4.3 Ten minutes at walking load</td><td>windings ≤ 80 °C, rope ≤ 40 °C, marks unmoved</td><td></td><td></td></tr>
+<tr><td>3.8 to 4.3 Print beside the motor, highest</td><td>no figure; report over 50 °C</td><td></td><td></td></tr>
+<tr><td>3.10 The 5010: fits the carriage; KV; all-day current</td><td>for the record; expected about 1.19 x the 5008's all-day torque</td><td></td><td></td></tr>
+<tr><td>4.2 Knee at 10 N·m for ten minutes</td><td>for the record</td><td></td><td></td></tr>
+<tr><td>4.4 Delay, command to motion</td><td>≤ 10 ms</td><td></td><td></td></tr>
+<tr><td>4.5 Speed, hip / knee</td><td>≥ 6 rad/s</td><td></td><td></td></tr>
+<tr><td>2.4, 4.8 Tensioner turns to restore, each rope</td><td>no figure; report a third re-tension</td><td></td><td></td></tr>
+</table>
+</section>
+<section class="page">
+<h2>E. What the tests need from the bench program</h2>
+<p>The program that talks to the driver boards is the robot-control work in <code>robot/</code>, not part of this guide, and no CAN code is written here. For these tests it has to be able to:</p>
+<ol>
+<li><b>Limit and stop.</b> A current limit for each motor that the operator sets for each test (5 A to begin, up to 14 A), position limits inside each joint's travel, and one key that sets every motor idle.</li>
+<li><b>Hold a position</b> at a joint angle, for each motor alone (tests 3.7, 4.1, 4.7).</li>
+<li><b>Command a current</b> (a torque) on one motor, as a step held for a set time, while the others hold position (tests 3.5, 3.6, 3.8, 3.9, 3.10, 4.2, 4.3).</li>
+<li><b>Sweep slowly</b> between two angles at a set speed, both ways (tests 3.2, 3.4).</li>
+<li><b>Swing as a sine</b> of a set size and rate (test 4.5).</li>
+<li><b>Replay the walk:</b> the front left leg's joint angles from <code>kbr_trote2_1r</code> at 0.4 m/s, for ten minutes (test 4.4).</li>
+<li><b>Log to a file</b>, at 100 lines a second or faster, for each motor: time, commanded angle, measured angle, measured current, the board's temperature, bus voltage.</li>
+<li><b>Take the measured ratio and KV</b> of each joint as settings, not the design's 21 and 90.</li>
+</ol>
+<p>The limits, ratios, test currents and pass figures of this guide are in <code>docs/leg-test/bench_figures.json</code>, for the program to read.</p>
+
+<h2 style="margin-top:16px">F. Where the repository has no figure</h2>
+<ul><li>The temperature the printed parts beside a motor may reach (PLA softens near 55 to 60 °C: a general figure, not the repository's).</li><li>A rule for when a temperature has settled.</li><li>The torque a joint gives at 6 rad/s (PR-3's speed): a scale and a lever only load a joint that stands still.</li><li>How much tension a rope may lose before it is tightened again (the build guide says only: expect to re-tension once or twice).</li><li>The joint speeds of the walk kbr_trote2_1r (the only recorded speeds are the earlier gait's, in PR-3's basis table).</li><li>The knee spring as a bought part: the model's spring is a drawn one, no catalogue spring is chosen.</li></ul>
+<p>Three rules in this guide are therefore ours and marked so where they are used: "settled" as a rise under 1 °C in two minutes, a report of any print over 50 °C, and motor-angle creep under the 'typical' slack during a ten-minute hold.</p>
+
+<h2 style="margin-top:16px">G. What the figures rest on</h2>
+<ul>
+<li><b>The motor's torque.</b> Peak 1.274 N·m at 14 A and 0.092 N·m per amp are Aaed Musa's published figures for this rewind at 90 KV. Continuous 0.45 N·m (5 A) is a guess. Test 3.8 replaces the guess, and test 3.10 measures one 5010 (a longer core in the same housing) beside it.</li>
+<li><b>The drive's efficiency</b> is taken as 0.95. Test 3.6 measures it together with the motor's torque for each amp.</li>
+<li><b>The walk.</b> <code>kbr_trote2_1r</code> walking forward at 0.4 m/s on a flat floor in MuJoCo, with a non-ideal drive and world ("typical"; "worn" is the worst case tried): 90 runs in all, 5 failed (walking backwards, sideways and turning in the worn or random worlds).
+The front left leg carries 0.3 of the weight in that walk. The whole robot stands 42.3 N on each foot.</li>
+<li><b>"Typical" and "worn"</b> are the two drives the walk was judged with: friction, slack, rope stiffness, motor strength, free speed and delay. They are estimates. The bench tests above are what turns them into measurements;
+when a measured figure falls outside "worn", the walk has not been tested with a drive that bad.</li>
+<li><b>The own-weight torques</b> of the poses are from the simulation model, whose masses carry a 10 % margin.</li>
+<li><b>The stand</b> is drawn and checked on the drawing only (section C.6).</li>
+</ul>
+<h3>Files</h3>
+<ul>
+<li><code>cad/stl/capstan_dog_knees_back/summary.json</code></li><li><code>docs/chase-dog/capstan_loads.json</code></li><li><code>docs/chase-dog/capstan_real_kbr_trote2_1r.json</code></li><li><code>docs/chase-dog/capstan_legs_kbr_trote2_1r_typical.json</code></li><li><code>docs/chase-dog/capstan_twin_knees_back.json</code></li><li><code>docs/requirements.md (PR-3)</code></li><li><code>docs/leg-build/rope_plan.py</code></li><li><code>docs/leg-build/leg_build_guide.html</code></li><li><code>cad/stl/capstan_dog_knees_back/test_stand/stand.json</code></li>
+<li><code>cad/capstan_test_stand.py</code> (the stand), <code>docs/leg-test/bench_figures.py</code> (the pass figures), <code>docs/leg-test/stand_views.py</code> (the pictures)</li>
+</ul>
+<p class="small">This guide is generated by <code>docs/leg-test/make_leg_test_guide.py</code> from those files, so its numbers follow them when they change.</p>
+</section>
+</body>
+</html>

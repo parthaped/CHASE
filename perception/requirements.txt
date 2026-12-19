@@ -1,0 +1,19 @@
+# The request-to-action layer's own environment (Python 3.12, Windows), kept outside the repository:
+#     py -3.12 -m venv ~/perception-env
+#     ~/perception-env/Scripts/python -m pip install -r perception/requirements.txt
+# The versions are the ones every figure in docs/perception was measured with (2026-12-12).
+# torch is the CPU build from PyPI. Models are fetched on first use into ~/perception-env/models (about 0.85 GB in all; the environment itself is about 2 GB).
+depthai==3.13.0            # OAK-D Lite
+opencv-python==5.1.0.95
+numpy==2.5.5
+scipy==1.18.1
+pillow==13.0.0
+torch==2.15.0
+torchvision==0.29.2
+ultralytics==8.4.235       # YOLOE-26s (open vocabulary) and YOLO11n (COCO); AGPL-3.0
+mujoco==4.0.1              # the simulated runs
+imageio==2.38.2
+imageio-ffmpeg==0.8.2
+moonshine-voice==0.1.6     # speech to text, compared
+faster-whisper==1.2.1      # speech to text, chosen (Whisper tiny.en)
+sounddevice==0.5.6         # the microphone

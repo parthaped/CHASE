@@ -1,0 +1,728 @@
+{
+ "what": "Pass figures for the bench test of the front left leg. Design figures, simulation results and estimates; nothing measured.",
+ "walk": "kbr_trote2_1r",
+ "sources": {
+  "summary": "cad/stl/capstan_dog_knees_back/summary.json",
+  "loads": "docs/chase-dog/capstan_loads.json",
+  "real": "docs/chase-dog/capstan_real_kbr_trote2_1r.json",
+  "legs": "docs/chase-dog/capstan_legs_kbr_trote2_1r_typical.json",
+  "twin": "docs/chase-dog/capstan_twin_knees_back.json",
+  "req": "docs/requirements.md (PR-3)",
+  "rope": "docs/leg-build/rope_plan.py",
+  "guide": "docs/leg-build/leg_build_guide.html",
+  "stand": "cad/stl/capstan_dog_knees_back/test_stand/stand.json"
+ },
+ "motor": {
+  "name": "TYI 5008 rewound to 90 KV",
+  "kv": 90.0,
+  "torque_constant_Nm_per_A": 0.0919,
+  "peak_Nm": 1.274,
+  "continuous_Nm_a_guess": 0.45,
+  "peak_A": 13.9,
+  "continuous_A_a_guess": 4.9,
+  "supply_V": 24.0,
+  "no_load_rpm_at_supply": 2160,
+  "kv_accepted": [
+   90,
+   106
+  ],
+  "drive_efficiency_assumed": 0.95,
+  "winding_stop_C": 80.0
+ },
+ "requirement_PR3": {
+  "speed_rad_s": 6.0,
+  "continuous_Nm": {
+   "collar": 3.0,
+   "hip": 5.0,
+   "knee": 10.0
+  },
+  "peak_Nm": {
+   "collar": 8.0,
+   "hip": 15.0,
+   "knee": 25.0
+  }
+ },
+ "speed_99th_percentile_of_the_earlier_gait_rad_s": {
+  "collar": 1.5,
+  "hip": 4.1,
+  "knee": 5.2
+ },
+ "rope": {
+  "name": "Mastrant-M 1 mm (Dyneema DM20)",
+  "breaks_N": 981.0,
+  "makers_work_load_N": 294.0,
+  "no_creep_claim": {
+   "share_of_breaking_load": 0.2,
+   "below_C": 40.0
+  },
+  "no_creep_below_N": 196
+ },
+ "leg": {
+  "mass_kg": 2.712,
+  "standing_foot_force_N": 42.3,
+  "foot_force_the_leg_motors_can_hold_N": 235,
+  "sideways_foot_force_abduction_can_hold_N": 34,
+  "thigh_mm": 230.0,
+  "shank_mm": 270.0,
+  "hip_height_standing_mm": 410.0,
+  "stand_deg": [
+   0.0,
+   38.3,
+   -70.1
+  ],
+  "share_of_weight_walking": 0.3,
+  "steps_per_s": 2.63,
+  "swing_s": 0.114,
+  "joint_swing_deg": {
+   "abduction": 1.5,
+   "hip": 17.5,
+   "knee": 5.7
+  },
+  "rms_over_continuous_walking": {
+   "abduction": 0.18,
+   "hip": 0.72,
+   "knee": 0.81
+  }
+ },
+ "knee_spring": {
+  "fitted_in_the_model": true,
+  "torque_Nm": {
+   "straight": 1.86,
+   "standing": 4.33,
+   "crouched": 8.71,
+   "folded": 8.82
+  },
+  "pull_N": {
+   "straight": 66.3,
+   "standing": 154.5,
+   "crouched": 311.1,
+   "folded": 314.9
+  },
+  "rate_N_per_mm": 4.5,
+  "knee_deg": {
+   "straight": -30.0,
+   "standing": -70.1,
+   "crouched": -141.3,
+   "folded": -143.0
+  }
+ },
+ "walking": {
+  "case": "forward 0.4 m/s, 'typical' world",
+  "speed_m_s": 0.405,
+  "share_of_time_a_motor_is_at_its_limit": 0.0204,
+  "winding_heat_W_twelve_motors": 143.5,
+  "heat_over_what_the_motors_can_shed": 0.349,
+  "runs": 90,
+  "failed": 5
+ },
+ "joints": {
+  "collar": {
+   "name": "Abduction",
+   "ratio": 12.0,
+   "torque_per_amp_Nm": 1.048,
+   "peak_Nm": 14.5,
+   "expected_continuous_Nm": 5.1,
+   "no_load_speed_rad_s": 18.8,
+   "no_load_speed_typical_world_rad_s": 17.4,
+   "no_load_speed_worn_world_rad_s": 16.0,
+   "travel_deg": 60.0,
+   "range_deg": [
+    -30.0,
+    30.0
+   ],
+   "motor_turns_over_travel": 2.0,
+   "rim_left_under_rope_at_end_of_travel_deg": 2.7,
+   "ropes": 2,
+   "preload_N": 96,
+   "least_preload_N": 61,
+   "tight_side_N": 157,
+   "rope_pull_at_peak_N": 122.5,
+   "stretch_at_preload_mm": 0.8,
+   "rope_gives_at_peak_deg": 0.111,
+   "test_pose": {
+    "words": "leg standing; a hanging scale pulls level and outboard on the foot",
+    "joint_deg": [
+     0.0,
+     38.3,
+     -70.1
+    ],
+    "lever_mm": 430.0,
+    "own_weight_Nm": 0.8,
+    "knee_spring_Nm": -0.0,
+    "other_motor_holds_the_spring_Nm": 0.0,
+    "scale_with_motor_idle_no_spring": {
+     "N": 1.9,
+     "kg": 0.19
+    },
+    "scale_with_motor_idle_with_spring": {
+     "N": 1.9,
+     "kg": 0.19
+    }
+   },
+   "levels": {
+    "standing_rms": {
+     "torque_Nm": 2.3,
+     "current_A": 2.2,
+     "scale_no_spring": {
+      "N": 7.2,
+      "kg": 0.73
+     },
+     "scale_with_spring": {
+      "N": 7.2,
+      "kg": 0.73
+     }
+    },
+    "walking_rms": {
+     "torque_Nm": 1.1,
+     "current_A": 1.05,
+     "scale_no_spring": {
+      "N": 4.4,
+      "kg": 0.45
+     },
+     "scale_with_spring": {
+      "N": 4.4,
+      "kg": 0.45
+     }
+    },
+    "walking_rms_worn_world": {
+     "torque_Nm": 1.8,
+     "current_A": 1.72,
+     "scale_no_spring": {
+      "N": 6.0,
+      "kg": 0.62
+     },
+     "scale_with_spring": {
+      "N": 6.0,
+      "kg": 0.62
+     }
+    },
+    "PR3_continuous": {
+     "torque_Nm": 3.0,
+     "current_A": 2.86,
+     "scale_no_spring": {
+      "N": 8.8,
+      "kg": 0.9
+     },
+     "scale_with_spring": {
+      "N": 8.8,
+      "kg": 0.9
+     }
+    },
+    "expected_continuous": {
+     "torque_Nm": 5.1,
+     "current_A": 4.87,
+     "scale_no_spring": {
+      "N": 13.7,
+      "kg": 1.4
+     },
+     "scale_with_spring": {
+      "N": 13.7,
+      "kg": 1.4
+     }
+    },
+    "walking_peak": {
+     "torque_Nm": 4.4,
+     "current_A": 4.2,
+     "scale_no_spring": {
+      "N": 12.1,
+      "kg": 1.23
+     },
+     "scale_with_spring": {
+      "N": 12.1,
+      "kg": 1.23
+     }
+    },
+    "PR3_peak": {
+     "torque_Nm": 8.0,
+     "current_A": 7.64,
+     "scale_no_spring": {
+      "N": 20.5,
+      "kg": 2.09
+     },
+     "scale_with_spring": {
+      "N": 20.5,
+      "kg": 2.09
+     }
+    },
+    "design_peak": {
+     "torque_Nm": 14.5,
+     "current_A": 13.84,
+     "scale_no_spring": {
+      "N": 35.6,
+      "kg": 3.63
+     },
+     "scale_with_spring": {
+      "N": 35.6,
+      "kg": 3.63
+     }
+    }
+   },
+   "drive_assumed": {
+    "fresh": {
+     "dry_friction_Nm": 0.0,
+     "viscous_Nm_s_rad": 0.0,
+     "slack_rad": 0.0,
+     "slack_deg": 0.0,
+     "slack_at_lever_mm": 0.0,
+     "zero_error_rad": 0.0,
+     "rope_stiffness_Nm_rad": 5500,
+     "motor_strength": 1.05,
+     "friction_as_current_A": 0.0,
+     "friction_as_force_at_lever_N": 0.0
+    },
+    "typical": {
+     "dry_friction_Nm": 0.125,
+     "viscous_Nm_s_rad": 0.075,
+     "slack_rad": 0.0075,
+     "slack_deg": 0.43,
+     "slack_at_lever_mm": 3.23,
+     "zero_error_rad": 0.01,
+     "rope_stiffness_Nm_rad": 3350,
+     "motor_strength": 0.95,
+     "friction_as_current_A": 0.119,
+     "friction_as_force_at_lever_N": 0.29
+    },
+    "worn": {
+     "dry_friction_Nm": 0.25,
+     "viscous_Nm_s_rad": 0.15,
+     "slack_rad": 0.015,
+     "slack_deg": 0.86,
+     "slack_at_lever_mm": 6.45,
+     "zero_error_rad": 0.02,
+     "rope_stiffness_Nm_rad": 1200,
+     "motor_strength": 0.85,
+     "friction_as_current_A": 0.239,
+     "friction_as_force_at_lever_N": 0.58
+    }
+   }
+  },
+  "hip": {
+   "name": "Hip",
+   "ratio": 21.0,
+   "torque_per_amp_Nm": 1.833,
+   "peak_Nm": 25.4,
+   "expected_continuous_Nm": 9.0,
+   "no_load_speed_rad_s": 10.8,
+   "no_load_speed_typical_world_rad_s": 10.0,
+   "no_load_speed_worn_world_rad_s": 9.2,
+   "travel_deg": 105.0,
+   "range_deg": [
+    -10.0,
+    95.0
+   ],
+   "motor_turns_over_travel": 6.12,
+   "rim_left_under_rope_at_end_of_travel_deg": 6.84,
+   "ropes": 1,
+   "preload_N": 160,
+   "least_preload_N": 122,
+   "tight_side_N": 283,
+   "rope_pull_at_peak_N": 245.0,
+   "stretch_at_preload_mm": 2.5,
+   "rope_gives_at_peak_deg": 0.164,
+   "test_pose": {
+    "words": "thigh level, pointing to the tail, shank hanging straight down, foot on the scale",
+    "joint_deg": [
+     0.0,
+     90.0,
+     -90.0
+    ],
+    "lever_mm": 230.0,
+    "own_weight_Nm": 1.18,
+    "knee_spring_Nm": 5.55,
+    "other_motor_holds_the_spring_Nm": 5.55,
+    "scale_with_motor_idle_no_spring": {
+     "N": 5.1,
+     "kg": 0.52
+    },
+    "scale_with_motor_idle_with_spring": {
+     "N": 29.3,
+     "kg": 2.98
+    }
+   },
+   "levels": {
+    "standing_rms": {
+     "torque_Nm": 2.9,
+     "current_A": 1.58,
+     "scale_no_spring": {
+      "N": 17.7,
+      "kg": 1.81
+     },
+     "scale_with_spring": {
+      "N": 41.9,
+      "kg": 4.27
+     }
+    },
+    "walking_rms": {
+     "torque_Nm": 6.5,
+     "current_A": 3.55,
+     "scale_no_spring": {
+      "N": 33.4,
+      "kg": 3.4
+     },
+     "scale_with_spring": {
+      "N": 57.5,
+      "kg": 5.86
+     }
+    },
+    "walking_rms_worn_world": {
+     "torque_Nm": 6.4,
+     "current_A": 3.49,
+     "scale_no_spring": {
+      "N": 33.0,
+      "kg": 3.36
+     },
+     "scale_with_spring": {
+      "N": 57.1,
+      "kg": 5.82
+     }
+    },
+    "PR3_continuous": {
+     "torque_Nm": 5.0,
+     "current_A": 2.73,
+     "scale_no_spring": {
+      "N": 26.9,
+      "kg": 2.74
+     },
+     "scale_with_spring": {
+      "N": 51.0,
+      "kg": 5.2
+     }
+    },
+    "expected_continuous": {
+     "torque_Nm": 9.0,
+     "current_A": 4.91,
+     "scale_no_spring": {
+      "N": 44.3,
+      "kg": 4.51
+     },
+     "scale_with_spring": {
+      "N": 68.4,
+      "kg": 6.97
+     }
+    },
+    "walking_peak": {
+     "torque_Nm": 15.0,
+     "current_A": 8.18,
+     "scale_no_spring": {
+      "N": 70.3,
+      "kg": 7.17
+     },
+     "scale_with_spring": {
+      "N": 94.5,
+      "kg": 9.63
+     }
+    },
+    "PR3_peak": {
+     "torque_Nm": 15.0,
+     "current_A": 8.18,
+     "scale_no_spring": {
+      "N": 70.3,
+      "kg": 7.17
+     },
+     "scale_with_spring": {
+      "N": 94.5,
+      "kg": 9.63
+     }
+    },
+    "design_peak": {
+     "torque_Nm": 25.4,
+     "current_A": 13.86,
+     "scale_no_spring": {
+      "N": 115.6,
+      "kg": 11.78
+     },
+     "scale_with_spring": {
+      "N": 139.7,
+      "kg": 14.24
+     }
+    }
+   },
+   "drive_assumed": {
+    "fresh": {
+     "dry_friction_Nm": 0.0,
+     "viscous_Nm_s_rad": 0.0,
+     "slack_rad": 0.0,
+     "slack_deg": 0.0,
+     "slack_at_lever_mm": 0.0,
+     "zero_error_rad": 0.0,
+     "rope_stiffness_Nm_rad": 9000,
+     "motor_strength": 1.05,
+     "friction_as_current_A": 0.0,
+     "friction_as_force_at_lever_N": 0.0
+    },
+    "typical": {
+     "dry_friction_Nm": 0.225,
+     "viscous_Nm_s_rad": 0.15,
+     "slack_rad": 0.005,
+     "slack_deg": 0.29,
+     "slack_at_lever_mm": 1.15,
+     "zero_error_rad": 0.01,
+     "rope_stiffness_Nm_rad": 5500,
+     "motor_strength": 0.95,
+     "friction_as_current_A": 0.123,
+     "friction_as_force_at_lever_N": 0.98
+    },
+    "worn": {
+     "dry_friction_Nm": 0.45,
+     "viscous_Nm_s_rad": 0.3,
+     "slack_rad": 0.01,
+     "slack_deg": 0.57,
+     "slack_at_lever_mm": 2.3,
+     "zero_error_rad": 0.02,
+     "rope_stiffness_Nm_rad": 2000,
+     "motor_strength": 0.85,
+     "friction_as_current_A": 0.245,
+     "friction_as_force_at_lever_N": 1.96
+    }
+   }
+  },
+  "knee": {
+   "name": "Knee",
+   "ratio": 21.0,
+   "torque_per_amp_Nm": 1.833,
+   "peak_Nm": 25.4,
+   "expected_continuous_Nm": 9.0,
+   "no_load_speed_rad_s": 10.8,
+   "no_load_speed_typical_world_rad_s": 10.0,
+   "no_load_speed_worn_world_rad_s": 9.2,
+   "travel_deg": 108.0,
+   "range_deg": [
+    -143.0,
+    -30.0
+   ],
+   "motor_turns_over_travel": 6.3,
+   "rim_left_under_rope_at_end_of_travel_deg": 6.84,
+   "ropes": 1,
+   "preload_N": 160,
+   "least_preload_N": 122,
+   "tight_side_N": 283,
+   "rope_pull_at_peak_N": 245.0,
+   "stretch_at_preload_mm": 2.5,
+   "rope_gives_at_peak_deg": 0.164,
+   "test_pose": {
+    "words": "thigh hanging straight down, shank level, foot on the scale",
+    "joint_deg": [
+     0.0,
+     0.0,
+     -90.0
+    ],
+    "lever_mm": 270.0,
+    "own_weight_Nm": 0.65,
+    "knee_spring_Nm": 5.55,
+    "other_motor_holds_the_spring_Nm": 5.55,
+    "scale_with_motor_idle_no_spring": {
+     "N": 2.4,
+     "kg": 0.25
+    },
+    "scale_with_motor_idle_with_spring": {
+     "N": 23.0,
+     "kg": 2.34
+    }
+   },
+   "levels": {
+    "standing_rms": {
+     "torque_Nm": 3.8,
+     "current_A": 2.07,
+     "scale_no_spring": {
+      "N": 16.5,
+      "kg": 1.68
+     },
+     "scale_with_spring": {
+      "N": 37.0,
+      "kg": 3.78
+     }
+    },
+    "walking_rms": {
+     "torque_Nm": 7.8,
+     "current_A": 4.25,
+     "scale_no_spring": {
+      "N": 31.3,
+      "kg": 3.19
+     },
+     "scale_with_spring": {
+      "N": 51.9,
+      "kg": 5.29
+     }
+    },
+    "walking_rms_worn_world": {
+     "torque_Nm": 9.1,
+     "current_A": 4.96,
+     "scale_no_spring": {
+      "N": 36.1,
+      "kg": 3.68
+     },
+     "scale_with_spring": {
+      "N": 56.7,
+      "kg": 5.78
+     }
+    },
+    "PR3_continuous": {
+     "torque_Nm": 10.0,
+     "current_A": 5.45,
+     "scale_no_spring": {
+      "N": 39.4,
+      "kg": 4.02
+     },
+     "scale_with_spring": {
+      "N": 60.0,
+      "kg": 6.12
+     }
+    },
+    "expected_continuous": {
+     "torque_Nm": 9.0,
+     "current_A": 4.91,
+     "scale_no_spring": {
+      "N": 35.7,
+      "kg": 3.64
+     },
+     "scale_with_spring": {
+      "N": 56.3,
+      "kg": 5.74
+     }
+    },
+    "walking_peak": {
+     "torque_Nm": 25.4,
+     "current_A": 13.86,
+     "scale_no_spring": {
+      "N": 96.5,
+      "kg": 9.84
+     },
+     "scale_with_spring": {
+      "N": 117.0,
+      "kg": 11.93
+     }
+    },
+    "PR3_peak": {
+     "torque_Nm": 25.0,
+     "current_A": 13.64,
+     "scale_no_spring": {
+      "N": 95.0,
+      "kg": 9.68
+     },
+     "scale_with_spring": {
+      "N": 115.6,
+      "kg": 11.78
+     }
+    },
+    "design_peak": {
+     "torque_Nm": 25.4,
+     "current_A": 13.86,
+     "scale_no_spring": {
+      "N": 96.5,
+      "kg": 9.84
+     },
+     "scale_with_spring": {
+      "N": 117.0,
+      "kg": 11.93
+     }
+    }
+   },
+   "drive_assumed": {
+    "fresh": {
+     "dry_friction_Nm": 0.0,
+     "viscous_Nm_s_rad": 0.0,
+     "slack_rad": 0.0,
+     "slack_deg": 0.0,
+     "slack_at_lever_mm": 0.0,
+     "zero_error_rad": 0.0,
+     "rope_stiffness_Nm_rad": 9000,
+     "motor_strength": 1.05,
+     "friction_as_current_A": 0.0,
+     "friction_as_force_at_lever_N": 0.0
+    },
+    "typical": {
+     "dry_friction_Nm": 0.225,
+     "viscous_Nm_s_rad": 0.15,
+     "slack_rad": 0.005,
+     "slack_deg": 0.29,
+     "slack_at_lever_mm": 1.35,
+     "zero_error_rad": 0.01,
+     "rope_stiffness_Nm_rad": 5500,
+     "motor_strength": 0.95,
+     "friction_as_current_A": 0.123,
+     "friction_as_force_at_lever_N": 0.83
+    },
+    "worn": {
+     "dry_friction_Nm": 0.45,
+     "viscous_Nm_s_rad": 0.3,
+     "slack_rad": 0.01,
+     "slack_deg": 0.57,
+     "slack_at_lever_mm": 2.7,
+     "zero_error_rad": 0.02,
+     "rope_stiffness_Nm_rad": 2000,
+     "motor_strength": 0.85,
+     "friction_as_current_A": 0.245,
+     "friction_as_force_at_lever_N": 1.67
+    }
+   }
+  }
+ },
+ "whole_leg_standing": {
+  "joint_deg": [
+   0.0,
+   38.3,
+   -70.1
+  ],
+  "thigh_level_mm": 142.4,
+  "shank_level_mm": 142.4,
+  "foot_ahead_of_the_hip_mm": -0.0,
+  "weight_helps_hip_motor_Nm": 0.74,
+  "weight_helps_knee_motor_Nm": 0.32,
+  "spring_helps_each_motor_Nm": 4.32,
+  "at_the_standing_foot_force": {
+   "no_spring": {
+    "foot_force_N": 42.3,
+    "scale_kg": 4.31,
+    "knee_motor_Nm": 5.7,
+    "hip_motor_Nm": 5.28
+   },
+   "with_spring": {
+    "foot_force_N": 42.3,
+    "scale_kg": 4.31,
+    "knee_motor_Nm": 1.38,
+    "hip_motor_Nm": 0.96
+   }
+  },
+  "twin_standing_holding_torque_Nm": [
+   0.1,
+   1.01,
+   1.42
+  ],
+  "walking_load_hold": {
+   "knee_motor_Nm": 7.8,
+   "knee_current_A": 4.26,
+   "minutes": 10,
+   "no_spring": {
+    "foot_force_N": 57.0,
+    "scale_kg": 5.81,
+    "hip_motor_Nm": 7.4
+   },
+   "with_spring": {
+    "foot_force_N": 87.4,
+    "scale_kg": 8.91,
+    "hip_motor_Nm": 7.4
+   }
+  }
+ },
+ "shank_range_deg": [
+  -98.0,
+  10.0
+ ],
+ "latency_ms": {
+  "typical": 10.0,
+  "worn": 15.0
+ },
+ "free_leg_peak_acceleration_rad_s2": {
+  "collar": 199,
+  "hip": 499,
+  "knee": 648
+ },
+ "no_figure_in_the_repository": [
+  "the temperature the printed parts beside a motor may reach (PLA softens near 55 to 60 \u00b0C: a general figure, not the repository's)",
+  "a rule for when a temperature has settled",
+  "the torque a joint gives at 6 rad/s (PR-3's speed): a scale and a lever only load a joint that stands still",
+  "how much tension a rope may lose before it is tightened again (the build guide says only: expect to re-tension once or twice)",
+  "the joint speeds of the walk kbr_trote2_1r (the only recorded speeds are the earlier gait's, in PR-3's basis table)",
+  "the knee spring as a bought part: the model's spring is a drawn one, no catalogue spring is chosen"
+ ]
+}

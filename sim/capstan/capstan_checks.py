@@ -134,17 +134,24 @@ def reach_and_view():
         reach[name] = dict(pan_axis_height_m=round(float(pan[2]), 3))
         # the gripper level, at the middle of an upright 90 mm bottle: standing on the floor, and on a 0.6 m table
         for z, what in ((0.045, "floor"), (0.645, "table_0.6_m")):
-            ok = []
-            for rad in np.arange(0.16, 0.50, 0.02):
-                tgt = np.array([pan[0], pan[1] - rad, z])
-                best = None
-                for q0 in ([-1.57, -0.5, 0.9, -0.4, -1.57], [1.57, 0.6, 0.6, 0.4, -1.57], [1.57, 0.9, -0.3, 0.9, -1.57]):
-                    _, ep, er = ct.arm_ik(r, tgt, q0=np.array(q0), up=1.0)
-                    if best is None or ep + 0.05 * er < best[0] + 0.05 * best[1]:
-                        best = (ep, er)
-                if best[0] < 0.002 and best[1] < 0.02:
-                    ok.append(round(float(rad), 2))
-            reach[name][what] = dict(reaches=bool(ok), sideways_from_pan_axis_m=[ok[0], ok[-1]] if ok else None)
+            span = {}
+            for way, step, starts in (("sideways", (0.0, -1.0), ([-1.57, -0.5, 0.9, -0.4, -1.57], [1.57, 0.6, 0.6, 0.4, -1.57], [1.57, 0.9, -0.3, 0.9, -1.57])),
+                                      ("ahead", (1.0, 0.0), ([0.0, -0.5, 0.9, -0.4, -1.57], [0.0, 0.6, 0.6, 0.4, -1.57], [0.0, 0.9, -0.3, 0.9, -1.57]))):
+                ok = []
+                for rad in np.arange(0.16, 0.50, 0.02):
+                    tgt = np.array([pan[0] + step[0] * rad, pan[1] + step[1] * rad, z])
+                    best = None
+                    for q0 in starts:
+                        _, ep, er = ct.arm_ik(r, tgt, q0=np.array(q0), up=1.0)
+                        if best is None or ep + 0.05 * er < best[0] + 0.05 * best[1]:
+                            best = (ep, er)
+                    if best[0] < 0.002 and best[1] < 0.02:
+                        ok.append(round(float(rad), 2))
+                span[way] = [ok[0], ok[-1]] if ok else None
+            nose = lay["nose_front_mm"] / 1000 - float(pan[0] - d.xpos[m.body("base_link").id][0])       # the nose ahead of the arm's pan axis
+            reach[name][what] = dict(reaches=bool(span["sideways"] or span["ahead"]), sideways_from_pan_axis_m=span["sideways"], ahead_from_pan_axis_m=span["ahead"],
+                                     ahead_of_the_nose_m=round(span["ahead"][1] - nose, 3) if span["ahead"] else None,
+                                     note="inverse kinematics only: the arm is not checked against the body or the floor here (docs/chase-dog/arm_front_mount has that)")
         print(name, reach[name])
     pose(KM.STAND, lay["hip_height_standing_mm"] / 1000)
     cid = m.camera("oakd_rgb").id

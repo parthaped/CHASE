@@ -484,9 +484,9 @@ def s_design(D):
                 "IF ASKED. Strength: all three joints now meet the peak torque we required. The knee did not at first, 19 against 25, so we enlarged the hip and knee drums; that made the body 12 centimetres longer and about a kilogram heavier. "
                 f"The trained walk at {walk.get('speed_m_s', 0.39):.1f} metres a second works the knee at about {_pc(walk):.0f} percent of the continuous torque we estimate, and {_pc(WALK.get('forward_0.6', {})):.0f} percent at {WALK.get('forward_0.6', {}).get('speed_m_s', 0.61):.1f}, and {_pc(WORN.get('forward_0.4', {})):.0f} on a worn drive: the margin at the knee is small and rests on an estimate, which is why the bench measurement comes first (backup slide 17). "
                 f"The walk was tested in {W_RUNS} runs over ten drive and floor conditions, with shoves: {'no falls' if not W_FELL else str(W_FELL) + ' falls'}, {W_MISS} {'run' if W_MISS == 1 else 'runs'} outside the limits we set. "
-                "Rope: 54 of our 55 hand load checks meet the margin we set; the hip and knee rope has three and a half times its load where we set five, inside its maker's rating, and a sample is pulled to breaking before legs are built. "
+                f"Rope: {LOADS.get('passing', 55)} of our {len(LOADS.get('checks', [])) or 56} hand load checks meet the margin we set; the hip and knee rope has three and a half times its load where we set five, inside its maker's rating, and a sample is pulled to breaking before legs are built. "
                 f"Fit: nothing clashes in the run, but with the knees back {R.get('leg_poses_touching', 52)} of {R.get('leg_poses_checked', 1008):,} extreme leg poses touch, a front thigh against the body at the far end of the hip's travel. The walk never goes there; the hip limit or the skin still has to change. "
-                "Still open from the first model: the arm reaches a table but not the floor, and the camera sees a standing face only from about two metres.")
+                "The arm stands at the front of the back, above the camera, and the dog walks up to a table nose-first. Still open: the arm reaches a table but not the floor unless the body bows nose-down, which is not simulated yet, and the camera sees a standing face only from about two metres.")
     text(s, 48, 80, 864, 22, [[("Preliminary design, checked in simulation ", {"bold": True}), ("before any part is ordered", {"color": GREY})]], 16)
     w = 300
     cw, ch = CALLOUTS["xray"]["size"]
@@ -494,7 +494,7 @@ def s_design(D):
     px, py = 78, 108
     picture(s, "robot_xray.png", px, py, w=w, name="xray")
     P = CALLOUTS["xray"]["points"]
-    tags = [("gripper", "SO-101 arm", (48, -40)), ("estop", "E-stop", (-40, -44)), ("mic", "Mic array and speaker", (34, -52)),
+    tags = [("gripper", "SO-101 arm", (48, -40)), ("estop", "E-stop", (-40, -44)), ("mic", "Mic array and speaker", (113, -12)),
             ("oakd", "OAK-D Lite camera", (36, 10)), ("jetson", "Jetson Orin Nano", (128, 60)), ("battery", "Battery (Phase 2)", (-70, 70)),
             ("spring", "Knee spring", (50, 20))]
     for i, (k, lab, (ox, oy)) in enumerate(tags):
@@ -655,7 +655,7 @@ def s_backup_risks(D):
             ("PLA instead of aluminium", f"Hand formulas on every load-carrying part: {LOADS.get('passing', 54)} of {len(LOADS.get('checks', [])) or 55} checks have twice the strength a peak load needs, or 1.5 times a load held all the time. The motor drums gained a steel pin after the first pass. To be confirmed on the first printed leg."),
             ("Wrong identity leaks someone’s memories", "Face and voice fused with thresholds; unknown people are guests; every memory is scoped to an audience."),
             ("The money does not cover the build", f"Phase 1 is USD {P1:,.0f} at December prices against 1,000 in hand. One joint is bought and tested first. Options: arm moved to Phase 2, a larger seed-money request in February. Without Phase 2 the Expo robot walks on eight joints, tethered."),
-            ("The arm cannot reach the floor", "Found in simulation: a level gripper works 0.20 to 0.42 m out at table height, and does not reach the floor standing or crouched. Options under study: a grasp from above while crouched, or mounting the arm further forward.")]
+            ("The arm cannot reach the floor", "Found in simulation. The arm now stands at the front of the back: a level gripper works 0.24 to 0.40 m out at table height, up to 0.27 m past the nose, and does not reach the floor standing or crouched. With the body bowed 26° nose-down it reaches the floor 0.25 m ahead of the nose; that pick has not been simulated yet.")]
     for i, (r, m) in enumerate(rows):
         y = 90 + i * 55
         box(s, 48, y, 864, 49)

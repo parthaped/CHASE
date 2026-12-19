@@ -164,15 +164,15 @@ GAIT_HZ = 1.8
 GAIT_SWING = (0.05, 0.45)
 
 
-def gait_p(env) -> torch.Tensor:
-    """Phase of the stride cycle for every robot, 0 to 1."""
+def gait_p(env, hz: float = GAIT_HZ) -> torch.Tensor:
+    """Phase of the stride cycle for every robot, 0 to 1. A task with its own rhythm (the run) gives its own hz."""
     offset = torch.remainder(torch.arange(env.num_envs, device=env.device) * 0.6180339887, 1.0)
-    return torch.remainder(env.episode_length_buf.float() * env.step_dt * GAIT_HZ + offset, 1.0)
+    return torch.remainder(env.episode_length_buf.float() * env.step_dt * hz + offset, 1.0)
 
 
-def gait_clock(env) -> torch.Tensor:
+def gait_clock(env, hz: float = GAIT_HZ) -> torch.Tensor:
     """Observation: sin and cos of the stride cycle's phase. On the robot this is a timer, not a sensor."""
-    a = 2.0 * math.pi * gait_p(env)
+    a = 2.0 * math.pi * gait_p(env, hz)
     return torch.stack([torch.sin(a), torch.cos(a)], dim=-1)
 
 
@@ -183,7 +183,7 @@ def _legs_of(names) -> list:
     return [n[:2] for n in names]
 
 
-def _gait_swing(env, sensor_cfg: SceneEntityCfg) -> torch.Tensor:
+def _gait_swing(env, sensor_cfg: SceneEntityCfg, hz: float = GAIT_HZ, swing=GAIT_SWING) -> torch.Tensor:
     """Which feet the clock asks to be in the air now. Shape (envs, feet), in the contact sensor's order."""
     sensor = env.scene.sensors[sensor_cfg.name]
     first = _FIRST_PAIR.get(sensor_cfg.name)
@@ -194,16 +194,16 @@ def _gait_swing(env, sensor_cfg: SceneEntityCfg) -> torch.Tensor:
         if sorted(legs) != ["BL", "BR", "FL", "FR"]:
             raise RuntimeError(f"gait clock: the feet are {names}, not one shank per leg")
         first = _FIRST_PAIR[sensor_cfg.name] = torch.tensor([leg in ("FR", "BL") for leg in legs], device=env.device)
-    p = gait_p(env)[:, None]
+    p = gait_p(env, hz)[:, None]
     p = torch.where(first[None, :], p, torch.remainder(p + 0.5, 1.0))
-    return (p >= GAIT_SWING[0]) & (p < GAIT_SWING[1])
+    return (p >= swing[0]) & (p < swing[1])
 
 
-def gait_follow(env, command_name: str, sensor_cfg: SceneEntityCfg) -> torch.Tensor:
+def gait_follow(env, command_name: str, sensor_cfg: SceneEntityCfg, hz: float = GAIT_HZ, swing=GAIT_SWING) -> torch.Tensor:
     """The share of the feet doing what the clock asks: in the air inside their swing window, on the ground outside
     it. With no speed asked for, every foot is asked to stay down."""
     up = _air_time(env, sensor_cfg) > 0.0
-    want = _gait_swing(env, sensor_cfg) & _moving(env, command_name)[:, None]
+    want = _gait_swing(env, sensor_cfg, hz, swing) & _moving(env, command_name)[:, None]
     return (up == want).float().mean(dim=1)
 
 

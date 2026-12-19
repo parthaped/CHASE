@@ -1,0 +1,1048 @@
+{
+ "grooves": {
+  "hip": {
+   "turns_held": 4.9,
+   "motor_turns_over_travel": 6.13,
+   "groove_pitch_mm": 1.9,
+   "rim_thread_lead_mm": 39.9,
+   "one_ropes_band_mm": 22.38,
+   "rim_width_mm": 26.0,
+   "rim_beside_the_grooves_mm": 0.6,
+   "rim_grooves_set_aside_mm": 1.21,
+   "fleet_angle_deg": 1.48,
+   "print_between_two_ropes_mm": null,
+   "groove_mm": {
+    "width": 1.43,
+    "depth": 1.0,
+    "print_between_turns": 0.47
+   },
+   "at": [
+    {
+     "joint_deg": -28.1,
+     "rope_cuts_sector_mm3": 0.002,
+     "rope_cuts_drum_mm3": 0.0,
+     "free_lengths_cut_sector_mm3": 0.148,
+     "rope_centre_above_rim_groove_mm": 0.636,
+     "rope_centre_above_drum_groove_mm": 0.637,
+     "rope_on_rim_mm": 202.0
+    },
+    {
+     "joint_deg": 24.4,
+     "rope_cuts_sector_mm3": 0.002,
+     "rope_cuts_drum_mm3": 0.0,
+     "free_lengths_cut_sector_mm3": 0.37,
+     "rope_centre_above_rim_groove_mm": 0.635,
+     "rope_centre_above_drum_groove_mm": 0.637,
+     "rope_on_rim_mm": 201.7
+    },
+    {
+     "joint_deg": 76.9,
+     "rope_cuts_sector_mm3": 0.002,
+     "rope_cuts_drum_mm3": 0.0,
+     "free_lengths_cut_sector_mm3": 0.211,
+     "rope_centre_above_rim_groove_mm": 0.634,
+     "rope_centre_above_drum_groove_mm": 0.637,
+     "rope_on_rim_mm": 201.0
+    }
+   ],
+   "drum_groove_from_to_mm": [
+    28.36,
+    52.64
+   ],
+   "drum_band_mm": [
+    27.0,
+    54.0
+   ],
+   "sector_inside_its_envelope": true,
+   "drum_outside_its_envelope_mm3": 89.6,
+   "of_which_lips_mm3": 89.6
+  },
+  "knee": {
+   "turns_held": 4.9,
+   "motor_turns_over_travel": 6.3,
+   "groove_pitch_mm": 1.9,
+   "rim_thread_lead_mm": 39.9,
+   "one_ropes_band_mm": 22.71,
+   "rim_width_mm": 26.0,
+   "rim_beside_the_grooves_mm": 0.6,
+   "rim_grooves_set_aside_mm": 1.05,
+   "fleet_angle_deg": 1.73,
+   "print_between_two_ropes_mm": null,
+   "groove_mm": {
+    "width": 1.43,
+    "depth": 1.0,
+    "print_between_turns": 0.47
+   },
+   "at": [
+    {
+     "joint_deg": -76.9,
+     "rope_cuts_sector_mm3": 0.003,
+     "rope_cuts_drum_mm3": 0.0,
+     "free_lengths_cut_sector_mm3": 0.342,
+     "rope_centre_above_rim_groove_mm": 0.636,
+     "rope_centre_above_drum_groove_mm": 0.636,
+     "rope_on_rim_mm": 206.2
+    },
+    {
+     "joint_deg": -22.9,
+     "rope_cuts_sector_mm3": 0.003,
+     "rope_cuts_drum_mm3": 0.0,
+     "free_lengths_cut_sector_mm3": 0.618,
+     "rope_centre_above_rim_groove_mm": 0.635,
+     "rope_centre_above_drum_groove_mm": 0.638,
+     "rope_on_rim_mm": 206.9
+    },
+    {
+     "joint_deg": 31.1,
+     "rope_cuts_sector_mm3": 0.001,
+     "rope_cuts_drum_mm3": 0.0,
+     "free_lengths_cut_sector_mm3": 0.261,
+     "rope_centre_above_rim_groove_mm": 0.636,
+     "rope_centre_above_drum_groove_mm": 0.636,
+     "rope_on_rim_mm": 207.4
+    }
+   ],
+   "drum_groove_from_to_mm": [
+    56.2,
+    80.8
+   ],
+   "drum_band_mm": [
+    55.0,
+    82.0
+   ],
+   "sector_inside_its_envelope": true,
+   "drum_outside_its_envelope_mm3": 116.6,
+   "of_which_lips_mm3": 117.4
+  },
+  "collar": {
+   "turns_held": 3.87,
+   "motor_turns_over_travel": 2.0,
+   "groove_pitch_mm": 1.9,
+   "rim_thread_lead_mm": 22.799999999999997,
+   "one_ropes_band_mm": 12.58,
+   "rim_width_mm": 28.0,
+   "rim_beside_the_grooves_mm": 0.57,
+   "rim_grooves_set_aside_mm": 0.28,
+   "fleet_angle_deg": 2.77,
+   "print_between_two_ropes_mm": 0.57,
+   "groove_mm": {
+    "width": 1.43,
+    "depth": 1.0,
+    "print_between_turns": 0.47
+   },
+   "at": [
+    {
+     "joint_deg": -80.0,
+     "rope_cuts_sector_mm3": 0.002,
+     "rope_cuts_drum_mm3": 0.002,
+     "free_lengths_cut_sector_mm3": 0.807,
+     "rope_centre_above_rim_groove_mm": 0.638,
+     "rope_centre_above_drum_groove_mm": 0.635,
+     "rope_on_rim_mm": 123.8
+    },
+    {
+     "joint_deg": -50.0,
+     "rope_cuts_sector_mm3": 0.001,
+     "rope_cuts_drum_mm3": 0.001,
+     "free_lengths_cut_sector_mm3": 1.645,
+     "rope_centre_above_rim_groove_mm": 0.64,
+     "rope_centre_above_drum_groove_mm": 0.636,
+     "rope_on_rim_mm": 116.4
+    },
+    {
+     "joint_deg": -20.0,
+     "rope_cuts_sector_mm3": 0.001,
+     "rope_cuts_drum_mm3": 0.001,
+     "free_lengths_cut_sector_mm3": 0.77,
+     "rope_centre_above_rim_groove_mm": 0.638,
+     "rope_centre_above_drum_groove_mm": 0.635,
+     "rope_on_rim_mm": 124.6
+    }
+   ],
+   "drum_groove_from_to_mm": [
+    79.6,
+    107.8
+   ],
+   "drum_band_mm": [
+    79.2,
+    108.2
+   ],
+   "sector_inside_its_envelope": true,
+   "drum_outside_its_envelope_mm3": 72.3,
+   "of_which_lips_mm3": 74.3
+  }
+ },
+ "tensioners": {
+  "hip": {
+   "slider_travel_mm": 8.0,
+   "take_up_a_rope_mm": 16.0,
+   "ends": [
+    {
+     "end": "a0",
+     "rope": 1,
+     "leaves_rim_mm_from_its_side_face": 1.31,
+     "opens_to": "-",
+     "at": [
+      {
+       "slide": 0.0,
+       "rope_cuts_sector_mm3": 0.0,
+       "rope_cuts_slider_mm3": 0.0,
+       "rope_cuts_screws_mm3": 0.273,
+       "slider_cuts_sector_mm3": 0.0,
+       "screws_cut_sector_mm3": 0.0,
+       "screws_cut_slider_mm3": 0.0,
+       "slider_outside_envelope_mm3": 6.32,
+       "screws_outside_envelope_mm3": 38.1,
+       "rope_turns_sideways_deg": 11.1,
+       "free_piece_mm": 15.7
+      },
+      {
+       "slide": 0.5,
+       "rope_cuts_sector_mm3": 0.0,
+       "rope_cuts_slider_mm3": 0.0,
+       "rope_cuts_screws_mm3": 0.191,
+       "slider_cuts_sector_mm3": 0.0,
+       "screws_cut_sector_mm3": 0.0,
+       "screws_cut_slider_mm3": 0.0,
+       "slider_outside_envelope_mm3": 0.0,
+       "screws_outside_envelope_mm3": 38.4,
+       "rope_turns_sideways_deg": 9.0,
+       "free_piece_mm": 19.4
+      },
+      {
+       "slide": 1.0,
+       "rope_cuts_sector_mm3": 0.0,
+       "rope_cuts_slider_mm3": 0.0,
+       "rope_cuts_screws_mm3": 0.141,
+       "slider_cuts_sector_mm3": 0.0,
+       "screws_cut_sector_mm3": 0.0,
+       "screws_cut_slider_mm3": 0.0,
+       "slider_outside_envelope_mm3": 0.0,
+       "screws_outside_envelope_mm3": 66.0,
+       "rope_turns_sideways_deg": 7.5,
+       "free_piece_mm": 23.1
+      }
+     ]
+    },
+    {
+     "end": "a1",
+     "rope": 1,
+     "leaves_rim_mm_from_its_side_face": 1.31,
+     "opens_to": "+",
+     "at": [
+      {
+       "slide": 0.0,
+       "rope_cuts_sector_mm3": 0.0,
+       "rope_cuts_slider_mm3": 0.0,
+       "rope_cuts_screws_mm3": 0.267,
+       "slider_cuts_sector_mm3": 0.0,
+       "screws_cut_sector_mm3": 0.0,
+       "screws_cut_slider_mm3": -0.0,
+       "slider_outside_envelope_mm3": 6.32,
+       "screws_outside_envelope_mm3": 63.4,
+       "rope_turns_sideways_deg": 11.1,
+       "free_piece_mm": 15.7
+      },
+      {
+       "slide": 0.5,
+       "rope_cuts_sector_mm3": 0.0,
+       "rope_cuts_slider_mm3": 0.0,
+       "rope_cuts_screws_mm3": 0.191,
+       "slider_cuts_sector_mm3": 0.0,
+       "screws_cut_sector_mm3": 0.0,
+       "screws_cut_slider_mm3": 0.0,
+       "slider_outside_envelope_mm3": 0.0,
+       "screws_outside_envelope_mm3": 38.4,
+       "rope_turns_sideways_deg": 9.0,
+       "free_piece_mm": 19.4
+      },
+      {
+       "slide": 1.0,
+       "rope_cuts_sector_mm3": 0.0,
+       "rope_cuts_slider_mm3": 0.0,
+       "rope_cuts_screws_mm3": 0.144,
+       "slider_cuts_sector_mm3": 0.0,
+       "screws_cut_sector_mm3": 0.0,
+       "screws_cut_slider_mm3": 0.0,
+       "slider_outside_envelope_mm3": 0.0,
+       "screws_outside_envelope_mm3": 66.0,
+       "rope_turns_sideways_deg": 7.5,
+       "free_piece_mm": 23.1
+      }
+     ]
+    }
+   ]
+  },
+  "knee": {
+   "slider_travel_mm": 8.0,
+   "take_up_a_rope_mm": 16.0,
+   "ends": [
+    {
+     "end": "a0",
+     "rope": 1,
+     "leaves_rim_mm_from_its_side_face": 1.31,
+     "opens_to": "-",
+     "at": [
+      {
+       "slide": 0.0,
+       "rope_cuts_sector_mm3": 0.0,
+       "rope_cuts_slider_mm3": 0.0,
+       "rope_cuts_screws_mm3": 0.267,
+       "slider_cuts_sector_mm3": 0.0,
+       "screws_cut_sector_mm3": 0.0,
+       "screws_cut_slider_mm3": 0.0,
+       "slider_outside_envelope_mm3": 6.32,
+       "screws_outside_envelope_mm3": 38.1,
+       "rope_turns_sideways_deg": 11.1,
+       "free_piece_mm": 15.7
+      },
+      {
+       "slide": 0.5,
+       "rope_cuts_sector_mm3": 0.0,
+       "rope_cuts_slider_mm3": 0.0,
+       "rope_cuts_screws_mm3": 0.191,
+       "slider_cuts_sector_mm3": 0.0,
+       "screws_cut_sector_mm3": 0.0,
+       "screws_cut_slider_mm3": 0.0,
+       "slider_outside_envelope_mm3": 0.0,
+       "screws_outside_envelope_mm3": 38.4,
+       "rope_turns_sideways_deg": 9.0,
+       "free_piece_mm": 19.4
+      },
+      {
+       "slide": 1.0,
+       "rope_cuts_sector_mm3": 0.0,
+       "rope_cuts_slider_mm3": 0.0,
+       "rope_cuts_screws_mm3": 0.144,
+       "slider_cuts_sector_mm3": 0.0,
+       "screws_cut_sector_mm3": 0.0,
+       "screws_cut_slider_mm3": 0.0,
+       "slider_outside_envelope_mm3": 0.0,
+       "screws_outside_envelope_mm3": 66.0,
+       "rope_turns_sideways_deg": 7.5,
+       "free_piece_mm": 23.1
+      }
+     ]
+    },
+    {
+     "end": "a1",
+     "rope": 1,
+     "leaves_rim_mm_from_its_side_face": 1.31,
+     "opens_to": "+",
+     "at": [
+      {
+       "slide": 0.0,
+       "rope_cuts_sector_mm3": 0.0,
+       "rope_cuts_slider_mm3": 0.0,
+       "rope_cuts_screws_mm3": 0.271,
+       "slider_cuts_sector_mm3": 0.0,
+       "screws_cut_sector_mm3": 0.0,
+       "screws_cut_slider_mm3": 0.0,
+       "slider_outside_envelope_mm3": 6.32,
+       "screws_outside_envelope_mm3": 38.1,
+       "rope_turns_sideways_deg": 11.1,
+       "free_piece_mm": 15.7
+      },
+      {
+       "slide": 0.5,
+       "rope_cuts_sector_mm3": 0.0,
+       "rope_cuts_slider_mm3": 0.0,
+       "rope_cuts_screws_mm3": 0.189,
+       "slider_cuts_sector_mm3": 0.0,
+       "screws_cut_sector_mm3": 0.0,
+       "screws_cut_slider_mm3": 0.0,
+       "slider_outside_envelope_mm3": 0.0,
+       "screws_outside_envelope_mm3": 38.4,
+       "rope_turns_sideways_deg": 9.0,
+       "free_piece_mm": 19.4
+      },
+      {
+       "slide": 1.0,
+       "rope_cuts_sector_mm3": 0.0,
+       "rope_cuts_slider_mm3": 0.0,
+       "rope_cuts_screws_mm3": 0.141,
+       "slider_cuts_sector_mm3": 0.0,
+       "screws_cut_sector_mm3": 0.0,
+       "screws_cut_slider_mm3": 0.0,
+       "slider_outside_envelope_mm3": 0.0,
+       "screws_outside_envelope_mm3": 66.0,
+       "rope_turns_sideways_deg": 7.5,
+       "free_piece_mm": 23.1
+      }
+     ]
+    }
+   ]
+  },
+  "collar": {
+   "slider_travel_mm": 5.0,
+   "take_up_a_rope_mm": 10.0,
+   "ends": [
+    {
+     "end": "a0",
+     "rope": 1,
+     "leaves_rim_mm_from_its_side_face": 1.28,
+     "opens_to": "-",
+     "at": [
+      {
+       "slide": 0.0,
+       "rope_cuts_sector_mm3": 0.0,
+       "rope_cuts_slider_mm3": 0.0,
+       "rope_cuts_screws_mm3": 0.278,
+       "slider_cuts_sector_mm3": 0.0,
+       "screws_cut_sector_mm3": 0.0,
+       "screws_cut_slider_mm3": 0.0,
+       "slider_outside_envelope_mm3": 2.7,
+       "screws_outside_envelope_mm3": 9.2,
+       "rope_turns_sideways_deg": 11.4,
+       "free_piece_mm": 15.5
+      },
+      {
+       "slide": 0.5,
+       "rope_cuts_sector_mm3": 0.0,
+       "rope_cuts_slider_mm3": 0.0,
+       "rope_cuts_screws_mm3": 0.221,
+       "slider_cuts_sector_mm3": 0.0,
+       "screws_cut_sector_mm3": 0.0,
+       "screws_cut_slider_mm3": -0.0,
+       "slider_outside_envelope_mm3": 0.0,
+       "screws_outside_envelope_mm3": 23.3,
+       "rope_turns_sideways_deg": 9.9,
+       "free_piece_mm": 17.8
+      },
+      {
+       "slide": 1.0,
+       "rope_cuts_sector_mm3": 0.0,
+       "rope_cuts_slider_mm3": 0.0,
+       "rope_cuts_screws_mm3": 0.181,
+       "slider_cuts_sector_mm3": 0.0,
+       "screws_cut_sector_mm3": 0.0,
+       "screws_cut_slider_mm3": -0.0,
+       "slider_outside_envelope_mm3": 0.0,
+       "screws_outside_envelope_mm3": 38.3,
+       "rope_turns_sideways_deg": 8.7,
+       "free_piece_mm": 20.2
+      }
+     ]
+    },
+    {
+     "end": "a0",
+     "rope": 2,
+     "leaves_rim_mm_from_its_side_face": 13.0,
+     "opens_to": "+",
+     "at": [
+      {
+       "slide": 0.0,
+       "rope_cuts_sector_mm3": 0.0,
+       "rope_cuts_slider_mm3": 0.0,
+       "rope_cuts_screws_mm3": 0.0,
+       "slider_cuts_sector_mm3": 0.0,
+       "screws_cut_sector_mm3": 0.0,
+       "screws_cut_slider_mm3": 0.0,
+       "slider_outside_envelope_mm3": 2.7,
+       "screws_outside_envelope_mm3": 9.2,
+       "rope_turns_sideways_deg": 29.6,
+       "free_piece_mm": 17.5
+      },
+      {
+       "slide": 0.5,
+       "rope_cuts_sector_mm3": 0.0,
+       "rope_cuts_slider_mm3": 0.0,
+       "rope_cuts_screws_mm3": 0.0,
+       "slider_cuts_sector_mm3": 0.0,
+       "screws_cut_sector_mm3": 0.0,
+       "screws_cut_slider_mm3": -0.0,
+       "slider_outside_envelope_mm3": 0.0,
+       "screws_outside_envelope_mm3": 23.3,
+       "rope_turns_sideways_deg": 26.2,
+       "free_piece_mm": 19.6
+      },
+      {
+       "slide": 1.0,
+       "rope_cuts_sector_mm3": 0.0,
+       "rope_cuts_slider_mm3": 0.0,
+       "rope_cuts_screws_mm3": 0.0,
+       "slider_cuts_sector_mm3": 0.0,
+       "screws_cut_sector_mm3": 0.0,
+       "screws_cut_slider_mm3": 0.0,
+       "slider_outside_envelope_mm3": 0.0,
+       "screws_outside_envelope_mm3": 38.3,
+       "rope_turns_sideways_deg": 23.4,
+       "free_piece_mm": 21.7
+      }
+     ]
+    },
+    {
+     "end": "a1",
+     "rope": 1,
+     "leaves_rim_mm_from_its_side_face": 13.0,
+     "opens_to": "-",
+     "at": [
+      {
+       "slide": 0.0,
+       "rope_cuts_sector_mm3": 0.0,
+       "rope_cuts_slider_mm3": 0.0,
+       "rope_cuts_screws_mm3": 0.0,
+       "slider_cuts_sector_mm3": 0.0,
+       "screws_cut_sector_mm3": 0.0,
+       "screws_cut_slider_mm3": 0.0,
+       "slider_outside_envelope_mm3": 2.7,
+       "screws_outside_envelope_mm3": 9.2,
+       "rope_turns_sideways_deg": 29.6,
+       "free_piece_mm": 17.5
+      },
+      {
+       "slide": 0.5,
+       "rope_cuts_sector_mm3": 0.0,
+       "rope_cuts_slider_mm3": 0.0,
+       "rope_cuts_screws_mm3": 0.0,
+       "slider_cuts_sector_mm3": 0.0,
+       "screws_cut_sector_mm3": 0.0,
+       "screws_cut_slider_mm3": 0.0,
+       "slider_outside_envelope_mm3": 0.0,
+       "screws_outside_envelope_mm3": 23.3,
+       "rope_turns_sideways_deg": 26.2,
+       "free_piece_mm": 19.6
+      },
+      {
+       "slide": 1.0,
+       "rope_cuts_sector_mm3": 0.0,
+       "rope_cuts_slider_mm3": 0.0,
+       "rope_cuts_screws_mm3": 0.0,
+       "slider_cuts_sector_mm3": 0.0,
+       "screws_cut_sector_mm3": 0.0,
+       "screws_cut_slider_mm3": 0.0,
+       "slider_outside_envelope_mm3": 0.0,
+       "screws_outside_envelope_mm3": 38.3,
+       "rope_turns_sideways_deg": 23.4,
+       "free_piece_mm": 21.7
+      }
+     ]
+    },
+    {
+     "end": "a1",
+     "rope": 2,
+     "leaves_rim_mm_from_its_side_face": 1.28,
+     "opens_to": "+",
+     "at": [
+      {
+       "slide": 0.0,
+       "rope_cuts_sector_mm3": 0.0,
+       "rope_cuts_slider_mm3": 0.0,
+       "rope_cuts_screws_mm3": 0.283,
+       "slider_cuts_sector_mm3": 0.0,
+       "screws_cut_sector_mm3": 0.0,
+       "screws_cut_slider_mm3": -0.0,
+       "slider_outside_envelope_mm3": 2.7,
+       "screws_outside_envelope_mm3": 9.2,
+       "rope_turns_sideways_deg": 11.4,
+       "free_piece_mm": 15.5
+      },
+      {
+       "slide": 0.5,
+       "rope_cuts_sector_mm3": 0.0,
+       "rope_cuts_slider_mm3": 0.0,
+       "rope_cuts_screws_mm3": 0.221,
+       "slider_cuts_sector_mm3": 0.0,
+       "screws_cut_sector_mm3": 0.0,
+       "screws_cut_slider_mm3": 0.0,
+       "slider_outside_envelope_mm3": 0.0,
+       "screws_outside_envelope_mm3": 23.3,
+       "rope_turns_sideways_deg": 9.9,
+       "free_piece_mm": 17.8
+      },
+      {
+       "slide": 1.0,
+       "rope_cuts_sector_mm3": 0.0,
+       "rope_cuts_slider_mm3": 0.0,
+       "rope_cuts_screws_mm3": 0.179,
+       "slider_cuts_sector_mm3": 0.0,
+       "screws_cut_sector_mm3": 0.0,
+       "screws_cut_slider_mm3": -0.0,
+       "slider_outside_envelope_mm3": 0.0,
+       "screws_outside_envelope_mm3": 38.3,
+       "rope_turns_sideways_deg": 8.7,
+       "free_piece_mm": 20.2
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "hardware": {
+  "hip": {
+   "poses": 145,
+   "tensioners_touch": {},
+   "lips_touch": {},
+   "key": [
+    {
+     "end": "a0",
+     "rope": 1,
+     "key_cuts_own_sector_mm3": 0.0,
+     "reachable_at": [
+      -10.0,
+      95.0
+     ],
+     "angles_free": 25
+    },
+    {
+     "end": "a1",
+     "rope": 1,
+     "key_cuts_own_sector_mm3": 0.0,
+     "reachable_at": [
+      -10.0,
+      95.0
+     ],
+     "angles_free": 43
+    }
+   ]
+  },
+  "knee": {
+   "poses": 145,
+   "tensioners_touch": {},
+   "lips_touch": {},
+   "key": [
+    {
+     "end": "a0",
+     "rope": 1,
+     "key_cuts_own_sector_mm3": 0.0,
+     "reachable_at": [
+      -97.5,
+      10.0
+     ],
+     "angles_free": 44
+    },
+    {
+     "end": "a1",
+     "rope": 1,
+     "key_cuts_own_sector_mm3": 0.0,
+     "reachable_at": [
+      -97.5,
+      10.0
+     ],
+     "angles_free": 27
+    }
+   ]
+  },
+  "collar": {
+   "poses": 145,
+   "tensioners_touch": {},
+   "lips_touch": {},
+   "key": [
+    {
+     "end": "a0",
+     "rope": 1,
+     "key_cuts_own_sector_mm3": 0.0,
+     "reachable_at": [
+      -30.0,
+      30.0
+     ],
+     "angles_free": 25
+    },
+    {
+     "end": "a0",
+     "rope": 2,
+     "key_cuts_own_sector_mm3": 0.0,
+     "reachable_at": [
+      -30.0,
+      30.0
+     ],
+     "angles_free": 25
+    },
+    {
+     "end": "a1",
+     "rope": 1,
+     "key_cuts_own_sector_mm3": 0.0,
+     "reachable_at": [
+      12.5,
+      25.0
+     ],
+     "angles_free": 6
+    },
+    {
+     "end": "a1",
+     "rope": 2,
+     "key_cuts_own_sector_mm3": 0.0,
+     "reachable_at": [
+      12.5,
+      25.0
+     ],
+     "angles_free": 6
+    }
+   ]
+  }
+ },
+ "hip_joint": {
+  "keys_at_deg": [
+   -8.6,
+   57.4
+  ],
+  "spokes_at_deg": [
+   -49.6,
+   24.4,
+   98.5
+  ],
+  "ring_mm": {
+   "inner": 24.6,
+   "outer": 41.0,
+   "thick": 15.0
+  },
+  "key": {
+   "from_the_middle_spoke_deg": [
+    16.0,
+    50.0
+   ],
+   "depth_mm": 9.0,
+   "seating_flanks_lean_deg": 35.0
+  },
+  "clearance_mm": {
+   "seating_flanks": 0.0,
+   "key_tips": 0.6,
+   "keys_other_sides": 0.45,
+   "bore": 0.6
+  },
+  "sector_cuts_thigh_mm3": 0.0,
+  "retainer_cuts_mm3": {
+   "thigh": -0.0,
+   "sector": -0.0,
+   "screws_in_sector": 0.0
+  },
+  "sector_rests_on_lip_mm2": 176.4,
+  "retainer_covers_ring_mm2": 289.5,
+  "sliding_on_cuts_mm3": 0.0,
+  "mass_g": {
+   "model_thigh_and_sector": 375.4,
+   "of_which_counted_twice": 22.0,
+   "printed_thigh": 246.4,
+   "printed_sector": 115.5,
+   "retainer": 1.9,
+   "screws_and_inserts": 2.2,
+   "printed_pair_less_model": -9.4
+  },
+  "sweep": {
+   "poses": 132,
+   "touches": {},
+   "nearest_other_part_mm": {
+    "ring": {
+     "gap": 2.15,
+     "part": "crank_pin",
+     "at_collar_hip_knee_deg": [
+      30.0,
+      80.00188647496714,
+      -82.99880650875087
+     ]
+    },
+    "keys_and_lip": {
+     "gap": 1.5,
+     "part": "rod",
+     "at_collar_hip_knee_deg": [
+      30.0,
+      95.00188647496714,
+      -127.99880650875087
+     ]
+    },
+    "retainer": {
+     "gap": 6.0,
+     "part": "end_plates",
+     "at_collar_hip_knee_deg": [
+      0.0,
+      -9.998113525032865,
+      -82.99880650875087
+     ]
+    },
+    "retainer_screws": {
+     "gap": 6.0,
+     "part": "abd_bearings",
+     "at_collar_hip_knee_deg": [
+      0.0,
+      -9.998113525032865,
+      -82.99880650875087
+     ]
+    }
+   }
+  },
+  "test_fit_by_print_error": {
+   "-0.10": {
+    "by_pull": {
+     "-28": {
+      "held": true,
+      "along": 0.2,
+      "across": -0.08,
+      "off_centre": 0.22,
+      "can_turn_deg": [
+       0.02,
+       0.6
+      ]
+     },
+     "+24": {
+      "held": true,
+      "along": 0.34,
+      "across": 0.0,
+      "off_centre": 0.34,
+      "can_turn_deg": [
+       0.02,
+       0.02
+      ]
+     },
+     "+77": {
+      "held": true,
+      "along": 0.2,
+      "across": -0.26,
+      "off_centre": 0.33,
+      "can_turn_deg": [
+       0.0,
+       0.06
+      ]
+     }
+    },
+    "goes_on": true
+   },
+   "-0.05": {
+    "by_pull": {
+     "-28": {
+      "held": true,
+      "along": 0.1,
+      "across": -0.08,
+      "off_centre": 0.13,
+      "can_turn_deg": [
+       0.02,
+       0.36
+      ]
+     },
+     "+24": {
+      "held": true,
+      "along": 0.18,
+      "across": 0.0,
+      "off_centre": 0.18,
+      "can_turn_deg": [
+       0.02,
+       0.02
+      ]
+     },
+     "+77": {
+      "held": true,
+      "along": 0.1,
+      "across": -0.14,
+      "off_centre": 0.17,
+      "can_turn_deg": [
+       0.0,
+       0.04
+      ]
+     }
+    },
+    "goes_on": true
+   },
+   "+0.00": {
+    "by_pull": {
+     "-28": {
+      "held": true,
+      "along": 0.0,
+      "across": -0.08,
+      "off_centre": 0.08,
+      "can_turn_deg": [
+       0.02,
+       0.12
+      ]
+     },
+     "+24": {
+      "held": true,
+      "along": 0.0,
+      "across": 0.0,
+      "off_centre": 0.0,
+      "can_turn_deg": [
+       0.02,
+       0.02
+      ]
+     },
+     "+77": {
+      "held": true,
+      "along": 0.0,
+      "across": 0.0,
+      "off_centre": 0.0,
+      "can_turn_deg": [
+       0.0,
+       0.04
+      ]
+     }
+    },
+    "goes_on": true
+   },
+   "+0.05": {
+    "by_pull": {
+     "-28": {
+      "held": true,
+      "along": -0.12,
+      "across": -0.48,
+      "off_centre": 0.49,
+      "can_turn_deg": [
+       0.0,
+       0.0
+      ]
+     },
+     "+24": {
+      "held": true,
+      "along": -0.18,
+      "across": 0.0,
+      "off_centre": 0.18,
+      "can_turn_deg": [
+       0.02,
+       0.02
+      ]
+     },
+     "+77": {
+      "held": true,
+      "along": -0.12,
+      "across": 0.14,
+      "off_centre": 0.18,
+      "can_turn_deg": [
+       0.0,
+       0.06
+      ]
+     }
+    },
+    "goes_on": true
+   },
+   "+0.10": {
+    "by_pull": {
+     "-28": {
+      "held": true,
+      "along": -0.22,
+      "across": -0.32,
+      "off_centre": 0.39,
+      "can_turn_deg": [
+       0.04,
+       0.06
+      ]
+     },
+     "+24": {
+      "held": true,
+      "along": -0.36,
+      "across": 0.0,
+      "off_centre": 0.36,
+      "can_turn_deg": [
+       0.02,
+       0.02
+      ]
+     },
+     "+77": {
+      "held": true,
+      "along": -0.22,
+      "across": 0.28,
+      "off_centre": 0.36,
+      "can_turn_deg": [
+       0.0,
+       0.04
+      ]
+     }
+    },
+    "goes_on": true
+   },
+   "+0.15": {
+    "by_pull": {},
+    "goes_on": false
+   }
+  },
+  "strength": {
+   "rows": [
+    {
+     "part": "key on the thigh's head",
+     "check": "its seating flank in bearing, taking the hip motor's peak alone",
+     "load": "914 N at 28 mm",
+     "value_MPa": 12.7,
+     "allowable_MPa": 30.0,
+     "safety_factor": 2.35,
+     "asked": 2.0,
+     "ok": true
+    },
+    {
+     "part": "key on the thigh's head",
+     "check": "shear across its neck, the same load",
+     "load": "914 N on 14.2 x 15 mm",
+     "value_MPa": 6.1,
+     "allowable_MPa": 15.0,
+     "safety_factor": 2.45,
+     "asked": 2.0,
+     "ok": true
+    },
+    {
+     "part": "key on the thigh's head",
+     "check": "bending at its neck, the same load",
+     "load": "914 N at 4 mm",
+     "value_MPa": 11.6,
+     "allowable_MPa": 30.0,
+     "safety_factor": 2.59,
+     "asked": 2.0,
+     "ok": true
+    },
+    {
+     "part": "key on the thigh's head",
+     "check": "its seating flank in bearing under the rope's pull, held",
+     "load": "280 N a flank",
+     "value_MPa": 3.9,
+     "allowable_MPa": 10.0,
+     "safety_factor": 2.56,
+     "asked": 1.5,
+     "ok": true
+    },
+    {
+     "part": "key on the thigh's head",
+     "check": "the same with one flank taking the whole pull (ends of the hip's travel), held",
+     "load": "321 N",
+     "value_MPa": 4.5,
+     "allowable_MPa": 10.0,
+     "safety_factor": 2.23,
+     "asked": 1.5,
+     "ok": true
+    },
+    {
+     "part": "key on the thigh's head",
+     "check": "shear across its neck under the rope's pull, one key taking all of it, held",
+     "load": "321 N",
+     "value_MPa": 2.1,
+     "allowable_MPa": 5.0,
+     "safety_factor": 2.33,
+     "asked": 1.5,
+     "ok": true
+    },
+    {
+     "part": "sector's ring behind a socket",
+     "check": "tension, the whole rope pull through one side, held",
+     "load": "321 N across 7.4 x 15 mm",
+     "value_MPa": 4.1,
+     "allowable_MPa": 10.0,
+     "safety_factor": 2.42,
+     "asked": 1.5,
+     "ok": true
+    },
+    {
+     "part": "sector's spokes, now from the ring",
+     "check": "bending at the ring, hip motor at its peak",
+     "load": "232 N at the rim, spokes 59 mm long",
+     "value_MPa": 9.6,
+     "allowable_MPa": 30.0,
+     "safety_factor": 3.12,
+     "asked": 2.0,
+     "ok": true
+    },
+    {
+     "part": "sector's ring behind a socket",
+     "check": "bending, if it took half a spoke's end moment alone (it lies on the head)",
+     "load": "1.13 N m",
+     "value_MPa": 11.8,
+     "allowable_MPa": 30.0,
+     "safety_factor": 2.54,
+     "asked": 2.0,
+     "ok": true
+    }
+   ],
+   "rope_pull_N": 321.0,
+   "hip_peak_Nm": 25.4,
+   "seating_flank_mm": 6.8,
+   "neck_mm": 14.2,
+   "seated_without_glue_up_to_Nm": 15.6,
+   "rim_off_centre_per_mm_of_print_error": 3.49,
+   "rope_path_changes_per_mm_off_centre": 0.66,
+   "note": "without glue, above that torque the sector can shift by the clearances and comes back when the torque drops; glued, it cannot"
+  }
+ },
+ "out_of_line": []
+}

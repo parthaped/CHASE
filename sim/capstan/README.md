@@ -42,15 +42,15 @@ Results go to [../../docs/chase-dog/](../../docs/chase-dog/).
 
 ## The model
 
-17.06 kg with the arm. Peak torque 14.5 / 25.4 / 25.4 N·m at abduction, hip and knee; estimated continuous 5.1 / 9.0 / 9.0 N·m. The knee motor turns hip + knee (its sector drives the shank through a crank and a rod), so torques are reported per motor.
+17.12 kg with the arm, which stands on a seat at the front of the back. Peak torque 14.5 / 25.4 / 25.4 N·m at abduction, hip and knee; estimated continuous 5.1 / 9.0 / 9.0 N·m. The knee motor turns hip + knee (its sector drives the shank through a crank and a rod), so torques are reported per motor.
 
 | | |
 |---|---|
-| Stands with | 33.8 kg on its back |
-| Gets up from its lowest crouch with | 28.4 kg |
-| Trots on the spot with (scripted trot, ideal drive) | 27.3 kg |
-| The same with four fifths of the motor torque | 33.4, 28.3 and 12.5 kg |
-| Hand load checks meeting the margin we set (twice a peak load, 1.5 times a held one, 5 times on rope) | 54 of 55 |
+| Stands with | 33.4 kg on its back |
+| Gets up from its lowest crouch with | 28.3 kg |
+| Trots on the spot with (scripted trot, ideal drive) | 25.3 kg |
+| The same with four fifths of the motor torque | 31.9, 28.1 and 11.9 kg |
+| Hand load checks meeting the margin we set (twice a peak load, 1.5 times a held one, 5 times on rope) | 55 of 56 |
 | The one that does not | hip and knee rope, 3.5 times its load, inside its maker's rated work load |
 
 Not known: real layer strength, fatigue and stiffness of printed parts, and the rope's strength over a 9.1 mm drum. A pull test and the first printed leg settle them.
@@ -87,14 +87,16 @@ All in [../policies/](../policies/), trained on the `Capstan-*-Real` tasks.
 
 | | |
 |---|---|
-| speed | 0.395 m/s |
-| power from the bus | 144 W, cost of transport 2.18 |
-| each foot | 2.5 steps a second, 95 to 104 mm of travel under the body |
-| knee, RMS over estimated continuous | 0.88 (0.95 at 0.6 m/s, 0.98 on a worn drive) |
-| a motor at its peak limit | 1.8 % of the time |
-| the ten-world test | 90 runs, no falls, 4 outside the limits: backwards, sideways and turning on the worn drive and backwards on one random drive, all too slow |
+| speed | 0.404 m/s |
+| power from the bus | 151 W, cost of transport 2.23 |
+| each foot | 2.5 steps a second, 95 to 106 mm of travel under the body |
+| knee, RMS over estimated continuous | 0.87 (0.93 at 0.6 m/s, 1.01 on a worn drive) |
+| a motor at its peak limit | 2.1 % of the time |
+| the ten-world test | 90 runs, no falls, 5 outside the limits: backwards, sideways and turning on the worn drive and backwards on two random drives, all too slow |
 
-It is even and calm but not on a fixed rhythm, and it is a flat-floor walk. A trot timed by a clock, and the same on slopes and stairs, are the next training runs (`Capstan-Trot-Real-G`, `Capstan-Terrain-Real-G`).
+It is even and calm but not on a fixed rhythm, and it is a flat-floor walk. It was trained with the arm in the middle of the back; the figures above are from replaying it with the arm at the front, where the dog's centre of mass sits 21 mm ahead of the middle of its feet (5 mm before).
+
+**Slopes and steps, blind: `kbr_terraing_2`** (`Capstan-Terrain-Real-G`, a trot timed by a clock at 1.8 cycles a second; replay with `CAPSTAN_CLOCK=1.8` and `--history 5`). Trained and tested with the arm in the middle of the back. Typical drive: slopes to 19°, stairs of 88 mm at 0.36 m/s and of 102 mm at 0.18 m/s, loose blocks to 48 mm; on a worn drive, stairs of 72 mm. It stalls on stairs of 132 mm and more, so a 170 mm house stair is out of reach without seeing the ground. On a flat floor it works harder than the walk above: 206 W, knee at 0.96 of continuous, a motor at its limit 23 % of the time. Tests: `capstan_terrain.py` (a ladder of slopes, stairs and blocks) and `capstan_yard.py` (gate to porch by ramp or stairs).
 
 **Hop: `kbr_hop_9r`** (`Capstan-Hop-Real-Narrow-More`). Typical drive: all four feet off the floor for 0.20 to 0.22 s, the lowest foot clears 46 to 51 mm, it lands 4 to 15 mm from where it left and turns at most 3.3°. It tilts 11° and runs the abduction motors at 1.1 to 1.2 times continuous over a cycle, so it is a hop now and then. Video: `docs/chase-dog/capstan_hop_real_kbr_hop_9r.mp4`.
 
@@ -112,7 +114,7 @@ It is even and calm but not on a fixed rhythm, and it is a flat-floor walk. A tr
 powershell -File docs/assignments/round1/finish_deck.ps1
 ```
 
-One continuous run of 62.8 s on the typical drive: the dog walks to a side table, lifts an 80 g bottle with the arm (gripper servo limited to 1 N·m, held by friction), turns to the person, carries it and sets it down upright 10 mm from its target. Stops within 8 and 37 mm, body tilt at most 4.0°, a motor at its limit 0.75 % of the time. The navigation hands the walk a speed command and steers by the body's position from the simulator. Perception, speech and the language model are not simulated; the dialogue in the clips is drawn on.
+One continuous run of 47.4 s on the typical drive: the dog walks up to a side table nose-first, lifts an 80 g bottle 0.31 m ahead of the arm's base (gripper servo limited to 1 N·m, held by friction), pulls it in over the nose, turns to the person, carries it and sets it down upright 9 mm from its target. Stops within 20 and 13 mm, body tilt at most 4.8°, a motor at its limit 1.2 % of the time. Only the feet touch the room and the arm never enters the body. The navigation hands the walk a speed command and steers by the body's position from the simulator. Perception, speech and the language model are not simulated; the dialogue in the clips is drawn on.
 
 ## Training on Amarel
 

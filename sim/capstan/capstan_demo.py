@@ -55,14 +55,15 @@ class Demo(dm.Demo):
             ex, ey, ew = c * dx + s_ * dy, -s_ * dx + c * dy, ct.wrap(yaw - r.yaw)
             v = self.d.qvel[r.ix.base_v:r.ix.base_v + 6]
             slow = np.hypot(v[0], v[1]) < 0.06 and abs(v[5]) < 0.15
-            inside = abs(ex) < 0.02 and abs(ey) < 0.02 and abs(ew) < 0.03
+            inside = abs(ex) < 0.02 and abs(ey) < 0.02 and abs(ew) < 0.04
             good = good + 1 if (inside and slow) else 0
             if inside:
                 r.cmd[:] = 0
             else:
                 def push(e, tol, gain, lo, hi):          # an error outside its tolerance gets at least a command the trot acts on
                     return 0.0 if abs(e) < tol else float(np.sign(e) * np.clip(gain * abs(e), lo, hi))
-                r.cmd[:] = [push(ex, 0.012, 2.0, 0.06, 0.25), push(ey, 0.012, 2.0, 0.06, 0.15), push(ew, 0.02, 2.5, 0.18, 0.6)]
+                lo = (0.12, 0.12, 0.25) if self.policy else (0.06, 0.06, 0.18)       # a trained walk stands still for commands much under 0.1
+                r.cmd[:] = [push(ex, 0.012, 2.0, lo[0], 0.25), push(ey, 0.012, 2.0, lo[1], 0.15), push(ew, 0.02, 2.5, lo[2], 0.6)]
             self.tick(steps=ct.DECIMATION)
         r.cmd[:] = 0
         if self.verbose:

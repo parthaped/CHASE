@@ -64,3 +64,7 @@ killed while the arm is powered the servos keep holding: switch off the 12 V sup
 control loop and its limits (`perception/arm_server.py`). `desk_calibrate.py` finds where the camera is relative to
 the arm, and `desk_reach.py` sends the arm to a named object. These have passed their self-tests; they have not been
 run on the real arm yet.
+
+## CHASE 3.8
+
+[Run on Mac or Windows](console/README.md) · [Review Shiv Patel’s data](Shiv-Patel/README.md)

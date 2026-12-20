@@ -1,0 +1,20 @@
+{
+  "id": "take-20261219-191144-7912fc",
+  "task": "Pick up the black box",
+  "count": 281,
+  "seconds": 12.894,
+  "fps": 21.72,
+  "max_gap_ms": 91,
+  "max_skew_ms": 100,
+  "calibration": "poses-1ae6e9b2ad2cca2e",
+  "joints": [
+    "shoulder_pan",
+    "shoulder_lift",
+    "elbow_flex",
+    "wrist_flex",
+    "wrist_roll",
+    "gripper"
+  ],
+  "missed": 17,
+  "error": ""
+}

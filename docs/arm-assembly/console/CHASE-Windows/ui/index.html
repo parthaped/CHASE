@@ -1,0 +1,67 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>CHASE • Integrated console</title><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="style.css"></head><body>
+<header><svg viewBox="0 0 56 40" class="logo"><path d="M8 32L26 7L46 25"/><circle cx="8" cy="32" r="5"/><circle cx="26" cy="7" r="5"/><circle cx="46" cy="25" r="5"/></svg><strong>CHASE</strong><div class="segments" id="tabs"><button class="active">Control</button><button>Training</button><button>Autonomous</button></div><div class="fill"></div><span id="source">Connecting</span><button id="trialOpen" hidden>ACT test</button><button id="keys" title="Keyboard shortcuts">⌨ &nbsp; Keys</button><button id="power">Power on</button></header>
+<main>
+<section id="scene"><div id="canvas"></div>
+<div class="viewtop"><span class="dot"></span> <span id="sceneTitle">Live view</span> <span id="coord"></span></div>
+<div id="call"></div>
+<div class="viewbuttons"><button id="reset" title="Reset view">↻</button><button id="plus" title="Zoom in">+</button><button id="minus" title="Zoom out">−</button></div>
+<div id="views" class="segments"><button class="active">Isometric</button><button>Front</button><button>Side</button><button>Top</button></div>
+<div id="preview" hidden><div id="prtitle"></div><button id="cancel">Cancel</button><button id="apply" class="bright">Move to pose</button></div>
+<div id="hint">Drag to orbit · Pinch to zoom · Click a joint</div>
+</section>
+<section id="studio" hidden>
+<div class="row"><b id="feed">Camera</b><small id="counter"></small></div>
+<div id="screen"><img id="video" alt="Waiting for video"><span id="badge">LIVE</span></div>
+<div class="row strip"><button id="replay">▶ Replay</button><input id="scrub" type="range" min="0" max="1" value="0" aria-label="Replay position"><button id="goLive">Live</button><select id="library" aria-label="Saved episodes"><option value="">Saved takes</option></select></div>
+<div id="training">
+<div class="row strip"><input id="task" aria-label="Task" maxlength="80" value="Pick up the cube"><button id="record" class="bright">● Record</button><button id="accept">Save take</button><button id="discardTake">Discard</button></div>
+<div id="note"></div>
+<div class="row strip"><b>ACT</b><select id="steps" aria-label="Training steps"><option value="10">10 · setup test</option><option>500</option><option>5000</option><option>20000</option></select><button id="train">Train</button><button id="endJob">Cancel job</button></div>
+</div>
+<div id="shadow" hidden>
+<div id="reviewTitle">Held-out demonstration</div>
+<div class="row strip"><select id="models" aria-label="ACT model"></select><button class="bright" id="compare">Analyze take</button><button id="endShadow">Cancel</button></div>
+<div class="row strip" id="liveRow"><button id="predict">Live predictions</button><small id="guess"></small><div id="rangeHistory" role="status" style="color:#ffc182;font-size:.82rem"></div></div>
+</div><div hidden>
+</div>
+<small id="progress"></small><small id="feedback" class="warn"></small>
+</section>
+<section id="panel">
+<div class="segments" id="mode"><button class="active">Joint control</button><button>Cartesian</button></div>
+<div id="options"></div>
+<div id="angles" aria-label="Live motor angles" title="Measured servo angles relative to encoder 2048. Grip is the motor shaft angle."><div>Base<b>—</b></div><div>Shoulder<b>—</b></div><div>Elbow<b>—</b></div><div>Flex<b>—</b></div><div>Roll<b>—</b></div><div>Grip<b>—</b></div></div>
+<div id="dialrow"><button class="arrow" id="left" aria-label="Decrease"><svg viewBox="0 0 48 48"><path d="M30 8L14 24L30 40"/></svg></button>
+<div id="gauge"><svg viewBox="0 0 180 180" id="dial"></svg><div id="readout">—</div><div id="joint">Elbow</div></div>
+<button class="arrow" id="right" aria-label="Increase"><svg viewBox="0 0 48 48"><path d="M18 8L34 24L18 40"/></svg></button></div>
+<div id="holdtip">Hold to move · Release to hold</div>
+<div id="speedrow"><b>Speed</b><input id="speed" aria-label="Movement speed" type="range" min="1" max="90" value="22"><b id="rate"></b></div>
+<div class="controls"><button id="hold">Hold pose <kbd>Space</kbd></button><button id="home">⌂ &nbsp; Return home</button><button class="red" id="stop">■ &nbsp; Stop <kbd>Esc</kbd></button></div>
+<div class="presets"><div class="row"><b>Presets</b><small id="savehint">Choose a saved pose to preview</small></div><div id="slots"><button id="set">Set</button><button data-slot="0">1</button><button data-slot="1">2</button><button data-slot="2">3</button></div></div>
+</section><section id="timeline" hidden>
+<div class="row"><div><b id="summary">Compare the model with your demonstration</b><small id="detail">Choose Analyze take to evaluate a saved model. No motor commands are sent.</small></div><select id="trace" aria-label="Timeline view">
+<option value="-1">Mean error</option><option value="0">Base</option><option value="1">Shoulder</option><option value="2">Elbow</option><option value="3">Wrist flex</option><option value="4">Wrist roll</option><option value="5">Gripper</option></select><button id="worst">Largest miss ↗</button></div>
+<div class="row" id="timebar"><button id="playback">▶ Play</button><button id="slow">1×</button><canvas id="plot" width="1500" height="90"></canvas><span id="clock">0.0 s</span></div>
+<div id="errors"></div>
+</section></main>
+<footer><span id="torque">SO-101</span><span id="message"></span><button id="diag">Diagnostics ↑</button></footer>
+<div id="drawer" hidden><div class="row"><b>Motor diagnostics</b><button id="hide">Close</button></div><details open><summary>Recent stops and faults · newest first</summary><pre id="events"></pre></details><div id="table"></div><small>Current is the raw servo register. Dashed values are unavailable in simulation.</small></div>
+<dialog id="trialBox">
+ <div class="row"><h2 id="trialTitle">Supervised ACT</h2><button id="trialExit">End test</button></div>
+ <p id="trialAdvice">Select an analyzed model. Keep clear of the arm and have the power disconnect within reach.</p>
+ <select id="trialRun" aria-label="Test checkpoint"></select>
+ <label id="trialCheck"><input type="checkbox" id="resolved"> I have resolved the temperature faults, secured the arm, and checked clearance.</label>
+ <label id="masterLabel"><input type="checkbox" id="master"> Master Mode · Correct predictions by up to 20 counts</label>
+ <small id="adjustment" role="status"></small>
+ <button id="trialLoad">Load live model</button>
+ <div id="trialText" role="status">Loading checkpoints…</div>
+ <small id="trialAge">Prediction age — · Limit 250 ms</small>
+ <div id="trialValues"></div>
+ <small>Live targets only · 5°/s maximum · up to 5° per joint or 2 seconds per press. Release to hold.</small>
+ <button id="trialGo" class="bright" disabled>Hold to follow ACT</button>
+ <button id="trialStop" class="red">Stop and release torque · Esc</button>
+ <small>Support the arm before Stop. Torque loss can drop it. No collision detection.</small>
+</dialog>
+<dialog id="help"><h2>Keyboard controls</h2><div id="list"></div><p>Releasing a direction or switching windows holds position. Esc or Stop cuts torque and can drop the arm.</p><button class="bright">Done</button></dialog>
+<dialog id="naming"><h2 id="nameheading"></h2><p>Save the current six joint readings to this slot.</p><input id="name" maxlength="22" placeholder="Pose name"><div class="row"><button id="discard">Cancel</button><button class="bright" id="save">Save pose</button></div></dialog>
+<dialog id="confirm"><h2>Power all six joints?</h2><p>Secure the base, support the arm, clear its path and keep the 12 V switch accessible. Cycle the 12 V supply after any calibration. Stop, faults and disconnects can release the arm.</p><div class="row"><button id="no">Cancel</button><button id="yes" class="bright">Power on</button></div></dialog>
+<script type="module" src="app.js"></script></body></html>

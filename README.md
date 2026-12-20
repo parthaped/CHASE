@@ -1,5 +1,12 @@
 # CHASE: A Next-Generation Assistive Robot Dog
 
+## Arm branch · SO-101 console 3.8
+
+[Mac and Windows setup](docs/arm-assembly/console/README.md) · [Shiv Patel’s recordings, weights and calibration](docs/arm-assembly/Shiv-Patel/README.md)
+
+Install Git LFS before cloning to retrieve the ACT checkpoints. Start in simulation or offline review.
+
+
 A legged robot dog with an arm and a personal memory, for everyday physical help at home: it knows who is asking, remembers what that person asked before, walks to where an object was last seen, picks it up and brings it. Rutgers ECE Senior Capstone Design, 14:332:449 (Fall 2026) and 14:332:448 (Spring 2027), team SP27-26.
 
 CHASE is named for its five subsystems: **C**apstan actuation (the rope-drive leg joints the team builds), **H**uman identification (face and voice), **A**rticulated manipulation (the arm), **S**emantic memory (what it retains about each person) and **E**dge inference (speech, vision and language models on the computer it carries). The repository and the site are named CHASE; some code identifiers (`vaid_*`, `VAID_*`) keep the working title V-AID.

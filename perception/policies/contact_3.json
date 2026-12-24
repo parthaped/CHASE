@@ -1,0 +1,61 @@
+{
+ "run": "contact_3",
+ "kept_from_round": 370,
+ "counted": "with contact physics",
+ "boxes_near": {
+  "tries": 480,
+  "planned": 1.0,
+  "placed": 0.808,
+  "picked_up": 0.942,
+  "knocked_over": 0.023,
+  "seconds_median": 4.5,
+  "joules_median": 46.44,
+  "place_error_mm_median": 7.5,
+  "shoved_mm_median": 15.6,
+  "errors": true,
+  "boxes": "that box and boxes near it",
+  "friction": "0.4 to 0.9"
+ },
+ "the_box": {
+  "tries": 480,
+  "planned": 1.0,
+  "placed": 0.804,
+  "picked_up": 0.942,
+  "knocked_over": 0.033,
+  "seconds_median": 4.5,
+  "joules_median": 42.37,
+  "place_error_mm_median": 7.0,
+  "shoved_mm_median": 16.0,
+  "errors": true,
+  "boxes": "the OAK-D Lite's box standing",
+  "friction": "0.4 to 0.9"
+ },
+ "the_box_no_errors": {
+  "tries": 240,
+  "planned": 1.0,
+  "placed": 0.887,
+  "picked_up": 0.958,
+  "knocked_over": 0.017,
+  "seconds_median": 4.6,
+  "joules_median": 42.84,
+  "place_error_mm_median": 6.5,
+  "shoved_mm_median": 15.1,
+  "errors": false,
+  "boxes": "the OAK-D Lite's box standing",
+  "friction": "0.4 to 0.9"
+ },
+ "scripted_the_box": {
+  "tries": 480,
+  "planned": 0.892,
+  "placed": 0.802,
+  "picked_up": 0.808,
+  "knocked_over": 0.065,
+  "seconds_median": 6.2,
+  "joules_median": 61.14,
+  "place_error_mm_median": 6.3,
+  "shoved_mm_median": 9.2,
+  "errors": true,
+  "boxes": "the OAK-D Lite's box standing",
+  "friction": "0.4 to 0.9"
+ }
+}

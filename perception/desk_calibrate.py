@@ -40,6 +40,8 @@ from arm_model import JOINTS, ArmModel  # noqa: E402
 OUT = os.path.join(HERE, "out", "desk_calibration.json")
 FITTED = (1, 2, 3)                     # shoulder_lift, elbow_flex, wrist_flex
 PRIOR_RAD = np.radians(6.0)            # how far a zero is expected to be off before any point says so
+ACROSS_M = 0.004                       # how well a click places the jaw's tip across the camera's line of sight
+ALONG_M = 0.020                        # ... and along it: the depth at a thin jaw tip is the poor part (seen 2026-12-20: 20 to 40 mm off on the desk)
 
 
 def rodrigues(r):
@@ -58,8 +60,10 @@ def rotvec(R):
     return th / (2 * np.sin(th)) * np.array([R[2, 1] - R[1, 2], R[0, 2] - R[2, 0], R[1, 0] - R[0, 1]])
 
 
-def solve(points_cam, counts, limits=None, fit_offsets=True):
+def solve(points_cam, counts, limits=None, fit_offsets=True, desk_z=None):
     """points_cam: N x 3, the jaw tip as the camera saw it. counts: N dicts {joint: servo counts}.
+    desk_z: the desk top's height in the arm's frame, if the arm stands on the desk. Points whose tip the arm's own
+    angles put within 30 mm of it were taken with the tip resting on the desk, so the fitted zeros must put them on it.
     Returns dict(T_arm_cam 4x4, offsets (6, rad), left (N, m): what is left over at each point, ...)."""
     from scipy.optimize import least_squares
     P = np.asarray(points_cam, float)
@@ -73,20 +77,32 @@ def solve(points_cam, counts, limits=None, fit_offsets=True):
 
     T0, left0 = locate.fit_rigid(P, tips(np.zeros(3)))
     x0 = np.concatenate([rotvec(T0[:3, :3]), T0[:3, 3], np.zeros(3)])
+    rays = P / np.linalg.norm(P, axis=1, keepdims=True)
+    on_desk = np.abs(tips(np.zeros(3))[:, 2] - desk_z) < 0.030 if desk_z is not None else np.zeros(len(P), bool)
+
+    def split(x, off):
+        """Each point's error in the camera's frame: along its line of sight (the depth), and across it (the click)."""
+        d = P - (tips(off) - x[3:6]) @ rodrigues(x[:3])
+        along = (d * rays).sum(1)
+        return along, d - along[:, None] * rays
 
     def res(x):
         off = x[6:] if fit_offsets else np.zeros(3)
-        r = (P @ rodrigues(x[:3]).T + x[3:6] - tips(off)).ravel()
-        return np.concatenate([r, 0.004 * off / PRIOR_RAD]) if fit_offsets else r       # a zero one prior-width off costs as much as 4 mm at one point
+        along, across = split(x, off)
+        r = np.concatenate([along / ALONG_M, across.ravel() / ACROSS_M])
+        if not fit_offsets:
+            return r
+        down = (tips(off)[on_desk, 2] - desk_z) / ACROSS_M if on_desk.any() else np.zeros(0)
+        return np.concatenate([r, down, off / PRIOR_RAD])                               # a zero one prior-width off costs as much as 4 mm across at one point
 
-    sol = least_squares(res, x0, loss="soft_l1", f_scale=0.006, x_scale=[0.1] * 3 + [0.05] * 3 + [0.05] * 3)
+    sol = least_squares(res, x0, loss="soft_l1", f_scale=1.5, x_scale=[0.1] * 3 + [0.05] * 3 + [0.05] * 3)
     x = sol.x
     off = np.zeros(6)
     if fit_offsets:
         off[list(FITTED)] = x[6:]
     T = locate.transform(rodrigues(x[:3]), x[3:6])
-    left = np.linalg.norm(locate.apply(T, P) - tips(off[list(FITTED)]), axis=1)
-    return dict(T_arm_cam=T, offsets=off, left=left, left_rigid_only=left0, tips_arm=tips(off[list(FITTED)]))
+    along, across = split(x, off[list(FITTED)])
+    return dict(T_arm_cam=T, offsets=off, left=np.linalg.norm(across, axis=1), depth_off=along, left_rigid_only=left0, tips_arm=tips(off[list(FITTED)]), on_desk=on_desk)
 
 
 def save(result, counts, points_cam, pixels, K, limits, path=OUT):
@@ -102,6 +118,8 @@ def save(result, counts, points_cam, pixels, K, limits, path=OUT):
                desk_z_m=round(float(np.percentile(result["tips_arm"][:, 2], 10)), 4),
                points=len(left), left_over_mm=dict(rms=round(1000 * float(np.sqrt(np.mean(left ** 2))), 1), worst=round(1000 * float(left.max()), 1),
                                                    each=[round(1000 * float(v), 1) for v in left],
+                                                   measured="across the camera's line of sight (where the click is in the picture)",
+                                                   depth_at_each_click_off_by=[round(1000 * float(v), 1) for v in result.get("depth_off", [])],
                                                    rms_without_fitting_the_zeros=round(1000 * float(np.sqrt(np.mean(result["left_rigid_only"] ** 2))), 1)),
                limits=limits, K=[[round(float(v), 3) for v in row] for row in K],
                raw=dict(counts=counts, points_cam=[[round(float(v), 5) for v in p] for p in points_cam], pixels=pixels))

@@ -107,12 +107,13 @@ class ArmModel:
         return self.d.site_xmat[self.site].reshape(3, 3).copy()
 
     # ---- inverse
-    def ik(self, target, q0=None, which="grip", grasp="side", iters=500):
+    def ik(self, target, q0=None, which="grip", grasp="side", iters=500, closing=None):
         """Five joint angles that put a point of the hand at `target` (arm base frame).
 
         grasp "side": the jaw's pivot axis vertical, so the jaws close level round an upright object (the simulated pick's way)
               "top":  the jaws pointing straight down, to come onto something lying flat
               None:   position only; the hand's direction is whatever is nearest the start
+        closing: with "top", a direction on the desk (x, y) the jaws should close along, either way round (a box's short side)
         Damped least squares on the model's own Jacobian, inside the joint ranges (and the calibrated ranges, if given).
         Returns (q5, position error in m, direction error in rad)."""
         m, d = self.m, self.d
@@ -133,6 +134,9 @@ class ArmModel:
             R = d.site_xmat[self.site].reshape(3, 3)
             p = (d.xpos[self.body] + d.xmat[self.body].reshape(3, 3) @ self.tip_local) if which == "tip" else d.site_xpos[self.site] + R @ TOOL
             e_r = np.cross(R[:, 1], up) if grasp == "side" else np.cross(R[:, 0], -up) if grasp == "top" else np.zeros(3)
+            if closing is not None:
+                c = np.array([closing[0], closing[1], 0.0]) / np.hypot(closing[0], closing[1])
+                e_r = e_r + np.cross(R[:, 2], c if R[:, 2] @ c >= 0 else -c)
             return p, target - p, e_r
 
         for _ in range(iters):

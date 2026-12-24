@@ -66,6 +66,21 @@ def main():
         say(dict(error=f"Could not open the arm on {a.port} ({type(e).__name__}: {e}). Is arm_panel.py or another program using the port?"))
         return 1
     limits = {j: [int(lo), int(hi)] for j, (lo, hi) in arm.limits().items()}
+    # One bad reading on the serial line must not drop the arm: in the second real run (2026-12-20) the shoulder lift read
+    # 130 C once between readings of 34 C, and arm_panel.py switched the torque off with the hand over the box. A servo
+    # cannot warm 20 C between two readings a fraction of a second apart, so such a jump is read again, twice, and the
+    # coolest of the three is taken. A servo that really is hot reads hot three times and is still switched off.
+    raw_get, last_temp = arm.get, {}
+
+    def get(j, reg):
+        v = raw_get(j, reg)
+        if reg == "Present_Temperature":
+            if j in last_temp and v - last_temp[j] > 20:
+                v = min(v, raw_get(j, reg), raw_get(j, reg))
+            last_temp[j] = v
+        return v
+
+    arm.get = get
     core = panel.ArmCore(arm, arm.limits(), panel.clamp(a.torque, 100, 1000))
     core.speed = panel.clamp(a.speed, 5.0, 60.0)
     worker = threading.Thread(target=core.run, daemon=True)

@@ -1,0 +1,1900 @@
+{
+ "summary": {
+  "tries": 100,
+  "errors": "camera and joint-zero errors as in training",
+  "friction": 0.6,
+  "boxes": "the OAK-D Lite's box, 110 x 27 x 51 mm standing",
+  "planned": 0.91,
+  "rule_says_picked_up": 0.9,
+  "really_lifted_12mm": 0.88,
+  "rule_says_set_down": 0.87,
+  "really_set_down_within_15mm_upright": 0.85,
+  "false_pick_ups": 0.022,
+  "false_set_downs": 0.057,
+  "missed_by_the_rule": 0.03,
+  "tipped_or_knocked_over": 0.02,
+  "place_error_mm_median": 5.1,
+  "driver": "scripted path"
+ },
+ "tries": [
+  {
+   "planned": true,
+   "rule_picked_up": false,
+   "rule_placed": false,
+   "lifted": false,
+   "lift_mm": 0.0,
+   "steps": 170,
+   "off_mm": 119.5,
+   "tipped": false,
+   "set_down": false,
+   "dims_mm": [
+    110.0,
+    27.0,
+    51.0
+   ]
+  },
+  {
+   "planned": true,
+   "rule_picked_up": true,
+   "rule_placed": true,
+   "lifted": true,
+   "lift_mm": 31.8,
+   "steps": 48,
+   "shoved_mm": 8.2,
+   "leaning_deg": 7.0,
+   "jaw_gap_less_width_mm": -0.1,
+   "off_mm": 3.7,
+   "tipped": false,
+   "set_down": true,
+   "dims_mm": [
+    110.0,
+    27.0,
+    51.0
+   ]
+  },
+  {
+   "planned": true,
+   "rule_picked_up": true,
+   "rule_placed": true,
+   "lifted": true,
+   "lift_mm": 34.3,
+   "steps": 47,
+   "shoved_mm": 6.7,
+   "leaning_deg": 5.8,
+   "jaw_gap_less_width_mm": -1.5,
+   "off_mm": 3.5,
+   "tipped": false,
+   "set_down": true,
+   "dims_mm": [
+    110.0,
+    27.0,
+    51.0
+   ]
+  },
+  {
+   "planned": true,
+   "rule_picked_up": true,
+   "rule_placed": true,
+   "lifted": true,
+   "lift_mm": 32.0,
+   "steps": 55,
+   "shoved_mm": 13.9,
+   "leaning_deg": 4.9,
+   "jaw_gap_less_width_mm": -0.6,
+   "off_mm": 1.0,
+   "tipped": false,
+   "set_down": true,
+   "dims_mm": [
+    110.0,
+    27.0,
+    51.0
+   ]
+  },
+  {
+   "planned": true,
+   "rule_picked_up": true,
+   "rule_placed": true,
+   "lifted": true,
+   "lift_mm": 37.1,
+   "steps": 52,
+   "shoved_mm": 3.8,
+   "leaning_deg": 7.4,
+   "jaw_gap_less_width_mm": -0.5,
+   "off_mm": 5.9,
+   "tipped": false,
+   "set_down": true,
+   "dims_mm": [
+    110.0,
+    27.0,
+    51.0
+   ]
+  },
+  {
+   "planned": true,
+   "rule_picked_up": true,
+   "rule_placed": true,
+   "lifted": true,
+   "lift_mm": 31.8,
+   "steps": 59,
+   "shoved_mm": 2.5,
+   "leaning_deg": 5.3,
+   "jaw_gap_less_width_mm": 0.2,
+   "off_mm": 2.7,
+   "tipped": false,
+   "set_down": true,
+   "dims_mm": [
+    110.0,
+    27.0,
+    51.0
+   ]
+  },
+  {
+   "planned": true,
+   "rule_picked_up": true,
+   "rule_placed": true,
+   "lifted": true,
+   "lift_mm": 32.4,
+   "steps": 54,
+   "shoved_mm": 14.6,
+   "leaning_deg": 5.4,
+   "jaw_gap_less_width_mm": -0.9,
+   "off_mm": 5.2,
+   "tipped": false,
+   "set_down": true,
+   "dims_mm": [
+    110.0,
+    27.0,
+    51.0
+   ]
+  },
+  {
+   "planned": true,
+   "rule_picked_up": true,
+   "rule_placed": true,
+   "lifted": true,
+   "lift_mm": 44.6,
+   "steps": 64,
+   "shoved_mm": 3.7,
+   "leaning_deg": 6.9,
+   "jaw_gap_less_width_mm": -0.6,
+   "off_mm": 6.1,
+   "tipped": false,
+   "set_down": true,
+   "dims_mm": [
+    110.0,
+    27.0,
+    51.0
+   ]
+  },
+  {
+   "planned": true,
+   "rule_picked_up": true,
+   "rule_placed": true,
+   "lifted": true,
+   "lift_mm": 37.9,
+   "steps": 78,
+   "shoved_mm": 11.4,
+   "leaning_deg": 4.8,
+   "jaw_gap_less_width_mm": -1.3,
+   "off_mm": 5.3,
+   "tipped": false,
+   "set_down": true,
+   "dims_mm": [
+    110.0,
+    27.0,
+    51.0
+   ]
+  },
+  {
+   "planned": true,
+   "rule_picked_up": true,
+   "rule_placed": true,
+   "lifted": false,
+   "lift_mm": 1.1,
+   "steps": 126,
+   "shoved_mm": 51.4,
+   "leaning_deg": 0.0,
+   "jaw_gap_less_width_mm": -1.9,
+   "off_mm": 163.0,
+   "tipped": false,
+   "set_down": false,
+   "dims_mm": [
+    110.0,
+    27.0,
+    51.0
+   ]
+  },
+  {
+   "planned": true,
+   "rule_picked_up": true,
+   "rule_placed": true,
+   "lifted": true,
+   "lift_mm": 34.8,
+   "steps": 51,
+   "shoved_mm": 10.0,
+   "leaning_deg": 6.1,
+   "jaw_gap_less_width_mm": 0.2,
+   "off_mm": 11.4,
+   "tipped": false,
+   "set_down": true,
+   "dims_mm": [
+    110.0,
+    27.0,
+    51.0
+   ]
+  },
+  {
+   "planned": false,
+   "rule_picked_up": false,
+   "rule_placed": false,
+   "lifted": false,
+   "lift_mm": 0.0,
+   "steps": 0,
+   "set_down": false,
+   "off_mm": null,
+   "tipped": false,
+   "why": "the hand cannot come square onto the box at [0.204, 0.023] inside the calibrated ranges (off by 6 mm, 18 deg)",
+   "dims_mm": [
+    110.0,
+    27.0,
+    51.0
+   ]
+  },
+  {
+   "planned": true,
+   "rule_picked_up": true,
+   "rule_placed": true,
+   "lifted": true,
+   "lift_mm": 29.6,
+   "steps": 58,
+   "shoved_mm": 15.3,
+   "leaning_deg": 4.0,
+   "jaw_gap_less_width_mm": -0.4,
+   "off_mm": 2.6,
+   "tipped": false,
+   "set_down": true,
+   "dims_mm": [
+    110.0,
+    27.0,
+    51.0
+   ]
+  },
+  {
+   "planned": true,
+   "rule_picked_up": true,
+   "rule_placed": true,
+   "lifted": true,
+   "lift_mm": 31.7,
+   "steps": 56,
+   "shoved_mm": 13.0,
+   "leaning_deg": 5.5,
+   "jaw_gap_less_width_mm": -0.1,
+   "off_mm": 6.7,
+   "tipped": false,
+   "set_down": true,
+   "dims_mm": [
+    110.0,
+    27.0,
+    51.0
+   ]
+  },
+  {
+   "planned": true,
+   "rule_picked_up": true,
+   "rule_placed": true,
+   "lifted": true,
+   "lift_mm": 30.9,
+   "steps": 74,
+   "shoved_mm": 7.5,
+   "leaning_deg": 6.0,
+   "jaw_gap_less_width_mm": -0.6,
+   "off_mm": 8.1,
+   "tipped": false,
+   "set_down": true,
+   "dims_mm": [
+    110.0,
+    27.0,
+    51.0
+   ]
+  },
+  {
+   "planned": false,
+   "rule_picked_up": false,
+   "rule_placed": false,
+   "lifted": false,
+   "lift_mm": 0.0,
+   "steps": 0,
+   "set_down": false,
+   "off_mm": null,
+   "tipped": false,
+   "why": "the hand cannot rise 48 mm from the box inside the calibrated ranges",
+   "dims_mm": [
+    110.0,
+    27.0,
+    51.0
+   ]
+  },
+  {
+   "planned": true,
+   "rule_picked_up": true,
+   "rule_placed": true,
+   "lifted": true,
+   "lift_mm": 32.7,
+   "steps": 58,
+   "shoved_mm": 14.6,
+   "leaning_deg": 5.8,
+   "jaw_gap_less_width_mm": -0.8,
+   "off_mm": 2.4,
+   "tipped": false,
+   "set_down": true,
+   "dims_mm": [
+    110.0,
+    27.0,
+    51.0
+   ]
+  },
+  {
+   "planned": false,
+   "rule_picked_up": false,
+   "rule_placed": false,
+   "lifted": false,
+   "lift_mm": 0.0,
+   "steps": 0,
+   "set_down": false,
+   "off_mm": null,
+   "tipped": false,
+   "why": "the hand cannot set the box down at [0.146, 0.176] inside the calibrated ranges (off by 28 mm, 22 deg)",
+   "dims_mm": [
+    110.0,
+    27.0,
+    51.0
+   ]
+  },
+  {
+   "planned": true,
+   "rule_picked_up": true,
+   "rule_placed": true,
+   "lifted": true,
+   "lift_mm": 36.8,
+   "steps": 49,
+   "shoved_mm": 2.1,
+   "leaning_deg": 8.4,
+   "jaw_gap_less_width_mm": -1.4,
+   "off_mm": 4.4,
+   "tipped": false,
+   "set_down": true,
+   "dims_mm": [
+    110.0,
+    27.0,
+    51.0
+   ]
+  },
+  {
+   "planned": true,
+   "rule_picked_up": true,
+   "rule_placed": true,
+   "lifted": true,
+   "lift_mm": 33.5,
+   "steps": 51,
+   "shoved_mm": 10.0,
+   "leaning_deg": 5.6,
+   "jaw_gap_less_width_mm": -0.4,
+   "off_mm": 5.0,
+   "tipped": false,
+   "set_down": true,
+   "dims_mm": [
+    110.0,
+    27.0,
+    51.0
+   ]
+  },
+  {
+   "planned": true,
+   "rule_picked_up": true,
+   "rule_placed": true,
+   "lifted": true,
+   "lift_mm": 32.4,
+   "steps": 55,
+   "shoved_mm": 3.5,
+   "leaning_deg": 7.3,
+   "jaw_gap_less_width_mm": -1.0,
+   "off_mm": 5.1,
+   "tipped": false,
+   "set_down": true,
+   "dims_mm": [
+    110.0,
+    27.0,
+    51.0
+   ]
+  },
+  {
+   "planned": true,
+   "rule_picked_up": true,
+   "rule_placed": true,
+   "lifted": true,
+   "lift_mm": 33.1,
+   "steps": 48,
+   "shoved_mm": 7.9,
+   "leaning_deg": 5.8,
+   "jaw_gap_less_width_mm": -1.1,
+   "off_mm": 5.4,
+   "tipped": false,
+   "set_down": true,
+   "dims_mm": [
+    110.0,
+    27.0,
+    51.0
+   ]
+  },
+  {
+   "planned": true,
+   "rule_picked_up": true,
+   "rule_placed": true,
+   "lifted": true,
+   "lift_mm": 32.2,
+   "steps": 45,
+   "shoved_mm": 4.3,
+   "leaning_deg": 7.1,
+   "jaw_gap_less_width_mm": -0.6,
+   "off_mm": 6.1,
+   "tipped": false,
+   "set_down": true,
+   "dims_mm": [
+    110.0,
+    27.0,
+    51.0
+   ]
+  },
+  {
+   "planned": true,
+   "rule_picked_up": true,
+   "rule_placed": true,
+   "lifted": true,
+   "lift_mm": 33.2,
+   "steps": 57,
+   "shoved_mm": 9.9,
+   "leaning_deg": 5.6,
+   "jaw_gap_less_width_mm": 0.0,
+   "off_mm": 6.7,
+   "tipped": false,
+   "set_down": true,
+   "dims_mm": [
+    110.0,
+    27.0,
+    51.0
+   ]
+  },
+  {
+   "planned": true,
+   "rule_picked_up": true,
+   "rule_placed": true,
+   "lifted": true,
+   "lift_mm": 36.9,
+   "steps": 71,
+   "shoved_mm": 5.5,
+   "leaning_deg": 5.3,
+   "jaw_gap_less_width_mm": -1.4,
+   "off_mm": 7.4,
+   "tipped": false,
+   "set_down": true,
+   "dims_mm": [
+    110.0,
+    27.0,
+    51.0
+   ]
+  },
+  {
+   "planned": true,
+   "rule_picked_up": true,
+   "rule_placed": true,
+   "lifted": true,
+   "lift_mm": 33.0,
+   "steps": 67,
+   "shoved_mm": 3.8,
+   "leaning_deg": 5.5,
+   "jaw_gap_less_width_mm": -0.3,
+   "off_mm": 8.9,
+   "tipped": false,
+   "set_down": true,
+   "dims_mm": [
+    110.0,
+    27.0,
+    51.0
+   ]
+  },
+  {
+   "planned": false,
+   "rule_picked_up": false,
+   "rule_placed": false,
+   "lifted": false,
+   "lift_mm": 0.0,
+   "steps": 0,
+   "set_down": false,
+   "off_mm": null,
+   "tipped": false,
+   "why": "the hand cannot come square onto the box at [0.195, -0.086] inside the calibrated ranges (off by 8 mm, 26 deg)",
+   "dims_mm": [
+    110.0,
+    27.0,
+    51.0
+   ]
+  },
+  {
+   "planned": true,
+   "rule_picked_up": true,
+   "rule_placed": true,
+   "lifted": true,
+   "lift_mm": 32.1,
+   "steps": 57,
+   "shoved_mm": 8.9,
+   "leaning_deg": 6.6,
+   "jaw_gap_less_width_mm": -1.0,
+   "off_mm": 3.1,
+   "tipped": false,
+   "set_down": true,
+   "dims_mm": [
+    110.0,
+    27.0,
+    51.0
+   ]
+  },
+  {
+   "planned": true,
+   "rule_picked_up": true,
+   "rule_placed": true,
+   "lifted": true,
+   "lift_mm": 32.5,
+   "steps": 53,
+   "shoved_mm": 8.5,
+   "leaning_deg": 7.6,
+   "jaw_gap_less_width_mm": -1.2,
+   "off_mm": 4.5,
+   "tipped": false,
+   "set_down": true,
+   "dims_mm": [
+    110.0,
+    27.0,
+    51.0
+   ]
+  },
+  {
+   "planned": true,
+   "rule_picked_up": true,
+   "rule_placed": true,
+   "lifted": true,
+   "lift_mm": 32.7,
+   "steps": 49,
+   "shoved_mm": 8.6,
+   "leaning_deg": 6.4,
+   "jaw_gap_less_width_mm": -1.3,
+   "off_mm": 4.6,
+   "tipped": false,
+   "set_down": true,
+   "dims_mm": [
+    110.0,
+    27.0,
+    51.0
+   ]
+  },
+  {
+   "planned": true,
+   "rule_picked_up": true,
+   "rule_placed": true,
+   "lifted": true,
+   "lift_mm": 31.8,
+   "steps": 63,
+   "shoved_mm": 12.2,
+   "leaning_deg": 5.0,
+   "jaw_gap_less_width_mm": -0.7,
+   "off_mm": 2.3,
+   "tipped": false,
+   "set_down": true,
+   "dims_mm": [
+    110.0,
+    27.0,
+    51.0
+   ]
+  },
+  {
+   "planned": true,
+   "rule_picked_up": true,
+   "rule_placed": true,
+   "lifted": true,
+   "lift_mm": 36.6,
+   "steps": 50,
+   "shoved_mm": 11.0,
+   "leaning_deg": 8.0,
+   "jaw_gap_less_width_mm": -1.2,
+   "off_mm": 3.4,
+   "tipped": false,
+   "set_down": true,
+   "dims_mm": [
+    110.0,
+    27.0,
+    51.0
+   ]
+  },
+  {
+   "planned": true,
+   "rule_picked_up": true,
+   "rule_placed": true,
+   "lifted": true,
+   "lift_mm": 38.5,
+   "steps": 54,
+   "shoved_mm": 6.8,
+   "leaning_deg": 7.2,
+   "jaw_gap_less_width_mm": -1.0,
+   "off_mm": 10.6,
+   "tipped": false,
+   "set_down": true,
+   "dims_mm": [
+    110.0,
+    27.0,
+    51.0
+   ]
+  },
+  {
+   "planned": true,
+   "rule_picked_up": true,
+   "rule_placed": false,
+   "lifted": true,
+   "lift_mm": 33.7,
+   "steps": 170,
+   "shoved_mm": 7.2,
+   "leaning_deg": 5.6,
+   "jaw_gap_less_width_mm": -1.0,
+   "off_mm": 8.7,
+   "tipped": false,
+   "set_down": true,
+   "dims_mm": [
+    110.0,
+    27.0,
+    51.0
+   ]
+  },
+  {
+   "planned": false,
+   "rule_picked_up": false,
+   "rule_placed": false,
+   "lifted": false,
+   "lift_mm": 0.0,
+   "steps": 0,
+   "set_down": false,
+   "off_mm": null,
+   "tipped": false,
+   "why": "the hand cannot come square onto the box at [0.218, -0.154] inside the calibrated ranges (off by 143 mm, 73 deg)",
+   "dims_mm": [
+    110.0,
+    27.0,
+    51.0
+   ]
+  },
+  {
+   "planned": true,
+   "rule_picked_up": true,
+   "rule_placed": true,
+   "lifted": true,
+   "lift_mm": 31.6,
+   "steps": 61,
+   "shoved_mm": 3.0,
+   "leaning_deg": 5.2,
+   "jaw_gap_less_width_mm": 0.4,
+   "off_mm": 2.6,
+   "tipped": false,
+   "set_down": true,
+   "dims_mm": [
+    110.0,
+    27.0,
+    51.0
+   ]
+  },
+  {
+   "planned": true,
+   "rule_picked_up": true,
+   "rule_placed": true,
+   "lifted": true,
+   "lift_mm": 36.8,
+   "steps": 66,
+   "shoved_mm": 9.5,
+   "leaning_deg": 5.5,
+   "jaw_gap_less_width_mm": 0.0,
+   "off_mm": 14.0,
+   "tipped": false,
+   "set_down": true,
+   "dims_mm": [
+    110.0,
+    27.0,
+    51.0
+   ]
+  },
+  {
+   "planned": true,
+   "rule_picked_up": true,
+   "rule_placed": true,
+   "lifted": true,
+   "lift_mm": 33.1,
+   "steps": 68,
+   "shoved_mm": 13.5,
+   "leaning_deg": 6.4,
+   "jaw_gap_less_width_mm": -0.7,
+   "off_mm": 3.0,
+   "tipped": false,
+   "set_down": true,
+   "dims_mm": [
+    110.0,
+    27.0,
+    51.0
+   ]
+  },
+  {
+   "planned": true,
+   "rule_picked_up": true,
+   "rule_placed": true,
+   "lifted": true,
+   "lift_mm": 35.2,
+   "steps": 161,
+   "shoved_mm": 11.0,
+   "leaning_deg": 5.2,
+   "jaw_gap_less_width_mm": 0.4,
+   "off_mm": 11.5,
+   "tipped": false,
+   "set_down": true,
+   "dims_mm": [
+    110.0,
+    27.0,
+    51.0
+   ]
+  },
+  {
+   "planned": true,
+   "rule_picked_up": true,
+   "rule_placed": true,
+   "lifted": true,
+   "lift_mm": 32.7,
+   "steps": 49,
+   "shoved_mm": 1.8,
+   "leaning_deg": 8.4,
+   "jaw_gap_less_width_mm": -0.7,
+   "off_mm": 0.9,
+   "tipped": false,
+   "set_down": true,
+   "dims_mm": [
+    110.0,
+    27.0,
+    51.0
+   ]
+  },
+  {
+   "planned": true,
+   "rule_picked_up": true,
+   "rule_placed": true,
+   "lifted": true,
+   "lift_mm": 33.2,
+   "steps": 60,
+   "shoved_mm": 5.9,
+   "leaning_deg": 7.5,
+   "jaw_gap_less_width_mm": 0.2,
+   "off_mm": 6.1,
+   "tipped": false,
+   "set_down": true,
+   "dims_mm": [
+    110.0,
+    27.0,
+    51.0
+   ]
+  },
+  {
+   "planned": true,
+   "rule_picked_up": true,
+   "rule_placed": true,
+   "lifted": true,
+   "lift_mm": 34.0,
+   "steps": 59,
+   "shoved_mm": 6.9,
+   "leaning_deg": 5.5,
+   "jaw_gap_less_width_mm": -0.2,
+   "off_mm": 5.7,
+   "tipped": false,
+   "set_down": true,
+   "dims_mm": [
+    110.0,
+    27.0,
+    51.0
+   ]
+  },
+  {
+   "planned": true,
+   "rule_picked_up": true,
+   "rule_placed": false,
+   "lifted": true,
+   "lift_mm": 31.2,
+   "steps": 170,
+   "shoved_mm": 1.9,
+   "leaning_deg": 6.0,
+   "jaw_gap_less_width_mm": -0.6,
+   "off_mm": 3.4,
+   "tipped": false,
+   "set_down": true,
+   "dims_mm": [
+    110.0,
+    27.0,
+    51.0
+   ]
+  },
+  {
+   "planned": true,
+   "rule_picked_up": true,
+   "rule_placed": true,
+   "lifted": true,
+   "lift_mm": 38.1,
+   "steps": 76,
+   "shoved_mm": 3.1,
+   "leaning_deg": 5.9,
+   "jaw_gap_less_width_mm": -0.9,
+   "off_mm": 3.6,
+   "tipped": false,
+   "set_down": true,
+   "dims_mm": [
+    110.0,
+    27.0,
+    51.0
+   ]
+  },
+  {
+   "planned": true,
+   "rule_picked_up": true,
+   "rule_placed": true,
+   "lifted": true,
+   "lift_mm": 32.0,
+   "steps": 50,
+   "shoved_mm": 7.8,
+   "leaning_deg": 5.6,
+   "jaw_gap_less_width_mm": -1.0,
+   "off_mm": 6.1,
+   "tipped": false,
+   "set_down": true,
+   "dims_mm": [
+    110.0,
+    27.0,
+    51.0
+   ]
+  },
+  {
+   "planned": true,
+   "rule_picked_up": true,
+   "rule_placed": true,
+   "lifted": true,
+   "lift_mm": 32.5,
+   "steps": 48,
+   "shoved_mm": 4.9,
+   "leaning_deg": 6.7,
+   "jaw_gap_less_width_mm": -1.2,
+   "off_mm": 6.6,
+   "tipped": false,
+   "set_down": true,
+   "dims_mm": [
+    110.0,
+    27.0,
+    51.0
+   ]
+  },
+  {
+   "planned": true,
+   "rule_picked_up": true,
+   "rule_placed": true,
+   "lifted": true,
+   "lift_mm": 33.2,
+   "steps": 50,
+   "shoved_mm": 2.8,
+   "leaning_deg": 5.3,
+   "jaw_gap_less_width_mm": -1.4,
+   "off_mm": 3.6,
+   "tipped": false,
+   "set_down": true,
+   "dims_mm": [
+    110.0,
+    27.0,
+    51.0
+   ]
+  },
+  {
+   "planned": true,
+   "rule_picked_up": true,
+   "rule_placed": true,
+   "lifted": true,
+   "lift_mm": 30.8,
+   "steps": 59,
+   "shoved_mm": 11.7,
+   "leaning_deg": 4.9,
+   "jaw_gap_less_width_mm": 0.2,
+   "off_mm": 4.1,
+   "tipped": false,
+   "set_down": true,
+   "dims_mm": [
+    110.0,
+    27.0,
+    51.0
+   ]
+  },
+  {
+   "planned": true,
+   "rule_picked_up": true,
+   "rule_placed": true,
+   "lifted": true,
+   "lift_mm": 32.3,
+   "steps": 53,
+   "shoved_mm": 7.2,
+   "leaning_deg": 4.9,
+   "jaw_gap_less_width_mm": -0.9,
+   "off_mm": 6.7,
+   "tipped": false,
+   "set_down": true,
+   "dims_mm": [
+    110.0,
+    27.0,
+    51.0
+   ]
+  },
+  {
+   "planned": true,
+   "rule_picked_up": true,
+   "rule_placed": true,
+   "lifted": true,
+   "lift_mm": 31.1,
+   "steps": 52,
+   "shoved_mm": 1.7,
+   "leaning_deg": 6.6,
+   "jaw_gap_less_width_mm": 0.4,
+   "off_mm": 8.7,
+   "tipped": false,
+   "set_down": true,
+   "dims_mm": [
+    110.0,
+    27.0,
+    51.0
+   ]
+  },
+  {
+   "planned": true,
+   "rule_picked_up": true,
+   "rule_placed": true,
+   "lifted": true,
+   "lift_mm": 31.8,
+   "steps": 55,
+   "shoved_mm": 2.5,
+   "leaning_deg": 5.2,
+   "jaw_gap_less_width_mm": -0.9,
+   "off_mm": 5.8,
+   "tipped": false,
+   "set_down": true,
+   "dims_mm": [
+    110.0,
+    27.0,
+    51.0
+   ]
+  },
+  {
+   "planned": true,
+   "rule_picked_up": true,
+   "rule_placed": true,
+   "lifted": false,
+   "lift_mm": 2.8,
+   "steps": 126,
+   "shoved_mm": 42.7,
+   "leaning_deg": 0.0,
+   "jaw_gap_less_width_mm": -1.9,
+   "off_mm": 140.8,
+   "tipped": false,
+   "set_down": false,
+   "dims_mm": [
+    110.0,
+    27.0,
+    51.0
+   ]
+  },
+  {
+   "planned": true,
+   "rule_picked_up": true,
+   "rule_placed": true,
+   "lifted": true,
+   "lift_mm": 30.9,
+   "steps": 51,
+   "shoved_mm": 14.8,
+   "leaning_deg": 5.3,
+   "jaw_gap_less_width_mm": -0.6,
+   "off_mm": 3.8,
+   "tipped": false,
+   "set_down": true,
+   "dims_mm": [
+    110.0,
+    27.0,
+    51.0
+   ]
+  },
+  {
+   "planned": true,
+   "rule_picked_up": true,
+   "rule_placed": true,
+   "lifted": true,
+   "lift_mm": 34.5,
+   "steps": 55,
+   "shoved_mm": 4.1,
+   "leaning_deg": 6.2,
+   "jaw_gap_less_width_mm": -0.1,
+   "off_mm": 13.5,
+   "tipped": false,
+   "set_down": true,
+   "dims_mm": [
+    110.0,
+    27.0,
+    51.0
+   ]
+  },
+  {
+   "planned": true,
+   "rule_picked_up": true,
+   "rule_placed": true,
+   "lifted": true,
+   "lift_mm": 36.9,
+   "steps": 86,
+   "shoved_mm": 4.7,
+   "leaning_deg": 5.0,
+   "jaw_gap_less_width_mm": -0.0,
+   "off_mm": 4.8,
+   "tipped": false,
+   "set_down": true,
+   "dims_mm": [
+    110.0,
+    27.0,
+    51.0
+   ]
+  },
+  {
+   "planned": true,
+   "rule_picked_up": true,
+   "rule_placed": true,
+   "lifted": true,
+   "lift_mm": 34.0,
+   "steps": 49,
+   "shoved_mm": 2.1,
+   "leaning_deg": 8.1,
+   "jaw_gap_less_width_mm": 0.0,
+   "off_mm": 19.0,
+   "tipped": true,
+   "set_down": false,
+   "dims_mm": [
+    110.0,
+    27.0,
+    51.0
+   ]
+  },
+  {
+   "planned": true,
+   "rule_picked_up": true,
+   "rule_placed": true,
+   "lifted": true,
+   "lift_mm": 33.1,
+   "steps": 96,
+   "shoved_mm": 4.2,
+   "leaning_deg": 6.6,
+   "jaw_gap_less_width_mm": -0.7,
+   "off_mm": 11.3,
+   "tipped": false,
+   "set_down": true,
+   "dims_mm": [
+    110.0,
+    27.0,
+    51.0
+   ]
+  },
+  {
+   "planned": true,
+   "rule_picked_up": true,
+   "rule_placed": true,
+   "lifted": true,
+   "lift_mm": 29.9,
+   "steps": 53,
+   "shoved_mm": 10.0,
+   "leaning_deg": 4.9,
+   "jaw_gap_less_width_mm": 0.3,
+   "off_mm": 5.3,
+   "tipped": false,
+   "set_down": true,
+   "dims_mm": [
+    110.0,
+    27.0,
+    51.0
+   ]
+  },
+  {
+   "planned": true,
+   "rule_picked_up": true,
+   "rule_placed": true,
+   "lifted": true,
+   "lift_mm": 37.6,
+   "steps": 67,
+   "shoved_mm": 8.0,
+   "leaning_deg": 5.4,
+   "jaw_gap_less_width_mm": -0.1,
+   "off_mm": 3.9,
+   "tipped": false,
+   "set_down": true,
+   "dims_mm": [
+    110.0,
+    27.0,
+    51.0
+   ]
+  },
+  {
+   "planned": true,
+   "rule_picked_up": true,
+   "rule_placed": true,
+   "lifted": true,
+   "lift_mm": 32.7,
+   "steps": 54,
+   "shoved_mm": 2.9,
+   "leaning_deg": 7.5,
+   "jaw_gap_less_width_mm": -0.1,
+   "off_mm": 5.6,
+   "tipped": false,
+   "set_down": true,
+   "dims_mm": [
+    110.0,
+    27.0,
+    51.0
+   ]
+  },
+  {
+   "planned": false,
+   "rule_picked_up": false,
+   "rule_placed": false,
+   "lifted": false,
+   "lift_mm": 0.0,
+   "steps": 0,
+   "set_down": false,
+   "off_mm": null,
+   "tipped": false,
+   "why": "the hand cannot rise 48 mm from the box inside the calibrated ranges",
+   "dims_mm": [
+    110.0,
+    27.0,
+    51.0
+   ]
+  },
+  {
+   "planned": true,
+   "rule_picked_up": true,
+   "rule_placed": true,
+   "lifted": true,
+   "lift_mm": 30.6,
+   "steps": 65,
+   "shoved_mm": 6.2,
+   "leaning_deg": 3.9,
+   "jaw_gap_less_width_mm": -0.6,
+   "off_mm": 3.9,
+   "tipped": false,
+   "set_down": true,
+   "dims_mm": [
+    110.0,
+    27.0,
+    51.0
+   ]
+  },
+  {
+   "planned": true,
+   "rule_picked_up": true,
+   "rule_placed": true,
+   "lifted": true,
+   "lift_mm": 39.0,
+   "steps": 73,
+   "shoved_mm": 10.3,
+   "leaning_deg": 3.4,
+   "jaw_gap_less_width_mm": -0.9,
+   "off_mm": 4.0,
+   "tipped": false,
+   "set_down": true,
+   "dims_mm": [
+    110.0,
+    27.0,
+    51.0
+   ]
+  },
+  {
+   "planned": true,
+   "rule_picked_up": true,
+   "rule_placed": true,
+   "lifted": true,
+   "lift_mm": 33.0,
+   "steps": 57,
+   "shoved_mm": 9.5,
+   "leaning_deg": 5.9,
+   "jaw_gap_less_width_mm": -1.2,
+   "off_mm": 4.9,
+   "tipped": false,
+   "set_down": true,
+   "dims_mm": [
+    110.0,
+    27.0,
+    51.0
+   ]
+  },
+  {
+   "planned": false,
+   "rule_picked_up": false,
+   "rule_placed": false,
+   "lifted": false,
+   "lift_mm": 0.0,
+   "steps": 0,
+   "set_down": false,
+   "off_mm": null,
+   "tipped": false,
+   "why": "the hand cannot come square onto the box at [0.236, 0.082] inside the calibrated ranges (off by 184 mm, 91 deg)",
+   "dims_mm": [
+    110.0,
+    27.0,
+    51.0
+   ]
+  },
+  {
+   "planned": true,
+   "rule_picked_up": true,
+   "rule_placed": true,
+   "lifted": true,
+   "lift_mm": 31.7,
+   "steps": 106,
+   "shoved_mm": 3.1,
+   "leaning_deg": 5.6,
+   "jaw_gap_less_width_mm": 0.5,
+   "off_mm": 5.6,
+   "tipped": false,
+   "set_down": true,
+   "dims_mm": [
+    110.0,
+    27.0,
+    51.0
+   ]
+  },
+  {
+   "planned": true,
+   "rule_picked_up": true,
+   "rule_placed": true,
+   "lifted": true,
+   "lift_mm": 32.7,
+   "steps": 52,
+   "shoved_mm": 7.9,
+   "leaning_deg": 5.1,
+   "jaw_gap_less_width_mm": -1.3,
+   "off_mm": 7.1,
+   "tipped": false,
+   "set_down": true,
+   "dims_mm": [
+    110.0,
+    27.0,
+    51.0
+   ]
+  },
+  {
+   "planned": true,
+   "rule_picked_up": true,
+   "rule_placed": true,
+   "lifted": true,
+   "lift_mm": 31.1,
+   "steps": 107,
+   "shoved_mm": 13.3,
+   "leaning_deg": 5.8,
+   "jaw_gap_less_width_mm": 0.3,
+   "off_mm": 5.8,
+   "tipped": false,
+   "set_down": true,
+   "dims_mm": [
+    110.0,
+    27.0,
+    51.0
+   ]
+  },
+  {
+   "planned": true,
+   "rule_picked_up": true,
+   "rule_placed": true,
+   "lifted": true,
+   "lift_mm": 33.3,
+   "steps": 57,
+   "shoved_mm": 3.4,
+   "leaning_deg": 6.5,
+   "jaw_gap_less_width_mm": -1.2,
+   "off_mm": 2.9,
+   "tipped": false,
+   "set_down": true,
+   "dims_mm": [
+    110.0,
+    27.0,
+    51.0
+   ]
+  },
+  {
+   "planned": true,
+   "rule_picked_up": true,
+   "rule_placed": true,
+   "lifted": true,
+   "lift_mm": 30.2,
+   "steps": 48,
+   "shoved_mm": 15.0,
+   "leaning_deg": 5.6,
+   "jaw_gap_less_width_mm": 0.1,
+   "off_mm": 6.2,
+   "tipped": false,
+   "set_down": true,
+   "dims_mm": [
+    110.0,
+    27.0,
+    51.0
+   ]
+  },
+  {
+   "planned": true,
+   "rule_picked_up": true,
+   "rule_placed": true,
+   "lifted": true,
+   "lift_mm": 30.9,
+   "steps": 48,
+   "shoved_mm": 10.3,
+   "leaning_deg": 4.3,
+   "jaw_gap_less_width_mm": -0.2,
+   "off_mm": 4.0,
+   "tipped": false,
+   "set_down": true,
+   "dims_mm": [
+    110.0,
+    27.0,
+    51.0
+   ]
+  },
+  {
+   "planned": true,
+   "rule_picked_up": true,
+   "rule_placed": true,
+   "lifted": true,
+   "lift_mm": 30.7,
+   "steps": 53,
+   "shoved_mm": 8.6,
+   "leaning_deg": 7.2,
+   "jaw_gap_less_width_mm": -0.9,
+   "off_mm": 3.2,
+   "tipped": false,
+   "set_down": true,
+   "dims_mm": [
+    110.0,
+    27.0,
+    51.0
+   ]
+  },
+  {
+   "planned": true,
+   "rule_picked_up": true,
+   "rule_placed": true,
+   "lifted": true,
+   "lift_mm": 31.3,
+   "steps": 57,
+   "shoved_mm": 5.1,
+   "leaning_deg": 8.4,
+   "jaw_gap_less_width_mm": -1.3,
+   "off_mm": 9.1,
+   "tipped": false,
+   "set_down": true,
+   "dims_mm": [
+    110.0,
+    27.0,
+    51.0
+   ]
+  },
+  {
+   "planned": true,
+   "rule_picked_up": true,
+   "rule_placed": true,
+   "lifted": true,
+   "lift_mm": 32.6,
+   "steps": 47,
+   "shoved_mm": 3.1,
+   "leaning_deg": 6.9,
+   "jaw_gap_less_width_mm": -0.5,
+   "off_mm": 4.3,
+   "tipped": false,
+   "set_down": true,
+   "dims_mm": [
+    110.0,
+    27.0,
+    51.0
+   ]
+  },
+  {
+   "planned": true,
+   "rule_picked_up": true,
+   "rule_placed": true,
+   "lifted": true,
+   "lift_mm": 30.8,
+   "steps": 53,
+   "shoved_mm": 8.1,
+   "leaning_deg": 6.3,
+   "jaw_gap_less_width_mm": -1.3,
+   "off_mm": 7.3,
+   "tipped": false,
+   "set_down": true,
+   "dims_mm": [
+    110.0,
+    27.0,
+    51.0
+   ]
+  },
+  {
+   "planned": true,
+   "rule_picked_up": true,
+   "rule_placed": true,
+   "lifted": true,
+   "lift_mm": 34.1,
+   "steps": 73,
+   "shoved_mm": 10.3,
+   "leaning_deg": 5.2,
+   "jaw_gap_less_width_mm": -1.3,
+   "off_mm": 7.6,
+   "tipped": false,
+   "set_down": true,
+   "dims_mm": [
+    110.0,
+    27.0,
+    51.0
+   ]
+  },
+  {
+   "planned": true,
+   "rule_picked_up": true,
+   "rule_placed": true,
+   "lifted": true,
+   "lift_mm": 30.7,
+   "steps": 57,
+   "shoved_mm": 7.9,
+   "leaning_deg": 5.6,
+   "jaw_gap_less_width_mm": -0.8,
+   "off_mm": 5.3,
+   "tipped": false,
+   "set_down": true,
+   "dims_mm": [
+    110.0,
+    27.0,
+    51.0
+   ]
+  },
+  {
+   "planned": true,
+   "rule_picked_up": true,
+   "rule_placed": true,
+   "lifted": true,
+   "lift_mm": 30.9,
+   "steps": 52,
+   "shoved_mm": 11.9,
+   "leaning_deg": 5.8,
+   "jaw_gap_less_width_mm": 0.2,
+   "off_mm": 5.3,
+   "tipped": false,
+   "set_down": true,
+   "dims_mm": [
+    110.0,
+    27.0,
+    51.0
+   ]
+  },
+  {
+   "planned": true,
+   "rule_picked_up": true,
+   "rule_placed": true,
+   "lifted": true,
+   "lift_mm": 33.9,
+   "steps": 48,
+   "shoved_mm": 6.5,
+   "leaning_deg": 7.3,
+   "jaw_gap_less_width_mm": -1.0,
+   "off_mm": 16.4,
+   "tipped": false,
+   "set_down": false,
+   "dims_mm": [
+    110.0,
+    27.0,
+    51.0
+   ]
+  },
+  {
+   "planned": true,
+   "rule_picked_up": true,
+   "rule_placed": true,
+   "lifted": true,
+   "lift_mm": 34.5,
+   "steps": 65,
+   "shoved_mm": 3.8,
+   "leaning_deg": 5.4,
+   "jaw_gap_less_width_mm": -1.2,
+   "off_mm": 4.8,
+   "tipped": false,
+   "set_down": true,
+   "dims_mm": [
+    110.0,
+    27.0,
+    51.0
+   ]
+  },
+  {
+   "planned": true,
+   "rule_picked_up": true,
+   "rule_placed": true,
+   "lifted": true,
+   "lift_mm": 31.3,
+   "steps": 49,
+   "shoved_mm": 5.6,
+   "leaning_deg": 5.7,
+   "jaw_gap_less_width_mm": -0.6,
+   "off_mm": 2.1,
+   "tipped": false,
+   "set_down": true,
+   "dims_mm": [
+    110.0,
+    27.0,
+    51.0
+   ]
+  },
+  {
+   "planned": false,
+   "rule_picked_up": false,
+   "rule_placed": false,
+   "lifted": false,
+   "lift_mm": 0.0,
+   "steps": 0,
+   "set_down": false,
+   "off_mm": null,
+   "tipped": false,
+   "why": "the hand cannot come square onto the box at [0.189, 0.116] inside the calibrated ranges (off by 9 mm, 29 deg)",
+   "dims_mm": [
+    110.0,
+    27.0,
+    51.0
+   ]
+  },
+  {
+   "planned": true,
+   "rule_picked_up": true,
+   "rule_placed": true,
+   "lifted": true,
+   "lift_mm": 32.8,
+   "steps": 65,
+   "shoved_mm": 3.2,
+   "leaning_deg": 6.0,
+   "jaw_gap_less_width_mm": -0.2,
+   "off_mm": 1.1,
+   "tipped": false,
+   "set_down": true,
+   "dims_mm": [
+    110.0,
+    27.0,
+    51.0
+   ]
+  },
+  {
+   "planned": true,
+   "rule_picked_up": true,
+   "rule_placed": true,
+   "lifted": true,
+   "lift_mm": 28.0,
+   "steps": 121,
+   "shoved_mm": 8.1,
+   "leaning_deg": 5.9,
+   "jaw_gap_less_width_mm": 0.9,
+   "off_mm": 16.1,
+   "tipped": true,
+   "set_down": false,
+   "dims_mm": [
+    110.0,
+    27.0,
+    51.0
+   ]
+  },
+  {
+   "planned": true,
+   "rule_picked_up": true,
+   "rule_placed": true,
+   "lifted": true,
+   "lift_mm": 31.6,
+   "steps": 55,
+   "shoved_mm": 2.7,
+   "leaning_deg": 6.1,
+   "jaw_gap_less_width_mm": 0.2,
+   "off_mm": 2.3,
+   "tipped": false,
+   "set_down": true,
+   "dims_mm": [
+    110.0,
+    27.0,
+    51.0
+   ]
+  },
+  {
+   "planned": true,
+   "rule_picked_up": true,
+   "rule_placed": true,
+   "lifted": true,
+   "lift_mm": 34.3,
+   "steps": 92,
+   "shoved_mm": 3.5,
+   "leaning_deg": 6.6,
+   "jaw_gap_less_width_mm": -0.5,
+   "off_mm": 5.9,
+   "tipped": false,
+   "set_down": true,
+   "dims_mm": [
+    110.0,
+    27.0,
+    51.0
+   ]
+  },
+  {
+   "planned": true,
+   "rule_picked_up": true,
+   "rule_placed": true,
+   "lifted": true,
+   "lift_mm": 34.0,
+   "steps": 66,
+   "shoved_mm": 10.5,
+   "leaning_deg": 5.5,
+   "jaw_gap_less_width_mm": 0.5,
+   "off_mm": 4.9,
+   "tipped": false,
+   "set_down": true,
+   "dims_mm": [
+    110.0,
+    27.0,
+    51.0
+   ]
+  },
+  {
+   "planned": true,
+   "rule_picked_up": true,
+   "rule_placed": true,
+   "lifted": true,
+   "lift_mm": 33.3,
+   "steps": 58,
+   "shoved_mm": 1.5,
+   "leaning_deg": 6.8,
+   "jaw_gap_less_width_mm": -0.7,
+   "off_mm": 5.9,
+   "tipped": false,
+   "set_down": true,
+   "dims_mm": [
+    110.0,
+    27.0,
+    51.0
+   ]
+  },
+  {
+   "planned": true,
+   "rule_picked_up": true,
+   "rule_placed": true,
+   "lifted": true,
+   "lift_mm": 31.1,
+   "steps": 52,
+   "shoved_mm": 5.1,
+   "leaning_deg": 5.2,
+   "jaw_gap_less_width_mm": -0.5,
+   "off_mm": 4.6,
+   "tipped": false,
+   "set_down": true,
+   "dims_mm": [
+    110.0,
+    27.0,
+    51.0
+   ]
+  },
+  {
+   "planned": true,
+   "rule_picked_up": true,
+   "rule_placed": true,
+   "lifted": true,
+   "lift_mm": 31.7,
+   "steps": 49,
+   "shoved_mm": 5.3,
+   "leaning_deg": 8.3,
+   "jaw_gap_less_width_mm": 0.4,
+   "off_mm": 1.3,
+   "tipped": false,
+   "set_down": true,
+   "dims_mm": [
+    110.0,
+    27.0,
+    51.0
+   ]
+  },
+  {
+   "planned": true,
+   "rule_picked_up": true,
+   "rule_placed": true,
+   "lifted": true,
+   "lift_mm": 38.0,
+   "steps": 90,
+   "shoved_mm": 6.2,
+   "leaning_deg": 5.4,
+   "jaw_gap_less_width_mm": -1.3,
+   "off_mm": 3.7,
+   "tipped": false,
+   "set_down": true,
+   "dims_mm": [
+    110.0,
+    27.0,
+    51.0
+   ]
+  },
+  {
+   "planned": true,
+   "rule_picked_up": true,
+   "rule_placed": true,
+   "lifted": true,
+   "lift_mm": 33.6,
+   "steps": 46,
+   "shoved_mm": 7.1,
+   "leaning_deg": 7.3,
+   "jaw_gap_less_width_mm": 0.1,
+   "off_mm": 5.3,
+   "tipped": false,
+   "set_down": true,
+   "dims_mm": [
+    110.0,
+    27.0,
+    51.0
+   ]
+  },
+  {
+   "planned": true,
+   "rule_picked_up": true,
+   "rule_placed": true,
+   "lifted": true,
+   "lift_mm": 32.5,
+   "steps": 59,
+   "shoved_mm": 7.0,
+   "leaning_deg": 5.7,
+   "jaw_gap_less_width_mm": -1.2,
+   "off_mm": 6.4,
+   "tipped": false,
+   "set_down": true,
+   "dims_mm": [
+    110.0,
+    27.0,
+    51.0
+   ]
+  },
+  {
+   "planned": true,
+   "rule_picked_up": true,
+   "rule_placed": false,
+   "lifted": true,
+   "lift_mm": 33.7,
+   "steps": 170,
+   "shoved_mm": 4.1,
+   "leaning_deg": 6.1,
+   "jaw_gap_less_width_mm": -0.9,
+   "off_mm": 3.2,
+   "tipped": false,
+   "set_down": true,
+   "dims_mm": [
+    110.0,
+    27.0,
+    51.0
+   ]
+  },
+  {
+   "planned": true,
+   "rule_picked_up": true,
+   "rule_placed": true,
+   "lifted": true,
+   "lift_mm": 32.9,
+   "steps": 60,
+   "shoved_mm": 6.0,
+   "leaning_deg": 5.5,
+   "jaw_gap_less_width_mm": 0.3,
+   "off_mm": 2.5,
+   "tipped": false,
+   "set_down": true,
+   "dims_mm": [
+    110.0,
+    27.0,
+    51.0
+   ]
+  },
+  {
+   "planned": true,
+   "rule_picked_up": true,
+   "rule_placed": true,
+   "lifted": true,
+   "lift_mm": 32.5,
+   "steps": 57,
+   "shoved_mm": 5.9,
+   "leaning_deg": 5.2,
+   "jaw_gap_less_width_mm": -0.7,
+   "off_mm": 3.6,
+   "tipped": false,
+   "set_down": true,
+   "dims_mm": [
+    110.0,
+    27.0,
+    51.0
+   ]
+  },
+  {
+   "planned": false,
+   "rule_picked_up": false,
+   "rule_placed": false,
+   "lifted": false,
+   "lift_mm": 0.0,
+   "steps": 0,
+   "set_down": false,
+   "off_mm": null,
+   "tipped": false,
+   "why": "the hand cannot rise 48 mm from the box inside the calibrated ranges",
+   "dims_mm": [
+    110.0,
+    27.0,
+    51.0
+   ]
+  },
+  {
+   "planned": true,
+   "rule_picked_up": true,
+   "rule_placed": true,
+   "lifted": true,
+   "lift_mm": 29.2,
+   "steps": 51,
+   "shoved_mm": 7.8,
+   "leaning_deg": 3.9,
+   "jaw_gap_less_width_mm": 0.4,
+   "off_mm": 6.0,
+   "tipped": false,
+   "set_down": true,
+   "dims_mm": [
+    110.0,
+    27.0,
+    51.0
+   ]
+  },
+  {
+   "planned": true,
+   "rule_picked_up": true,
+   "rule_placed": true,
+   "lifted": true,
+   "lift_mm": 31.2,
+   "steps": 42,
+   "shoved_mm": 3.5,
+   "leaning_deg": 5.7,
+   "jaw_gap_less_width_mm": 0.0,
+   "off_mm": 3.5,
+   "tipped": false,
+   "set_down": true,
+   "dims_mm": [
+    110.0,
+    27.0,
+    51.0
+   ]
+  },
+  {
+   "planned": true,
+   "rule_picked_up": true,
+   "rule_placed": true,
+   "lifted": true,
+   "lift_mm": 34.4,
+   "steps": 69,
+   "shoved_mm": 2.5,
+   "leaning_deg": 5.6,
+   "jaw_gap_less_width_mm": -0.8,
+   "off_mm": 7.0,
+   "tipped": false,
+   "set_down": true,
+   "dims_mm": [
+    110.0,
+    27.0,
+    51.0
+   ]
+  }
+ ]
+}

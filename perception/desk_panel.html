@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CHASE arm desk</title>
+<style>
+  :root { --ink:#16181c; --soft:#5d6470; --faint:#9aa1ac; --line:#e4e6ea; --bg:#f5f6f8; --card:#ffffff; --blue:#2a6beb; --red:#cc0021; --ok:#1c8a55; --warn:#b26a00; --r:12px; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; height:100%; background:var(--bg); color:var(--ink); font:14px/1.45 "Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,sans-serif; }
+  button, input, select { font:inherit; color:inherit; }
+  header { display:flex; align-items:center; gap:14px; padding:10px 18px; background:var(--card); border-bottom:1px solid var(--line); position:sticky; top:0; z-index:5; }
+  header h1 { font-size:16px; font-weight:650; margin:0; letter-spacing:.01em; }
+  header h1 span { color:var(--faint); font-weight:500; }
+  .chips { display:flex; gap:8px; flex-wrap:wrap; flex:1; }
+  .chip { display:inline-flex; align-items:center; gap:7px; padding:4px 11px; border:1px solid var(--line); border-radius:999px; font-size:12.5px; color:var(--soft); background:#fff; white-space:nowrap; }
+  .chip i { width:8px; height:8px; border-radius:50%; background:var(--faint); }
+  .chip.ok i { background:var(--ok); } .chip.bad i { background:var(--red); } .chip.live i { background:var(--warn); }
+  .stop { background:var(--red); color:#fff; border:0; border-radius:10px; padding:10px 26px; font-weight:700; font-size:15px; letter-spacing:.06em; cursor:pointer; }
+  .stop:active { transform:translateY(1px); }
+  main { display:grid; grid-template-columns:minmax(0,1.25fr) minmax(360px,.9fr); gap:14px; padding:14px 18px 22px; max-width:1680px; margin:0 auto; }
+  @media (max-width: 1250px) { main { grid-template-columns:1fr; } .views { grid-template-columns:1fr 1fr; } }
+  @media (max-width: 700px) { .views { grid-template-columns:1fr; } }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:var(--r); overflow:hidden; }
+  .card > h2 { font-size:12px; font-weight:650; letter-spacing:.08em; text-transform:uppercase; color:var(--soft); margin:0; padding:11px 14px 9px; display:flex; justify-content:space-between; align-items:center; gap:10px; }
+  .card > h2 small { font-weight:500; letter-spacing:0; text-transform:none; color:var(--faint); font-size:12.5px; text-align:right; }
+  .views { display:grid; gap:14px; align-content:start; }
+  .pic { position:relative; background:#eef0f3; line-height:0; overflow:hidden; }
+  .pic img { width:100%; display:block; user-select:none; -webkit-user-drag:none; }
+  #view { cursor:grab; aspect-ratio:4/3; object-fit:cover; } #view:active { cursor:grabbing; }
+  #camera { aspect-ratio:4/3; object-fit:cover; }
+  #camera.pick { cursor:crosshair; outline:3px solid var(--blue); outline-offset:-3px; }
+  .hint { position:absolute; left:10px; bottom:10px; background:rgba(22,24,28,.78); color:#fff; padding:5px 10px; border-radius:8px; font-size:12.5px; line-height:1.35; max-width:calc(100% - 20px); }
+  .legend { position:absolute; right:10px; top:10px; background:rgba(255,255,255,.86); padding:6px 10px; border-radius:8px; font-size:12px; line-height:1.6; color:var(--soft); }
+  .legend b { display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:6px; vertical-align:-1px; }
+  .side { display:grid; gap:14px; align-content:start; }
+  .tabs { display:flex; border-bottom:1px solid var(--line); padding:0 6px; }
+  .tabs button { background:none; border:0; padding:11px 12px 9px; cursor:pointer; color:var(--soft); border-bottom:2px solid transparent; font-weight:600; font-size:13.5px; }
+  .tabs button.on { color:var(--ink); border-bottom-color:var(--ink); }
+  .pane { padding:14px; display:none; } .pane.on { display:block; }
+  .row { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin:0 0 10px; }
+  .btn { background:#fff; border:1px solid #cfd3da; border-radius:9px; padding:7px 13px; cursor:pointer; font-weight:600; font-size:13.5px; }
+  .btn:hover { border-color:#9aa1ac; } .btn:disabled { opacity:.45; cursor:default; }
+  .btn.main { background:var(--ink); color:#fff; border-color:var(--ink); } .btn.blue { background:var(--blue); border-color:var(--blue); color:#fff; }
+  .btn.on { background:var(--blue); border-color:var(--blue); color:#fff; }
+  p { margin:0 0 10px; color:var(--soft); } p b, li b { color:var(--ink); font-weight:600; }
+  ol { margin:0 0 12px; padding-left:20px; color:var(--soft); } ol li { margin-bottom:4px; }
+  table { border-collapse:collapse; width:100%; font-variant-numeric:tabular-nums; }
+  td, th { padding:5px 6px; text-align:right; border-bottom:1px solid var(--line); font-size:13px; } th { color:var(--faint); font-weight:500; font-size:12px; }
+  td:first-child, th:first-child { text-align:left; }
+  .joint { display:grid; grid-template-columns:104px 1fr 62px; gap:10px; align-items:center; padding:5px 0; }
+  .joint label { font-weight:600; font-size:13px; } .joint .num { text-align:right; font-variant-numeric:tabular-nums; color:var(--soft); font-size:13px; }
+  .joint small { display:block; color:var(--faint); font-weight:400; font-size:11.5px; }
+  input[type=range] { width:100%; accent-color:var(--ink); }
+  .kv { display:grid; grid-template-columns:auto 1fr; gap:4px 14px; margin:0 0 12px; font-size:13.5px; } .kv dt { color:var(--faint); } .kv dd { margin:0; font-variant-numeric:tabular-nums; }
+  .note { border-left:3px solid var(--line); padding:6px 10px; margin:0 0 12px; color:var(--soft); background:#fafbfc; border-radius:0 8px 8px 0; }
+  .note.bad { border-color:var(--red); color:var(--ink); } .note.ok { border-color:var(--ok); color:var(--ink); } .note.blue { border-color:var(--blue); color:var(--ink); }
+  #log { font:12px/1.55 "Cascadia Mono",Consolas,monospace; color:var(--soft); padding:10px 14px 12px; max-height:190px; overflow:auto; white-space:pre-wrap; }
+  canvas { width:100%; display:block; }
+  .seg { display:inline-flex; border:1px solid #cfd3da; border-radius:9px; overflow:hidden; } .seg button { border:0; background:#fff; padding:7px 13px; cursor:pointer; font-weight:600; font-size:13.5px; }
+  .seg button.on { background:var(--ink); color:#fff; }
+  input[type=text], input[type=number], select { border:1px solid #cfd3da; border-radius:9px; padding:6px 10px; background:#fff; }
+  #toast { position:fixed; left:50%; bottom:22px; transform:translateX(-50%); background:var(--ink); color:#fff; padding:10px 16px; border-radius:10px; max-width:min(680px,92vw); display:none; z-index:20; box-shadow:0 6px 24px rgba(0,0,0,.2); }
+  .demo { background:#fff6e5; color:#7a4a00; border-bottom:1px solid #f0dcb4; padding:6px 18px; font-size:13px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>CHASE <span>arm desk</span></h1>
+  <div class="chips">
+    <span class="chip" id="c-cam"><i></i><span>camera</span></span>
+    <span class="chip" id="c-arm"><i></i><span>arm</span></span>
+    <span class="chip" id="c-cal"><i></i><span>calibration</span></span>
+    <span class="chip" id="c-box"><i></i><span>box</span></span>
+    <span class="chip" id="c-pol"><i></i><span>policy</span></span>
+  </div>
+  <button class="stop" id="stop" title="Torque off at once. Also Esc.">STOP</button>
+</header>
+<div class="demo" id="demo" style="display:none">Stand-in mode: the camera's picture is rendered and the arm is simulated. Nothing real moves.</div>
+<main>
+  <section class="views">
+    <div class="card">
+      <h2>3D view <small id="v-sub">drag to turn, wheel to zoom</small></h2>
+      <div class="pic"><img id="view" alt="The arm, the box and the predicted motion in 3D" draggable="false">
+        <div class="legend"><div><b style="background:#e8dec2"></b>arm now</div><div><b style="background:#2a6beb;opacity:.55"></b>predicted</div></div>
+        <div class="hint" id="v-hint" style="display:none"></div></div>
+    </div>
+    <div class="card">
+      <h2>Camera <small id="cam-sub"></small></h2>
+      <div class="pic"><img id="camera" alt="The camera's picture" draggable="false"><div class="hint" id="cam-hint" style="display:none"></div></div>
+    </div>
+  </section>
+  <section class="side">
+    <div class="card">
+      <div class="tabs" id="tabs">
+        <button data-t="control" class="on">Control</button><button data-t="calibrate">Calibrate</button><button data-t="pick">Pick and place</button><button data-t="train">Train</button>
+      </div>
+
+      <div class="pane on" id="p-control">
+        <div class="row">
+          <button class="btn main" id="b-on">Power on</button>
+          <button class="btn" id="b-hold">Hold here</button>
+          <button class="btn" id="b-ready">Ready pose</button>
+          <button class="btn" id="b-home">Return to start pose</button>
+          <button class="btn" id="b-connect" style="display:none">Connect the arm</button>
+        </div>
+        <div class="note" id="arm-note"></div>
+        <div id="joints"></div>
+        <div class="joint" style="margin-top:6px"><label>Speed limit<small>degrees a second</small></label><input type="range" id="speed" min="5" max="60" step="1" value="12"><span class="num" id="speed-n">12</span></div>
+        <dl class="kv" style="margin-top:10px"><dt>Hand</dt><dd id="hand">-</dd><dt>Supply</dt><dd id="volts">-</dd></dl>
+      </div>
+
+      <div class="pane" id="p-calibrate">
+        <p>The camera finds the box in its own frame; this tells it where the arm stands. Leave the torque <b>off</b>.</p>
+        <ol>
+          <li>Press <b>Start clicking</b>.</li>
+          <li>By hand, rest the <b>fixed jaw's tip</b> where the camera sees it: on the desk, then on top of solid things of different heights (a book, a mug), spread over where the arm reaches. Resting on its tip the arm stays put with the torque off.</li>
+          <li>Take your hand away, then click the very end of the tip in the camera picture. Repeat: 6 points at least, 12 is better.</li>
+          <li>Press <b>Solve</b>. Under 8 mm left over is good, and the note after it says whether the depth on the desk agrees.</li>
+        </ol>
+        <div class="row">
+          <button class="btn main" id="b-click">Start clicking</button>
+          <button class="btn" id="b-undo">Undo last</button>
+          <button class="btn" id="b-clear">Clear</button>
+          <button class="btn blue" id="b-solve">Solve</button>
+          <button class="btn" id="b-worst">Drop the worst and solve again</button>
+          <button class="btn" id="b-demo-point" style="display:none">Stand-in: add a point</button>
+        </div>
+        <div class="row">
+          <button class="btn" id="b-depth-fit" title="After every new calibration: corrects the camera's depth so that the bare desk lies where the calibration has it">Fit depth to bare desk</button>
+          <button class="btn" id="b-reload-cal" title="Reads the calibration file again, for instance after hand_marker.py install">Reload calibration</button>
+        </div>
+        <div class="note" id="cal-note"></div>
+        <table id="cal-table"></table>
+      </div>
+
+      <div class="pane" id="p-pick">
+        <dl class="kv" id="box-kv"></dl>
+        <div class="row">
+          <div class="seg" id="method"><button data-m="policy" class="on">Trained policy</button><button data-m="scripted">Scripted path</button></div>
+          <select id="policy" title="Which trained policy"></select>
+        </div>
+        <div class="row">
+          <button class="btn" id="b-place">Set the place by clicking</button>
+          <button class="btn" id="b-place-auto">Place: other side</button>
+          <button class="btn" id="b-demo-box" style="display:none">Stand-in: move the box</button>
+        </div>
+        <div class="note" id="plan-note"></div>
+        <canvas id="power" height="110"></canvas>
+        <div class="row" style="margin-top:12px">
+          <button class="btn blue" id="b-run">Run on the arm</button>
+          <button class="btn" id="b-predict">Predict again</button>
+          <label style="margin-left:auto;color:var(--soft)"><input type="checkbox" id="det"> detector</label>
+        </div>
+        <table id="runs"></table>
+      </div>
+
+      <div class="pane" id="p-train">
+        <p>Learning in simulation, in two stages. First the policy is shown the scripted path on a few thousand boxes and copies it. Then 2,048 simulated arms practise by reward: more boxes set down, in less time, with less energy and joint travel, inside this arm's calibrated ranges and with the errors a camera and a calibration leave. Nothing on the desk moves.</p>
+        <div class="row">
+          <input type="text" id="t-run" value="box_1" size="10" title="A name for this run">
+          <input type="number" id="t-iters" value="600" min="20" max="3000" step="20" style="width:90px" title="Rounds of 65,536 decisions">
+          <button class="btn main" id="b-train">Start training</button>
+          <button class="btn" id="b-train-stop">Stop</button>
+          <button class="btn blue" id="b-train-keep">Use this policy</button>
+          <button class="btn" id="b-train-watch" title="The 3D view shows what the newest saved policy of this run would do with the box on the desk, and follows the run as it learns">Watch it in the 3D view</button>
+        </div>
+        <div class="note" id="train-note"></div>
+        <canvas id="curve" height="190"></canvas>
+        <div class="note" id="plan-watch" style="display:none;margin-top:10px"></div>
+        <table id="train-table" style="margin-top:10px"></table>
+      </div>
+    </div>
+    <div class="card"><h2>Messages</h2><div id="log"></div></div>
+  </section>
+</main>
+<div id="toast"></div>
+<script>
+const KEY = "__TOKEN__";
+const $ = id => document.getElementById(id);
+let S = null, dragging = null, view = {az:140, el:-24, dist:0.95}, sliderHeld = {}, lastJoints = "";
+
+function toast(text) { const t = $("toast"); t.textContent = text; t.style.display = "block"; clearTimeout(toast.t); toast.t = setTimeout(() => t.style.display = "none", 6000); }
+async function act(name, body) {
+  try {
+    const r = await fetch("/api/" + name, {method:"POST", headers:{"Content-Type":"application/json", "X-Panel-Key":KEY}, body:JSON.stringify(body || {})});
+    const j = await r.json();
+    if (j.error) toast(j.error);
+    return !j.error;
+  } catch (e) { toast("The panel's program is not answering."); return false; }
+}
+function chip(id, cls, text) { const c = $(id); c.className = "chip " + cls; c.lastElementChild.textContent = text; }
+function esc(s) { return String(s).replace(/[&<>]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[c])); }
+
+// ---- tabs
+$("tabs").addEventListener("click", e => {
+  const t = e.target.dataset.t; if (!t) return;
+  document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("on", b === e.target));
+  document.querySelectorAll(".pane").forEach(p => p.classList.toggle("on", p.id === "p-" + t));
+  if (t !== "calibrate" && S && S.click === "calibrate") act("click_mode", {mode:"none"});
+});
+
+// ---- stop
+$("stop").onclick = () => act("stop");
+window.addEventListener("keydown", e => { if (e.key === "Escape") act("stop"); });
+
+// ---- 3D view: drag and wheel
+const v = $("view");
+v.addEventListener("pointerdown", e => { dragging = {x:e.clientX, y:e.clientY, az:view.az, el:view.el}; v.setPointerCapture(e.pointerId); });
+v.addEventListener("pointermove", e => { if (!dragging) return; view.az = dragging.az - (e.clientX - dragging.x) * 0.4; view.el = Math.max(-89, Math.min(-2, dragging.el - (e.clientY - dragging.y) * 0.3)); sendView(); });
+v.addEventListener("pointerup", () => dragging = null);
+v.addEventListener("wheel", e => { e.preventDefault(); view.dist = Math.max(0.35, Math.min(2.5, view.dist * (e.deltaY > 0 ? 1.1 : 0.9))); sendView(); }, {passive:false});
+function sendView() { clearTimeout(sendView.t); sendView.t = setTimeout(() => act("view", view), 30); }
+
+// ---- camera clicks
+// A calibration click is made in two: the first magnifies the picture four times about that spot, the second marks the tip
+// (the arm is a small thing in the whole picture, and a click a few screen pixels off is a centimetre on the desk).
+const ZOOM = 4;
+let zoom = null;                                             // {ox, oy}: the spot magnified about, in the picture's own box
+function setZoom(z) {
+  zoom = z;
+  const im = $("camera");
+  im.style.transformOrigin = z ? `${z.ox}px ${z.oy}px` : "";
+  im.style.transform = z ? `scale(${ZOOM})` : "";
+}
+$("camera").addEventListener("click", e => {
+  if (!S || S.click === "none" || !S.camera.size) return;
+  const r = e.target.parentElement.getBoundingClientRect();   // the box the picture sits in: it stays put while the picture is magnified
+  let x = e.clientX - r.left, y = e.clientY - r.top;
+  if (S.click === "calibrate" && !zoom) { setZoom({ox:x, oy:y}); return; }
+  if (zoom) { x = zoom.ox + (x - zoom.ox) / ZOOM; y = zoom.oy + (y - zoom.oy) / ZOOM; setZoom(null); }
+  act("click", {u:x / r.width * S.camera.size[0], v:y / r.height * S.camera.size[1]});
+});
+$("camera").addEventListener("contextmenu", e => { if (zoom) { e.preventDefault(); setZoom(null); } });
+
+// ---- control
+$("b-on").onclick = () => {
+  if (S.arm.mode !== "off") return act("stop");
+  const text = S.demo ? "Power the stand-in arm on?" :
+    "Power the arm on?\n\n- If the arm was calibrated in LeRobot since the 12 V supply was last switched, switch the supply off and on first.\n- Keep a hand near the supply's switch.\n- The joints take up torque one at a time and hold where they are. Nothing else moves until you move it.";
+  if (confirm(text)) act("power_on", {confirm:true});
+};
+$("b-hold").onclick = () => act("hold");
+$("b-home").onclick = () => act("home");
+$("b-ready").onclick = () => { if (confirm("Move to the ready pose, one joint at a time, slowly? The hand lifts first.")) act("ready"); };
+$("b-connect").onclick = () => act("connect");
+$("speed").oninput = e => { $("speed-n").textContent = e.target.value; };
+$("speed").onchange = e => act("speed", {deg_s:+e.target.value});
+
+function drawJoints(a) {
+  const key = a.joints.map(j => j.name + j.lo + j.hi).join();
+  if (key !== lastJoints) {
+    lastJoints = key;
+    $("joints").innerHTML = a.joints.map(j => `<div class="joint"><label>${j.name.replace("_", " ")}<small id="js-${j.name}"></small></label>
+      <input type="range" id="j-${j.name}" min="${j.lo}" max="${j.hi}" step="0.5"><span class="num" id="jn-${j.name}"></span></div>`).join("");
+    a.joints.forEach(j => {
+      const el = $("j-" + j.name);
+      el.addEventListener("pointerdown", () => sliderHeld[j.name] = true);
+      el.addEventListener("pointerup", () => setTimeout(() => sliderHeld[j.name] = false, 400));
+      el.addEventListener("input", () => { if (S.arm.mode === "on") { clearTimeout(el.t); el.t = setTimeout(() => act("jog", {joint:j.name, deg:+el.value}), 40); } });
+    });
+  }
+  a.joints.forEach(j => {
+    const el = $("j-" + j.name);
+    el.disabled = a.mode !== "on" || !!S.job;
+    if (!sliderHeld[j.name]) el.value = a.mode === "on" ? j.goal : j.deg;
+    $("jn-" + j.name).textContent = j.deg.toFixed(1) + "°";
+    $("js-" + j.name).textContent = `${j.lo}° to ${j.hi}°` + (j.temp ? ` · ${j.temp} °C` : "");
+  });
+}
+
+// ---- calibrate
+$("b-click").onclick = () => act("click_mode", {mode: S.click === "calibrate" ? "none" : "calibrate"});
+$("b-undo").onclick = () => act("undo_point");
+$("b-clear").onclick = () => { if (confirm("Throw away the clicked points?")) act("clear_points"); };
+$("b-solve").onclick = () => act("solve");
+$("b-worst").onclick = () => act("drop_worst");
+$("b-demo-point").onclick = () => act("demo_point");
+$("b-depth-fit").onclick = () => { if (confirm("Is the desk bare, with the box off it and the arm turned aside?\n\nThe camera's depth is fitted to the desk and saved with the calibration. Nothing moves.")) act("desk_fit"); };
+$("b-reload-cal").onclick = () => act("reload_calibration");
+
+// ---- pick and place
+$("method").addEventListener("click", e => { if (e.target.dataset.m) act("method", {method:e.target.dataset.m}); });
+$("policy").onchange = e => act("policy", {name:e.target.value});
+$("b-place").onclick = () => act("click_mode", {mode: S.click === "place" ? "none" : "place"});
+$("b-place-auto").onclick = () => act("place_auto");
+$("b-predict").onclick = () => act("predict");
+$("b-demo-box").onclick = () => act("demo_box");
+$("det").onchange = e => act("detector", {on:e.target.checked});
+$("b-run").onclick = () => {
+  const p = S.plan; if (!p) return;
+  const text = (S.demo ? "Run this on the stand-in arm?" : "Run this on the real arm?\n\nIt goes to the ready pose one joint at a time, then follows the " + (p.method === "policy" ? "trained policy" : "scripted path") +
+    ", about " + p.seconds + " s. Keep a hand near the 12 V switch. STOP or Esc cuts the torque.");
+  if (confirm(text)) act("run", {confirm:true});
+};
+
+// ---- train
+$("b-train").onclick = () => act("train_start", {run:$("t-run").value, iters:+$("t-iters").value});
+$("b-train-stop").onclick = () => act("train_stop");
+$("b-train-keep").onclick = () => act("train_keep");
+$("b-train-watch").onclick = () => act("train_watch");
+
+function line(ctx, pts, colour, width) { if (pts.length < 2) return; ctx.strokeStyle = colour; ctx.lineWidth = width; ctx.lineJoin = "round"; ctx.beginPath(); pts.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.stroke(); }
+function fit(c) { const k = window.devicePixelRatio || 1, w = c.clientWidth, h = +(c.dataset.h || (c.dataset.h = c.getAttribute("height"))); c.style.height = h + "px"; if (c.width !== Math.round(w * k)) { c.width = Math.round(w * k); c.height = Math.round(h * k); } const ctx = c.getContext("2d"); ctx.setTransform(k, 0, 0, k, 0, 0); ctx.clearRect(0, 0, w, h); return [ctx, w, h]; }
+
+function drawCurve(t) {
+  const [ctx, w, h] = fit($("curve")), L = 38, R = 10, T = 12, B = 24, rows = t.rows;
+  ctx.font = "11.5px Segoe UI, sans-serif"; ctx.fillStyle = "#9aa1ac"; ctx.strokeStyle = "#e4e6ea"; ctx.lineWidth = 1;
+  for (const y of [0, 0.5, 1]) { const py = T + (h - T - B) * (1 - y); ctx.beginPath(); ctx.moveTo(L, py); ctx.lineTo(w - R, py); ctx.stroke(); ctx.fillText((100 * y) + " %", 4, py + 4); }
+  const total = rows.length ? Math.max(rows[rows.length - 1][0], (rows[rows.length - 1][6] || 0) * 65536) : 1;
+  ctx.fillText("0", L, h - 7); ctx.textAlign = "right"; ctx.fillText((total / 1e6).toFixed(0) + " million simulated decisions", w - R, h - 7); ctx.textAlign = "left";
+  const X = s => L + (w - L - R) * s / total, Y = y => T + (h - T - B) * (1 - y);
+  line(ctx, rows.map(r => [X(r[0]), Y(r[2])]), "#9aa1ac", 1.5);
+  line(ctx, rows.map(r => [X(r[0]), Y(r[1])]), "#2a6beb", 2.2);
+  if (rows.length) { const r = rows[rows.length - 1]; ctx.fillStyle = "#2a6beb"; ctx.fillText("set down in place " + (100 * r[1]).toFixed(0) + " %", Math.min(X(r[0]) + 6, w - 150), Math.max(Y(r[1]) - 6, 12)); ctx.fillStyle = "#5d6470"; ctx.fillText("picked up " + (100 * r[2]).toFixed(0) + " %", Math.min(X(r[0]) + 6, w - 150), Math.max(Y(r[2]) + 14, 26)); }
+}
+function drawPower(p) {
+  const c = $("power"); if (!p || !p.watts) { c.style.display = "none"; return; } c.style.display = "block";
+  const [ctx, w, h] = fit(c), L = 38, R = 10, T = 16, B = 22, n = p.watts.length, top = Math.max(4, Math.ceil(Math.max(...p.watts)));
+  ctx.font = "11.5px Segoe UI, sans-serif"; ctx.fillStyle = "#9aa1ac"; ctx.strokeStyle = "#e4e6ea";
+  for (const y of [0, top]) { const py = T + (h - T - B) * (1 - y / top); ctx.beginPath(); ctx.moveTo(L, py); ctx.lineTo(w - R, py); ctx.stroke(); ctx.fillText(y + " W", 4, py + 4); }
+  ctx.fillText("0 s", L, h - 6); ctx.textAlign = "right"; ctx.fillText(p.seconds + " s", w - R, h - 6); ctx.textAlign = "left"; ctx.fillText("predicted power to hold the arm up (model)", L, 11);
+  const X = i => L + (w - L - R) * i / Math.max(1, n - 1), Y = y => T + (h - T - B) * (1 - y / top);
+  let a = p.held.indexOf(true), b = p.held.lastIndexOf(true);
+  if (a >= 0) { ctx.fillStyle = "rgba(42,107,235,.10)"; ctx.fillRect(X(a), T, X(b) - X(a), h - T - B); ctx.fillStyle = "#2a6beb"; ctx.fillText("carrying", X(a) + 4, T + 12); }
+  line(ctx, p.watts.map((y, i) => [X(i), Y(y)]), "#16181c", 1.8);
+}
+
+// ---- the page's data, five times a second
+async function tick() {
+  let s; try { s = await (await fetch("/api/state")).json(); } catch (e) { chip("c-arm", "bad", "the panel's program has stopped"); return; }
+  S = s;
+  $("demo").style.display = s.demo ? "block" : "none";
+  for (const id of ["b-demo-point", "b-demo-box"]) $(id).style.display = s.demo ? "" : "none";
+  chip("c-cam", s.camera.ok ? "ok" : "bad", s.camera.ok ? `camera ${s.camera.fps} pictures a second` : "no camera");
+  const a = s.arm;
+  chip("c-arm", !a.ok ? "bad" : a.mode === "on" ? "live" : "ok", !a.ok ? "arm not connected" : a.mode === "on" ? "arm POWERED" : a.mode === "starting" ? "arm powering on" : "arm connected, torque off");
+  chip("c-cal", s.cal.ok ? "ok" : "", s.cal.ok ? `calibrated, ${s.cal.rms} mm` : "not calibrated");
+  chip("c-box", s.box ? (s.box.graspable ? "ok" : "bad") : "", s.box ? `box ${s.box.dims[0]} × ${s.box.dims[1]} × ${s.box.dims[2]} mm` : "no box seen");
+  chip("c-pol", s.policy ? "ok" : "", s.policy ? "policy " + s.policy : "no trained policy");
+  $("cam-sub").textContent = s.camera.msg;
+  const ch = $("cam-hint"), cam = $("camera");
+  cam.classList.toggle("pick", s.click !== "none");
+  ch.style.display = s.click !== "none" ? "block" : "none";
+  if (s.click !== "calibrate" && zoom) setZoom(null);
+  ch.textContent = s.click === "calibrate" ? (zoom ? "Now click the very end of the fixed jaw's tip (right-click: back to the whole picture)" : "Point " + (s.cal.points.length + 1) + ": click near the fixed jaw's tip to magnify it")
+                                           : "Click where on the desk the box should go";
+  const vh = $("v-hint"); vh.style.display = s.job ? "block" : "none"; vh.textContent = s.job ? s.job_msg : "";
+
+  // control
+  $("b-on").textContent = a.mode === "off" || a.mode === "none" ? "Power on" : "Power off";
+  $("b-on").disabled = !a.ok; $("b-connect").style.display = a.ok ? "none" : "";
+  for (const id of ["b-hold", "b-home", "b-ready"]) $(id).disabled = a.mode !== "on";
+  $("b-home").disabled = a.mode !== "on" || !!s.job; $("b-ready").disabled = a.mode !== "on" || !!s.job;
+  const an = $("arm-note");
+  an.className = "note" + (!a.ok ? " bad" : a.mode === "on" ? " blue" : "");
+  an.textContent = !a.ok ? a.msg + (s.demo ? "" : "  Close arm_panel.py if it is open (it holds the port), check the USB cable, then press Connect the arm.")
+    : a.mode === "on" ? "Torque on. Drag a slider to move a joint; it goes there at the speed limit and no further than its calibrated range less 2°."
+    : a.mode === "starting" ? a.note : "Torque off: the sliders follow the arm as you move it by hand.";
+  if (a.ok) { drawJoints(a); if (document.activeElement !== $("speed")) { $("speed").value = a.speed; $("speed-n").textContent = Math.round(a.speed); } }
+  $("hand").textContent = a.hand ? `x ${a.hand[0].toFixed(3)}, y ${a.hand[1].toFixed(3)}, z ${a.hand[2].toFixed(3)} m from the arm's base` : "-";
+  $("volts").textContent = a.volts ? a.volts + " V" : "-";
+
+  // calibrate
+  $("b-click").textContent = s.click === "calibrate" ? "Stop clicking" : "Start clicking"; $("b-click").classList.toggle("on", s.click === "calibrate");
+  $("b-solve").disabled = s.cal.points.length < 6; $("b-worst").disabled = s.cal.points.length < 7 || s.cal.points[0].left == null; $("b-undo").disabled = $("b-clear").disabled = !s.cal.points.length;
+  $("b-depth-fit").disabled = !s.cal.ok || !s.camera.ok || !!s.job; $("b-reload-cal").disabled = !!s.job;
+  const cn = $("cal-note");
+  cn.className = "note" + (s.cal.ok ? (s.cal.rms <= 8 ? " ok" : " bad") : "");
+  cn.innerHTML = s.cal.ok ? `Calibration in use: ${esc(s.cal.msg)}, worst point ${s.cal.worst} mm. Camera at ${s.cal.camera_at.map(x => x.toFixed(2)).join(", ")} m from the arm's base. Joint zeros found: ` +
+      Object.entries(s.cal.zeros).map(([k, x]) => k.replace("_", " ") + " " + x + "°").join(", ") + `. Depth factor: ${s.cal.depth_scale == null ? "not fitted yet" : s.cal.depth_scale.toFixed(4)}. It holds only while neither the camera nor the arm's base moves.`
+    : "No calibration yet. " + s.cal.points.length + " of at least 6 points clicked.";
+  $("cal-table").innerHTML = s.cal.points.length ? "<tr><th>Point</th><th>Left over after solving</th></tr>" + s.cal.points.map(p => `<tr><td>${p.n}</td><td>${p.left == null ? "-" : p.left + " mm"}</td></tr>`).join("") : "";
+
+  // pick and place
+  const b = s.box;
+  $("box-kv").innerHTML = b ? `<dt>Box</dt><dd>${b.dims[0]} × ${b.dims[1]} × ${b.dims[2]} mm (long, short, tall), turned ${b.yaw}°${b.known ? ", the OAK-D Lite's box" : ", sides as measured"}${b.hidden ? ", partly hidden by the arm" : ""}</dd>
+     <dt>Where</dt><dd>x ${b.pos[0].toFixed(3)}, y ${b.pos[1].toFixed(3)} m from the arm's base</dd>
+     <dt>Goes to</dt><dd>${s.place ? "x " + s.place[0].toFixed(3) + ", y " + s.place[1].toFixed(3) + " m" + (s.place_auto ? " (other side)" : " (clicked)") : "-"}</dd>
+     <dt>Detector</dt><dd>${!s.detector.on ? "off" : s.detector.found ? "agrees it is “" + s.detector.prompt + "”, score " + s.detector.found.score.toFixed(2) + ", " + s.detector.ms + " ms" : "sees no “" + s.detector.prompt + "”"}</dd>`
+    : `<dt>Box</dt><dd>${esc(s.box_msg || "not seen")}</dd>`;
+  document.querySelectorAll("#method button").forEach(x => x.classList.toggle("on", x.dataset.m === s.method));
+  const sel = $("policy"), names = s.policies.join("|");
+  if (sel.dataset.names !== names) { sel.dataset.names = names; sel.innerHTML = s.policies.map(n => `<option>${esc(n)}</option>`).join("") || "<option>no policy trained yet</option>"; }
+  if (s.policy && document.activeElement !== sel) sel.value = s.policy; sel.style.display = s.method === "policy" ? "" : "none";
+  $("b-place").classList.toggle("on", s.click === "place"); $("det").checked = s.detector.on;
+  const pn = $("plan-note"), p = s.plan;
+  if (!p) { pn.className = "note"; pn.textContent = "A prediction appears here once the camera is calibrated and a box is seen."; }
+  else if (p.problems.length) { pn.className = "note bad"; pn.innerHTML = "<b>" + (p.method === "policy" ? "Trained policy" : "Scripted path") + ", predicted:</b> it would not work. " + p.problems.map(esc).join("; ") + "."; }
+  else { pn.className = "note ok"; pn.innerHTML = `<b>${p.method === "policy" ? "Trained policy" : "Scripted path"}, predicted:</b> the box is set down ${p.place_error} mm from its place after ${p.seconds} s${p.by_contact ? ", predicted with contact physics" : p.contact_off != null ? ` (with contact physics: ${p.contact_off} mm)` : ""}. ` +
+      `About ${p.joules} J ${p.by_contact ? "at the servos (simulated torques, the squeeze included)" : "to hold the arm up on the way (model)"}, joints turn ${p.travel}° in all, nearest to the end of a calibrated range ${p.spare}°.`; }
+  drawPower(p && !p.problems.length ? p : null);
+  $("b-run").disabled = !p || p.problems.length > 0 || a.mode !== "on" || !!s.job;
+  $("b-run").title = a.mode !== "on" ? "Power the arm on first (Control)" : "";
+  $("runs").innerHTML = s.runs.length ? "<tr><th>Run</th><th>Method</th><th>Camera says</th><th>Time</th><th>Servo load × time</th></tr>" +
+    s.runs.map(r => `<tr><td>${r.at}</td><td>${r.method}</td><td>${r.camera_says ? (r.camera_placed ? "set down, " + r.camera_mm_from_place + " mm off" : r.camera_mm_moved !== undefined ? (r.camera_mm_moved < 20 ? "not moved" : "moved, " + r.camera_mm_from_place + " mm off") : "box not seen") : "…"}${r.stand_in ? " (truly " + r.box_really_moved_to_mm_of_place + " mm off)" : ""}</td><td>${r.seconds} s</td><td>${r.servo_load_s}</td></tr>`).join("") : "";
+
+  // train
+  const t = s.train, last = t.rows.length ? t.rows[t.rows.length - 1] : null;
+  $("b-train").disabled = t.running; $("b-train-stop").disabled = !t.running; $("b-train-keep").disabled = !last; $("b-train-watch").disabled = !t.run;
+  const pw = $("plan-watch"), pp = s.plan;
+  pw.style.display = s.method === "policy" && pp ? "block" : "none";
+  if (pp) { pw.className = "note " + (pp.problems.length ? "bad" : "ok"); pw.innerHTML = `<b>In the 3D view now, policy ${esc(s.policy || "")}:</b> ` + (pp.problems.length ? "it would not set the box down yet. " + pp.problems.map(esc).join("; ") + "." : `picks the box up and sets it down ${pp.place_error} mm from its place in ${pp.seconds} s, about ${pp.joules} J.`); }
+  const tn = $("train-note"); tn.className = "note" + (t.running ? " blue" : "");
+  const sh = t.shown, shown = !sh ? "" : sh.placed == null ? ` First it is shown ${sh.episodes} scripted tries (the scripted way set down ${(100 * sh.scripted).toFixed(0)} % of those it could plan).`
+    : ` After copying the scripted way${sh.of ? ` (correction round ${sh.round} of ${sh.of})` : ""}: picks up ${(100 * (sh.picked_up || 0)).toFixed(0)} %, sets down ${(100 * sh.placed).toFixed(0)} %.`;
+  const meas = t.measured ? ` Measured without exploring, at ${(t.measured.steps / 1e6).toFixed(1)} million: sets down ${(100 * t.measured.placed).toFixed(0)} %, ${t.measured.seconds ?? "-"} s, ${t.measured.joules ?? "-"} J.` : "";
+  tn.textContent = (t.running ? (last ? `Training ${t.run} by reward: ${(last[0] / 1e6).toFixed(1)} million decisions, round ${last[7] ?? Math.round(last[0] / 65536)} of ${last[6]}, ${Math.round(last[5] / 60)} min.` : `Training ${t.run}: learning from the scripted way first (a few minutes).`)
+    : t.run ? `Last run: ${t.run}` + (last ? `, ${(last[0] / 1e6).toFixed(1)} million decisions.` : ".") : "No training run yet.") + (t.run ? shown + meas + (t.contact ? " Counted with contact physics: picked up means the box is really off the desk in the hand, set down means it really stands in its place with the jaws open."
+      : " These percentages are the training simulation's own count: it decides by a rule whether the jaws have the box. Checked with contact physics (arm_physics.py), far fewer are real for boxes wider than about 35 mm.") : "");
+  drawCurve(t);
+  const row = (name, r) => `<tr><td>${name}</td><td>${(100 * r.placed).toFixed(1)} %</td><td>${(100 * r.picked_up).toFixed(1)} %</td><td>${r.seconds_median ?? "-"} s</td><td>${r.joules_median ?? "-"} J</td><td>${(100 * r.bumped_over_5mm).toFixed(1)} %</td></tr>`;
+  const crow = (name, r) => `<tr><td>${name}</td><td>${(100 * r.placed).toFixed(1)} %</td><td>${(100 * r.picked_up).toFixed(1)} %</td><td>${r.seconds_median ?? "-"} s</td><td>${r.joules_median ?? "-"} J</td><td>${(100 * r.knocked_over).toFixed(1)} %</td></tr>`;
+  $("train-table").innerHTML = t.result && t.result.contact ? "<tr><th>Measured with contact physics</th><th>Really set down</th><th>Really picked up</th><th>Time</th><th>Energy (servo torques)</th><th>Knocked over</th></tr>" + t.result.contact.map(c => crow(esc(c[0]), c[1])).join("")
+    : t.result ? "<tr><th>Measured after training</th><th>Set down in place</th><th>Picked up</th><th>Time</th><th>Energy (model)</th><th>Bumped over 5 mm</th></tr>" +
+    row("with camera and calibration errors", t.result.with_errors) + row("with no errors", t.result.without_errors)
+    : last ? `<tr><th>Latest round</th><th>Set down in place</th><th>Picked up</th><th>Time</th><th>${t.contact ? "Energy (servo torques)" : "Energy (model)"}</th></tr><tr><td>while exploring</td><td>${(100 * last[1]).toFixed(1)} %</td><td>${(100 * last[2]).toFixed(1)} %</td><td>${last[3] ?? "-"} s</td><td>${last[4] ?? "-"} J</td></tr>` : "";
+
+  const lg = $("log"), text = s.log.join("\n"); if (lg.textContent !== text) { lg.textContent = text; lg.scrollTop = lg.scrollHeight; }
+}
+// the two picture streams, started again if they end (the computer slept, the program was restarted)
+function stream(id, url) { const im = $(id); im.dataset.at = Date.now(); im.src = url + "?" + Date.now(); }
+function watch(id, url) { const im = $(id); if (Date.now() - im.dataset.at > 3000 && im.complete && im.naturalWidth === 0) stream(id, url); }
+for (const [id, url] of [["view", "/view.mjpg"], ["camera", "/camera.mjpg"]]) { $(id).addEventListener("error", () => setTimeout(() => stream(id, url), 1500)); stream(id, url); }
+setInterval(() => { watch("view", "/view.mjpg"); watch("camera", "/camera.mjpg"); }, 2000);
+setInterval(tick, 200); tick();
+// the program stops a run if this page goes quiet for 3 s. A browser slows a hidden tab's timers, so a small worker,
+// which is not slowed, keeps saying the page is still open (it stops with the page).
+try {
+  const beat = new Worker(URL.createObjectURL(new Blob([`setInterval(() => fetch("${location.origin}/api/state").catch(() => 0), 800);`], {type: "text/javascript"})));
+  window.addEventListener("pagehide", () => beat.terminate());
+} catch (e) {}
+</script>
+</body>
+</html>

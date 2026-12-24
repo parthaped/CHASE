@@ -14,7 +14,7 @@ Actions and the skills of FR-15 each one stands for:
     fetch    find, go_to, pick, go_to, hand_over     "bring me the X", "fetch the X", "get my X", "grab the X", "hand me the X"
     find     find                                    "find the X", "where is my X", "look for the X"
     come     go_to (the speaker)                     "come here", "come to me"
-    stop     (stops everything; not a skill)         "stop", "halt", "freeze", "wait"
+    stop     (stops everything; not a skill)         "stop", "halt", "freeze", "wait", "don't move", "that's enough", "whoa"
     release  hand_over (the release)                 "let go", "drop it", "release", "got it"
 
 "stop" wins over everything else in the sentence, and is matched even when the rest is noise.
@@ -34,7 +34,8 @@ SKILLS = {"fetch": ("find", "go_to", "pick", "go_to", "hand_over"), "find": ("fi
 NEEDS_THING = ("fetch", "find")
 # What people say for each action, as whole words. Order matters only inside an action; between actions see parse().
 PHRASES = {
-    "stop": ("stop", "halt", "freeze", "wait", "hold it", "hold on", "stay", "cancel", "never mind", "nevermind"),
+    "stop": ("stop", "halt", "freeze", "wait", "hold it", "hold on", "stay", "cancel", "never mind", "nevermind",
+             "don't move", "dont move", "do not move", "that's enough", "thats enough", "that is enough", "whoa", "woah", "stand still"),
     "release": ("let go", "let it go", "drop it", "release", "got it", "i got it", "i have it", "put it down"),
     "come": ("come here", "come to me", "come over here", "come over", "come back", "over here"),
     "find": ("where is", "where's", "where are", "wheres", "find", "look for", "search for", "locate", "do you see", "can you see"),
@@ -122,7 +123,8 @@ EXAMPLES = (
     ("I need the 10mm wrench", "fetch", "wrench"), ("Can I have my medicine?", "fetch", "bottle"), ("Find the remote control", "find", "remote"),
     ("Where's my phone?", "find", "phone"), ("Where are my keys", "find", "keys"), ("Look for the cup.", "find", "cup"),
     ("Come here.", "come", None), ("Chase, come to me", "come", None), ("Stop!", "stop", None), ("Chase stop", "stop", None),
-    ("no no wait", "stop", None), ("Stop, don't bring the bottle", "stop", None), ("Let go.", "release", None), ("Got it", "release", None),
+    ("no no wait", "stop", None), ("Don't move.", "stop", None), ("That’s enough.", "stop", None), ("Whoa!", "stop", None),
+    ("Stand still.", "stop", None), ("Stop, don't bring the bottle", "stop", None), ("Let go.", "release", None), ("Got it", "release", None),
     ("drop it", "release", None), ("let go of the bottle", "release", None), ("the remote please", "fetch", "remote"), ("Bring me the water bottel", "fetch", "bottle"),
     ("come here and get the bottle", "fetch", "bottle"), ("Bring me the", None, None), ("What time is it?", None, None), ("", None, None),
     ("fetch the umbrella", None, None),
